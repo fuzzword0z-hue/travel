@@ -1,6 +1,6 @@
 // 오프라인 지원: 한 번 열어두면 데이터가 없어도 페이지가 열려요.
 // 새 여행편을 추가하면 아래 TRIPS에 폴더 이름을 넣고 CACHE 버전을 올려주세요.
-const CACHE = 'family-trip-v43';
+const CACHE = 'family-trip-v44';
 const TRIPS = ['fukuoka'];
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './og-image.jpg',
   ...TRIPS.flatMap(t => [`./${t}/`, `./${t}/index.html`])];
