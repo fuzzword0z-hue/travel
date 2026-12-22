@@ -1052,7 +1052,8 @@ const CHECK = {
   ],
   pack:[
     ['여권 (유효기간 6개월 이상)', '가족 모두'],
-    ['돼지코 어댑터', '일본은 110V 11자 콘센트'],
+    ['돼지코 멀티탭 ✅ 구매 완료', '일본 콘센트는 100V·11자 모양 · 휴대폰·보조배터리 충전기는 프리볼트라 OK · 한국 전용(220V) 드라이어·고데기는 쓰지 마세요', true],
+    ['삼성 보조배터리 20,000mAh ✅ 구매 완료', '위탁 수하물 금지 — 반드시 기내 휴대 · 비행 중 사용·선반 보관 제한이 있을 수 있어 좌석 주변에 두기 (탑승 전 항공사 안내 확인)', true],
     ['방한용품', '패딩·목도리·장갑·핫팩 — 강변·해변 바람 강함'],
     ['편한 운동화', '하루 1~1.5만 보 예상'],
     ['현금은 세븐일레븐 ATM에서 트래블로그로 인출', '공항 도착 로비·시내 세븐일레븐 — 시장·이치란 자판기·교통비·공항 택시용'],
@@ -1073,7 +1074,7 @@ const CHECK = {
 let checked = store.get('checked', {});
 $$('.check').forEach(ul => {
   const g = ul.dataset.group;
-  ul.innerHTML = CHECK[g].map(([t,d],i) => { const k = g+i; return `<li><label><input type="checkbox" data-k="${k}" ${checked[k]?'checked':''}><span><div class="ct">${esc(t)}</div><div class="cd">${esc(d)}</div></span></label></li>`; }).join('');
+  ul.innerHTML = CHECK[g].map(([t,d,done],i) => { const k = g+':'+t.replace(/ ✅.*/,''); const on = checked[k] ?? (g==='pack' ? undefined : checked[g+i]) ?? !!done; /* 준비물은 항목이 추가돼 예전 번호 기록은 쓰지 않아요 */ return `<li><label><input type="checkbox" data-k="${k}" ${on?'checked':''}><span><div class="ct">${esc(t)}</div><div class="cd">${esc(d)}</div></span></label></li>`; }).join('');
 });
 $$('.check input').forEach(c => c.addEventListener('change', () => { checked[c.dataset.k] = c.checked; store.set('checked', checked); }));
 
