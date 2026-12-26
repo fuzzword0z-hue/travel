@@ -254,6 +254,26 @@ details[open] .chev{transform:rotate(90deg)}
 .rp-day-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .rp-day-h h3{margin:0;font-size:18px}
 .rp-day-h span{color:var(--text-3);font-size:13px}
+.act{margin-bottom:12px;border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.act h3{margin:0 0 10px}
+.act-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.act-photos figure{margin:0;min-width:0}
+.act-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--surface-2)}
+.act-photos figcaption{font-size:12px;color:var(--text-3);margin-top:4px}
+.act-h{font-size:12.5px;font-weight:800;color:var(--accent);margin:12px 0 4px}
+.act-list{list-style:none;margin:0;padding:0}
+.act-list li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.act-list li:last-child{border-bottom:0}
+.act-card{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.act-what{flex:1;min-width:0;color:var(--text-2)}
+.act-list b{font-variant-numeric:tabular-nums}
+.act-total .act-what{color:var(--text);font-weight:800}
+.act-sub{font-size:12.5px;color:var(--text-3);margin-top:6px}
+.act-left{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.act-left div{background:var(--surface-2);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.act-left span{font-size:11.5px;color:var(--text-3)}
+.act-left b{font-size:14px;font-variant-numeric:tabular-nums}
+@media (max-width:420px){.act-left{grid-template-columns:1fr 1fr}}
 .rp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media (max-width:640px){.rp-grid{grid-template-columns:1fr}}
 .rp-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
@@ -708,10 +728,25 @@ renderPlanBtns(); renderDays();
 /* ---------- 여행 리포트 ---------- */
 const WM = f => ({src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=720', page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f)});
 const REPORT = [
-  {day:'1일차', date:'12/26 (토)', title:'도착 · 이치란 · 나카스 야경', color:'#c8452f', spots:[
+  {day:'1일차', date:'12/26 (토)', title:'도착 · 이치란 · 나카스 야경', color:'#c8452f',
+   actual:{
+     photos:[{src:'photos/d1-ichiran.jpg', cap:'이치란 라멘 총본점 — 반숙 달걀·차슈·목이버섯 추가'},{src:'photos/d1-penguin-bakery.jpg', cap:'펭귄 베이커리 Coco 니시나카스점 빵 봉투 🐧'}],
+     spend:[
+       {card:'트래블월렛', what:'공항 → 호텔 택시 (KT TAXI)', y:2600},
+       {card:'트래블월렛', what:'이치란 라멘 3명', y:5220},
+       {card:'트래블월렛', what:'펭귄 베이커리 (빵)', y:1146},
+       {card:'현금 (트래블로그 인출분)', what:'숙박세 — 호텔에서 현지 결제', y:2700},
+     ],
+     cash:[{what:'세븐뱅크 ATM 인출 (트래블로그, 수수료 면제)', y:30000}],
+     plan:10400,
+     left:[['트래블월렛 남은 금액', 41034],['트래블로그 남은 금액', 29784],['지갑 현금', 27300]],
+     note:'예상에 없던 숙박세(¥2,700)를 호텔에서 냈고, 야타이 대신 펭귄 베이커리에서 빵을 샀어요.'
+   },
+   spots:[
     {n:'9호텔 하카타', ico:'🏨', ll:[33.5925,130.4090], q:HOTEL, sub:'博多区冷泉町 9-16 · 숙소', d:'나카스·가와바타 상점가·기온역이 모두 걸어서 5~10분인 위치. 이번 여행의 거점이에요.'},
     {n:'이치란 라멘 총본점', ico:'🍜', ll:[33.5935,130.4052], q:'Ichiran Ramen Main Store Nakasu', img:'Ichiran_Ramen.JPG', sub:'中洲 · 24시간 · 나카스카와바타역 도보 1분', d:'1인 칸막이 ‘맛집중 카운터’로 유명한 이치란의 본점. 진한 돈코츠 국물에 잡내 없이 깔끔하다는 평이 많아요.',
       menu:['<b>천연 돈코츠 라멘</b> — 기본 한 그릇에 맛 설정표(국물 진하기·기름·마늘·파·차슈·비밀 매운 소스)를 체크','<b>반숙 달걀·차슈 추가</b>가 인기 토핑','면 추가(카에다마)로 2번째 면을 주문하는 사람이 많아요'], tip:'부모님은 ‘비밀 소스’를 기본(1/2)보다 약하게 시작하세요. 웨이팅 30~60분 각오.'},
+    {n:'펭귄 베이커리 Coco 니시나카스점', ico:'🥐', ll:[33.5868,130.4038], q:'ペンギンベーカリー Coco 西中洲店', photo:'photos/d1-penguin-bakery.jpg', sub:'中央区春吉 3-12-37 · 실제로 들른 곳', d:'나카스 강변 근처의 빵집. 다음 날 아침에 먹을 빵을 샀어요.'},
     {n:'나카스 강변 · 야타이', ico:'🏮', ll:[33.5893,130.4048], q:'Nakasu Yatai Fukuoka', img:'Nakasu_Yatai_Stalls_(19979437930).jpg', sub:'나카강변 포장마차 거리', d:'강을 따라 포장마차 불빛이 이어지는 후쿠오카 대표 밤 풍경. 밥 먹고 천천히 걷기 좋아요.',
       menu:['<b>야키라멘</b>(볶음 라멘)·<b>교자</b>·<b>오뎅</b>이 야타이 단골 메뉴','배부르면 오뎅 한 접시만 나눠 먹어도 충분'], tip:'현금만 받는 곳이 많아요.'},
   ]},
@@ -767,13 +802,29 @@ const REPORT_SOURCES = [
   ['福岡市 · 博多旧市街','https://www.city.fukuoka.lg.jp/hakataku/t-shinko/luw/'],
 ];
 
+function actualBlock(a){
+  const total = a.spend.reduce((s,x)=>s+x.y,0);
+  const yen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
+  return `<div class="card act">
+    <h3>📒 실제 여행 기록</h3>
+    <div class="act-photos">${a.photos.map(p=>`<figure><a href="${p.src}" target="_blank" rel="noopener"><img loading="lazy" src="${p.src}" alt="${esc(p.cap)}"></a><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>
+    <div class="act-h">쓴 돈</div>
+    <ul class="act-list">${a.spend.map(x=>`<li><span class="act-card">${esc(x.card)}</span><span class="act-what">${esc(x.what)}</span><b>${yen(x.y)}</b></li>`).join('')}
+      <li class="act-total"><span class="act-what">합계</span><b>${yen(total)}</b></li></ul>
+    <div class="act-sub">예상 ${yen(a.plan)} → 실제 ${yen(total)} (${total>a.plan?'+':''}${yen(total-a.plan).replace('¥-','-¥')})</div>
+    ${a.cash?`<div class="act-h">현금 인출</div><ul class="act-list">${a.cash.map(x=>`<li><span class="act-what">${esc(x.what)}</span><b>${yen(x.y)}</b></li>`).join('')}</ul>`:''}
+    ${a.left?`<div class="act-left">${a.left.map(([t,v])=>`<div><span>${esc(t)}</span><b>${yen(v)}</b></div>`).join('')}</div>`:''}
+    ${a.note?`<div class="act-sub">📝 ${esc(a.note)}</div>`:''}
+  </div>`;
+}
 function renderReport(){
   let n = 0;
   $('#reportDays').innerHTML = [REPORT[mapDay]].map(day => `<div class="rp-day">
     <div class="rp-day-h"><h3>${day.day} · ${esc(day.title)}</h3><span>${day.date}</span></div>
+    ${day.actual ? actualBlock(day.actual) : ''}
     <div class="rp-grid">${day.spots.map(sp => {
       const num = sp.ll ? (++n, day.spots.filter(x=>x.ll).indexOf(sp)+1) : null;
-      const ph = sp.img ? WM(sp.img) : null;
+      const ph = sp.photo ? {src:sp.photo, page:sp.photo} : sp.img ? WM(sp.img) : null;
       return `<article class="rp-card">
         <div class="rp-photo">${ph ? `<a href="${ph.page}" target="_blank" rel="noopener" aria-label="${esc(sp.n)} 사진 원본"><img loading="lazy" src="${ph.src}" alt="${esc(sp.n)}${sp.ex?' 예시 사진':''}" onerror="this.closest('.rp-photo').innerHTML='<span>${sp.ico}</span>'"></a>` : `<span>${sp.ico}</span>`}
           ${sp.ex?'<span class="ex">메뉴 예시 사진</span>':''}${num?`<span class="no" style="border-color:${day.color}">${day.day.replace('일차','')}-${num}</span>`:''}</div>
@@ -892,6 +943,7 @@ const BUDGET_DEFAULT = [
   {id:'etc', name:'기타', color:'--s7', items:[
     {k:'e1', n:'eSIM / 포켓와이파이 (한국에서 결제)', b:'krw', v:40000, day:null},
     {k:'e2', n:'여행자 보험 (한국에서 결제)', b:'krw', v:40000, day:null},
+    {k:'tax1', pay:'cash', n:'1일 숙박세 (호텔 현지 결제, 실제)', b:'g', v:2700, day:0},
     {k:'e3', pay:'cash', n:'예비비', b:'g', v:10000, day:null},
   ]},
 ];
