@@ -390,7 +390,7 @@ details[open] .chev{transform:rotate(90deg)}
   <p class="sec-desc">인원·환율을 바꾸면 자동 계산돼요. 단가를 눌러 직접 수정할 수 있고, 이 기기에 저장됩니다.</p>
   <div class="controls">
     <label class="ctl">👨‍👩‍👧 인원 <input type="number" id="people" min="1" max="12" value="3">명</label>
-    <label class="ctl">💱 100엔 = <input type="number" id="rate" min="500" max="1500" step="0.01" value="822.31">원</label>
+    <label class="ctl">💱 100엔 = <input type="number" id="rate" min="500" max="1500" step="0.01" value="825.74">원</label>
     <span class="rate-note" id="rateNote"></span>
     <button class="btn-sm" id="resetBudget" type="button">기본값으로</button>
   </div>
@@ -898,10 +898,10 @@ const BUDGET_DEFAULT = [
 const BASIS = {kj:'가족 원화 예산 (현지 엔화로 결제)', krw:'총액(원)', p:'1인당 ¥', g:'가족 ¥', car:'택시 1대당 ¥'};
 let bvals = store.get('bvals', {});
 /* 환율: 기준일마다 갱신 (11/27 → 12/12 → 12/26). 기준일이 바뀌면 각 기기에서 직접 고친 값은 새 기준으로 초기화돼요 */
-const RATE = {v:822.31, date:'2026-12-12', src:'하나은행 매매기준율(12/11 최종 고시)'};
+const RATE = {v:825.74, date:'2026-12-26', src:'하나은행 매매기준율(12/24 최종 고시)'};
 const peopleEl = $('#people'), rateEl = $('#rate');
 peopleEl.value = store.get('people3', 3); rateEl.value = store.get('rate@'+RATE.date, RATE.v);
-$('#rateNote').textContent = `${RATE.date.slice(5).replace('-','/')} ${RATE.src} · 12/26 갱신 예정`;
+$('#rateNote').textContent = `${RATE.date.slice(5).replace('-','/')} ${RATE.src} · 출국일 기준`;
 
 const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 const manwon = n => n >= 10000 ? (Math.round(n/1000)/10).toLocaleString('ko-KR') + '만원' : won(n);
