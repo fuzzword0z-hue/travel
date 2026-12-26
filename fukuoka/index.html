@@ -256,6 +256,9 @@ details[open] .chev{transform:rotate(90deg)}
 .rp-day-h span{color:var(--text-3);font-size:13px}
 .act{margin-bottom:12px;border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 .act h3{margin:0 0 10px}
+.act-diary{list-style:none;margin:0 0 12px;padding:10px 12px;background:var(--surface-2);border-radius:12px;font-size:14px;color:var(--text-2)}
+.act-diary li+li{margin-top:5px}
+.act-photos figure:first-child:nth-last-child(odd){grid-column:1/-1}
 .act-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .act-photos figure{margin:0;min-width:0}
 .act-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--surface-2)}
@@ -730,7 +733,7 @@ const WM = f => ({src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+enc
 const REPORT = [
   {day:'1일차', date:'12/26 (토)', title:'도착 · 이치란 · 나카스 야경', color:'#c8452f',
    actual:{
-     photos:[{src:'photos/d1-ichiran.jpg', cap:'이치란 라멘 총본점 — 반숙 달걀·차슈·목이버섯 추가'},{src:'photos/d1-penguin-bakery.jpg', cap:'펭귄 베이커리 Coco 니시나카스점 빵 봉투 🐧'}],
+     photos:[{src:'photos/d1-nakasu-night.jpg', cap:'나카스 강변 야경 — 네온과 다리 일루미네이션'},{src:'photos/d1-ichiran.jpg', cap:'이치란 라멘 총본점 — 반숙 달걀·차슈·목이버섯 추가'},{src:'photos/d1-penguin-bakery.jpg', cap:'펭귄 베이커리 Coco 니시나카스점 빵 봉투 🐧'}],
      spend:[
        {card:'트래블월렛', what:'공항 → 호텔 택시 (KT TAXI)', y:2600},
        {card:'트래블월렛', what:'이치란 라멘 3명', y:5220},
@@ -740,7 +743,13 @@ const REPORT = [
      cash:[{what:'세븐뱅크 ATM 인출 (트래블로그, 수수료 면제)', y:30000}],
      plan:10400,
      left:[['트래블월렛 남은 금액', 41034],['트래블로그 남은 금액', 29784],['지갑 현금', 27300]],
-     note:'예상에 없던 숙박세(¥2,700)를 호텔에서 냈고, 야타이 대신 펭귄 베이커리에서 빵을 샀어요.'
+     diary:[
+       '❄️ 눈과 바람이 거세서 체감 온도보다 꽤 추웠어요.',
+       '🍜 이치란 라멘 본점은 사람이 많아 가게 앞에서 50분 넘게 기다렸어요.',
+       '🏮 나카스 강 근처 포장마차 거리를 구경하고, 빵집과 호텔 사이를 걸어서 오가며 길거리도 둘러봤어요.',
+       '🥐 이치란 앞 패밀리마트에서 간식을 사려다 마땅한 게 없었고, 아빠가 빵을 드시고 싶어 해서 가까운 펭귄 베이커리에 들렀어요.',
+     ],
+     note:'예상에 없던 숙박세(¥2,700)를 호텔에서 냈어요.'
    },
    spots:[
     {n:'9호텔 하카타', ico:'🏨', ll:[33.5925,130.4090], q:HOTEL, sub:'博多区冷泉町 9-16 · 숙소', d:'나카스·가와바타 상점가·기온역이 모두 걸어서 5~10분인 위치. 이번 여행의 거점이에요.'},
@@ -807,6 +816,7 @@ function actualBlock(a){
   const yen = n => '¥' + Math.round(n).toLocaleString('ja-JP');
   return `<div class="card act">
     <h3>📒 실제 여행 기록</h3>
+    ${a.diary?`<ul class="act-diary">${a.diary.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
     <div class="act-photos">${a.photos.map(p=>`<figure><a href="${p.src}" target="_blank" rel="noopener"><img loading="lazy" src="${p.src}" alt="${esc(p.cap)}"></a><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>
     <div class="act-h">쓴 돈</div>
     <ul class="act-list">${a.spend.map(x=>`<li><span class="act-card">${esc(x.card)}</span><span class="act-what">${esc(x.what)}</span><b>${yen(x.y)}</b></li>`).join('')}
