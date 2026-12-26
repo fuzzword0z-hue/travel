@@ -410,6 +410,7 @@ details[open] .chev{transform:rotate(90deg)}
 <!-- 예산 -->
 <section id="tab-budget" class="view" hidden>
   <h2 class="sec-title">여행 예산</h2>
+  <div class="notice" id="actNotice">✅ <b>실제 지출 반영 중</b> — 끝난 날은 실제 사용 내역으로 바꿔요. 지금: 1일차(12/26) 반영 · 2~4일차는 예상</div>
   <p class="sec-desc">인원·환율을 바꾸면 자동 계산돼요. 단가를 눌러 직접 수정할 수 있고, 이 기기에 저장됩니다.</p>
   <div class="controls">
     <label class="ctl">👨‍👩‍👧 인원 <input type="number" id="people" min="1" max="12" value="3">명</label>
@@ -928,8 +929,8 @@ const BUDGET_DEFAULT = [
   {id:'air', name:'항공권', color:'--s1', paid:true, items:[{k:'air1', n:'청주 ⇄ 후쿠오카 왕복 (한국 신용카드)', b:'krw', v:1403700, day:null}]},
   {id:'hotel', name:'숙박', color:'--s2', paid:true, items:[{k:'ht1', n:'9호텔 하카타 3박 (한국 신용카드)', b:'krw', v:1650401, day:null}]},
   {id:'food', name:'식비', color:'--s3', note:'💴 백화점·큰 식당(이치란·하츠키·오오야마) 말고는 현금만 받는 곳이 많아요 — 카페·작은 식당·시장은 현금으로 잡았어요', items:[
-    {k:'f1', pay:'card', n:'1일 이치란 라멘', b:'p', v:1500, day:0},
-    {k:'f22', pay:'cash', n:'1일 야타이 간식 (선택)', b:'p', v:1000, day:0},
+    {k:'a1_ichiran', pay:'card', n:'1일 이치란 라멘 3명', b:'g', v:5220, day:0, act:true},
+    {k:'a1_bakery', pay:'card', n:'1일 펭귄 베이커리 (빵)', b:'g', v:1146, day:0, act:true},
     {k:'f2', pay:'card', n:'2일 하츠키 와규 코스 (노미호다이 포함)', b:'p', v:8500, day:1},
     {k:'f3b', pay:'cash', n:'2일 오호리 호숫가 카페', b:'p', v:1000, day:1},
     {k:'f21', pay:'cash', n:'2일 釜かつ 가마솥밥 정식 저녁', b:'p', v:2000, day:1},
@@ -942,7 +943,7 @@ const BUDGET_DEFAULT = [
     {k:'f10', pay:'card', n:'편의점·간식 (4일간)', b:'p', v:2000, day:null},
   ]},
   {id:'trans', name:'교통', color:'--s4', note:'🚇 지하철은 각자 개인 카드(카카오페이 Tap&go 등)로 터치 결제 — 공용 예산에서 빠지지 않아요', items:[
-    {k:'tx1c', pay:'cash', n:'1일 공항 → 호텔 택시 (GO·우버, 호출비 포함)', b:'car', v:2900, day:0},
+    {k:'a1_taxi', pay:'card', n:'1일 공항 → 호텔 택시 (KT TAXI)', b:'g', v:2600, day:0, act:true},
     {k:'tx17', pay:'cash', n:'3일 다자이후 직행버스 왕복', b:'p', v:1400, day:2},
     {k:'tx6c', pay:'cash', n:'4일 호텔 → 공항 택시 (GO·우버, 호출비 포함)', b:'car', v:2900, day:3},
   ]},
@@ -953,7 +954,7 @@ const BUDGET_DEFAULT = [
   {id:'etc', name:'기타', color:'--s7', items:[
     {k:'e1', n:'eSIM / 포켓와이파이 (한국에서 결제)', b:'krw', v:40000, day:null},
     {k:'e2', n:'여행자 보험 (한국에서 결제)', b:'krw', v:40000, day:null},
-    {k:'tax1', pay:'cash', n:'1일 숙박세 (호텔 현지 결제, 실제)', b:'g', v:2700, day:0},
+    {k:'a1_tax', pay:'cash', n:'1일 숙박세 (호텔 현지 결제)', b:'g', v:2700, day:0, act:true},
     {k:'e3', pay:'cash', n:'예비비', b:'g', v:10000, day:null},
   ]},
 ];
@@ -986,6 +987,9 @@ function itemYen(it, P){
 const balTL = $('#balTL'), balWL = $('#balWL');
 balTL.value = store.get('balTL', 59784); balWL.value = store.get('balWL', 50000);
 const ceil1k = n => Math.ceil(n/1000)*1000;
+/* 실제 여행 반영: 끝난 날짜와 이미 한 ATM 인출 */
+const ACTUAL_DAYS = [0];                     // 0=1일차 … 실제 지출로 바꾼 날
+const WITHDRAWN = [{date:'12/26', where:'후쿠오카공항 세븐뱅크 ATM', y:30000}];
 function renderPay(P, R, localYen){
   const items = BUDGET_DEFAULT.filter(c=>!c.paid).flatMap(c=>c.items).filter(it=>it.b!=='krw');
   const need = pay => items.filter(it=>it.pay===pay).reduce((s,it)=>s+itemYen(it,P),0);
@@ -1010,7 +1014,8 @@ function renderPay(P, R, localYen){
   $('#txtTL').innerHTML = `인출 <b>${yen(tlCash)}</b> · 카드결제 <b>${yen(tlCard)}</b> · 남음 <b>${yen(TL-tlCash-tlCard)}</b>`;
   $('#txtWL').innerHTML = `카드결제 <b>${yen(wlCard)}</b> · 인출 <b>${yen(wlCash)}</b> · 남음 <b>${yen(WL-wlCash-wlCard)}</b>`;
 
-  $('#paySum').innerHTML = `예상 지출 <b>${yen(cashNeed+cardNeed)}</b> = 💴 현금 <b>${yen(cashNeed)}</b> + 💳 카드 <b>${yen(cardNeed)}</b><br>충전액 합계 <b>${yen(TL+WL)}</b> → ` +
+  const actSum = items.filter(it=>it.act).reduce((a,it)=>a+itemYen(it,P),0);
+  $('#paySum').innerHTML = (actSum ? `✅ 지금까지 실제 지출 <b>${yen(actSum)}</b> (${ACTUAL_DAYS.map(d=>d+1+'일차').join('·')}) · 남은 일정은 예상<br>` : '') + `예상 지출 <b>${yen(cashNeed+cardNeed)}</b> = 💴 현금 <b>${yen(cashNeed)}</b> + 💳 카드 <b>${yen(cardNeed)}</b><br>충전액 합계 <b>${yen(TL+WL)}</b> → ` +
     (short > 0 ? `<span class="short">${yen(short)} 부족 (약 ${won(short*R/100)})</span>` : `<b style="color:var(--ok)">${yen(spare)} 여유</b>`);
   $('#kPer').innerHTML = `약 ${won(localYen*R/100)} · ` + (short > 0 ? `<span class="short">충전액보다 ${yen(short)} 많음</span>` : `충전액 안에서 해결 ✓`);
 
@@ -1020,10 +1025,11 @@ function renderPay(P, R, localYen){
   // ATM은 1,000엔 단위 — 카드 잔액을 넘지 않게 내림
   const wMax = Math.floor((tlCash + wlCash) / 1000) * 1000 + ((tlCash + wlCash) % 1000 && tlCash + wlCash < TL ? 1000 : 0);
   const wTotal = Math.min(ceil1k(tlCash + wlCash), Math.floor((TL + Math.max(0, WL - wlCard)) / 1000) * 1000, wMax);
-  const w1 = Math.min(wTotal, ceil1k(cashBy(0) + cashBy(1) + cashFree/2));
-  const w2 = Math.max(0, wTotal - w1);
+  const done = WITHDRAWN.reduce((a,x)=>a+x.y,0);
+  const w1 = done || Math.min(wTotal, ceil1k(cashBy(0) + cashBy(1) + cashFree/2));
+  const w2 = Math.max(0, Math.min(wTotal, Math.floor((TL - done) / 1000) * 1000 + done) - w1);
   $('#atmPlan').innerHTML =
-    `<div>🏧 <b>1차 인출 · 12/26 공항 도착 로비 세븐일레븐 ATM</b> — 트래블로그로 <b>${yen(w1)}</b> (공항 택시·야타이·2일차 카페·釜かつ)</div>` +
+    (done ? `<div>✅ <b>1차 인출 완료 · ${WITHDRAWN.map(x=>x.date+' '+x.where).join(', ')}</b> — <b>${yen(done)}</b> (트래블로그 남은 금액 ${yen(TL-done)})</div>` : `<div>🏧 <b>1차 인출 · 12/26 공항 도착 로비 세븐일레븐 ATM</b> — 트래블로그로 <b>${yen(w1)}</b></div>`) +
     `<div>🏧 <b>2차 인출 · 12/28 아침 호텔 근처 세븐일레븐 ATM</b> — <b>${yen(w2)}</b> (다자이후 버스·간식·青木堂·파르페·3일차 저녁거리·4일차 시장·공항 택시) · 남은 현금 보고 조정</div>` +
     `<div>💳 이치란·하츠키·오오야마·백화점·돈키호테·편의점은 <b>트래블월렛</b>으로 먼저 결제, 잔액이 모자라면 트래블로그 카드로</div>` +
     (short > 0 ? `<div class="short">⚠️ ${yen(short)} 부족 (현금 ${yen(cashLeft)} · 카드 ${yen(cardLeft)}) — 현금이 모자라면 <b>트래블로그</b>(인출용)에, 카드가 모자라면 <b>트래블월렛</b>에 추가 충전하거나 한국 신용카드(해외결제 수수료 있음)로 보충</div>` : '') +
@@ -1059,7 +1065,7 @@ function renderBudget(full){
     $('#cats').innerHTML = cats.map(c => `<details class="card cat" ${store.get('open-'+c.id, c.id==='food')?'open':''} data-cat="${c.id}">
       <summary class="cat-head"><span class="sw" style="background:var(${c.color})"></span><span class="nm">${c.name}</span>
       ${c.paid?'<span class="badge b-ok">신용카드 결제 완료</span>':''}<span class="amt" data-amt="${c.id}"></span><span class="chev">›</span></summary>
-      <div class="items">${c.note?`<div class="item"><div class="basis" style="color:var(--text-2)">${esc(c.note)}</div></div>`:''}${c.items.map(it => `<div class="item ${c.paid?'paid':''}"><div>${esc(it.n)}<div class="basis">${BASIS[it.b]}${it.b==='car'?` × ${Math.ceil(P/4)}대`:''}${it.pay?(it.pay==='cash'?' · 💴 현금':' · 💳 카드'):''}</div></div>
+      <div class="items">${c.note?`<div class="item"><div class="basis" style="color:var(--text-2)">${esc(c.note)}</div></div>`:''}${c.items.map(it => `<div class="item ${c.paid?'paid':''}"><div>${esc(it.n)}<div class="basis">${it.act?'<b style="color:var(--ok)">✅ 실제</b> · ':''}${BASIS[it.b]}${it.b==='car'?` × ${Math.ceil(P/4)}대`:''}${it.pay?(it.pay==='cash'?' · 💴 현금':' · 💳 카드'):''}</div></div>
         <input type="number" min="0" step="${it.b==='krw'||it.b==='kj'?10000:100}" data-k="${it.k}" value="${c.paid && !(bvals[it.k] ?? it.v) ? '' : (bvals[it.k] ?? it.v)}" aria-label="${esc(it.n)} 단가" ${c.paid?'placeholder="결제 금액"':''}>
         <div class="sum" data-sum="${it.k}"></div></div>`).join('')}
         ${c.paid?'<div class="item"><div class="basis">💡 결제하신 금액을 입력하면 총액에 반영돼요</div></div>':''}</div></details>`).join('');
@@ -1075,12 +1081,12 @@ function renderBudget(full){
   // 날짜별
   const days = [0,1,2,3].map(i => BUDGET_DEFAULT.filter(c=>!c.paid).flatMap(c=>c.items).filter(it=>it.day===i).reduce((s,it)=>s+(itemYen(it,P)||0),0));
   const mx = Math.max(...days,1);
-  const labels = ['1일차 12/26','2일차 12/27','3일차 12/28','4일차 12/29'];
+  const labels = ['1일차 12/26','2일차 12/27','3일차 12/28','4일차 12/29'].map((l,i)=>ACTUAL_DAYS.includes(i)?l+' ✅':l);
   $('#perDay').innerHTML = days.map((v,i)=>`<div style="display:grid;grid-template-columns:96px 1fr 84px;gap:8px;align-items:center;margin:8px 0;font-size:13.5px">
     <span style="color:var(--text-2)">${labels[i]}</span>
-    <div style="height:14px;background:var(--surface-2);border-radius:4px"><div data-tip="${labels[i]} · ${yen(v)} (약 ${won(v*R/100)})" style="height:100%;width:${v/mx*100}%;background:var(--s3);border-radius:0 4px 4px 0"></div></div>
+    <div style="height:14px;background:var(--surface-2);border-radius:4px"><div data-tip="${labels[i]} · ${yen(v)} (약 ${won(v*R/100)})" style="height:100%;width:${v/mx*100}%;background:${ACTUAL_DAYS.includes(i)?'var(--ok)':'var(--s3)'};border-radius:0 4px 4px 0"></div></div>
     <b style="text-align:right;font-variant-numeric:tabular-nums">${yen(v)}</b></div>`).join('') +
-    `<div style="font-size:12.5px;color:var(--text-3)">쇼핑·기타 제외 · 택시는 ${Math.ceil(P/4)}대 기준</div>`;
+    `<div style="font-size:12.5px;color:var(--text-3)">✅ 초록 막대는 실제 지출 · 나머지는 예상 · 쇼핑 제외</div>`;
 }
 peopleEl.addEventListener('input', () => { store.set('people3', +peopleEl.value); renderBudget(true); });
 rateEl.addEventListener('input', () => { store.set('rate@'+RATE.date, +rateEl.value); renderBudget(false); });
