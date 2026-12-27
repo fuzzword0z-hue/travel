@@ -747,6 +747,7 @@ const REPORT = [
      diary:[
        '❄️ 눈과 바람이 거세서 체감 온도보다 꽤 추웠어요.',
        '🍜 이치란 라멘 본점은 사람이 많아 가게 앞에서 50분 넘게 기다렸어요.',
+       '🏮 나카스 강으로 가면서 가와바타 상점가를 구경했어요.',
        '🏮 나카스 강 근처 포장마차 거리를 구경하고, 빵집과 호텔 사이를 걸어서 오가며 길거리도 둘러봤어요.',
        '🥐 이치란 앞 패밀리마트에서 간식을 사려다 마땅한 게 없었고, 아빠가 빵을 드시고 싶어 해서 가까운 펭귄 베이커리에 들렀어요.',
      ],
@@ -756,6 +757,7 @@ const REPORT = [
     {n:'9호텔 하카타', ico:'🏨', ll:[33.5925,130.4090], q:HOTEL, sub:'博多区冷泉町 9-16 · 숙소', d:'나카스·가와바타 상점가·기온역이 모두 걸어서 5~10분인 위치. 이번 여행의 거점이에요.'},
     {n:'이치란 라멘 총본점', ico:'🍜', ll:[33.5935,130.4052], q:'Ichiran Ramen Main Store Nakasu', img:'Ichiran_Ramen.JPG', sub:'中洲 · 24시간 · 나카스카와바타역 도보 1분', d:'1인 칸막이 ‘맛집중 카운터’로 유명한 이치란의 본점. 진한 돈코츠 국물에 잡내 없이 깔끔하다는 평이 많아요.',
       menu:['<b>천연 돈코츠 라멘</b> — 기본 한 그릇에 맛 설정표(국물 진하기·기름·마늘·파·차슈·비밀 매운 소스)를 체크','<b>반숙 달걀·차슈 추가</b>가 인기 토핑','면 추가(카에다마)로 2번째 면을 주문하는 사람이 많아요'], tip:'부모님은 ‘비밀 소스’를 기본(1/2)보다 약하게 시작하세요. 웨이팅 30~60분 각오.'},
+    {n:'가와바타 상점가', ico:'🏮', ll:[33.5940,130.4072], q:'Kawabata Shopping Arcade Fukuoka', img:'Hakata_Kawabata-dori_Shopping_Street_20170918-2.jpg', sub:'실제로 들른 곳 · 이치란 → 나카스 가는 길 · 지붕 있는 100년 아케이드', d:'나카스카와바타역과 바로 이어지는 오래된 아케이드 상점가. 비 오는 날에도 구경하기 좋아요.'},
     {n:'펭귄 베이커리 Coco 니시나카스점', ico:'🥐', ll:[33.5868,130.4038], q:'ペンギンベーカリー Coco 西中洲店', photo:'photos/d1-penguin-bakery.jpg', sub:'中央区春吉 3-12-37 · 실제로 들른 곳', d:'나카스 강변 근처의 빵집. 다음 날 아침에 먹을 빵을 샀어요.'},
     {n:'나카스 강변 · 야타이', ico:'🏮', ll:[33.5893,130.4048], q:'Nakasu Yatai Fukuoka', img:'Nakasu_Yatai_Stalls_(19979437930).jpg', sub:'나카강변 포장마차 거리', d:'강을 따라 포장마차 불빛이 이어지는 후쿠오카 대표 밤 풍경. 밥 먹고 천천히 걷기 좋아요.',
       menu:['<b>야키라멘</b>(볶음 라멘)·<b>교자</b>·<b>오뎅</b>이 야타이 단골 메뉴','배부르면 오뎅 한 접시만 나눠 먹어도 충분'], tip:'현금만 받는 곳이 많아요.'},
@@ -766,9 +768,9 @@ const REPORT = [
        {src:'photos/d2-shofukuji.jpg', cap:'쇼후쿠지 종루와 돌길'},
        {src:'photos/d2-tochoji.jpg', cap:'도초지 오층탑'},
        {src:'photos/d2-momochi.jpg', cap:'모모치 해변 — 바람이 거세 사진만 찰칵'},
-       {src:'photos/d2-hatsuki.jpg', cap:'니시진 하츠키 — 흑모와규 스키야키·샤부샤부'},
+       {src:'photos/d2-hatsuki.jpg', cap:'니시진 하츠키 — 흑모와규 스키야키'},
        {src:'photos/d2-ohori.jpg', cap:'오호리 공원 오리배와 다리'},
-       {src:'photos/d2-cafe.jpg', cap:'카페 드 크리에 — 딸기 요거트·아이스커피'},
+       {src:'photos/d2-cafe.jpg', cap:'카페 드 크리에 — 스트로베리 밀크·아이스커피·얼그레이 아이스티'},
        {src:'photos/d2-dinner.jpg', cap:'미츠코시 식품관 저녁 — 참돔회·초밥·도시락'},
        {src:'photos/d2-breakfast.jpg', cap:'호텔 조식'},
        {src:'photos/d2-patches.jpg', cap:'아빠 파스 (니시진 돈키호테)'},
@@ -779,13 +781,13 @@ const REPORT = [
        '🍳 7:50 호텔 조식 → 9:30 쇼후쿠지·도초지 산책',
        '🚌 10:35 306번 버스로 후쿠오카 타워 → 모모치 해변까지 걸었는데, 바람이 너무 거세서 사진만 찍고 3번 버스로 니시진 이동',
        '🛒 11:30 니시진 도착. 돈키호테에서 아빠 파스 두 통(현금), 니시진 거리·이온몰·다이소 구경',
-       '🥩 12:20 니시진 하츠키 본점 (예약) — 흑모와규 스키야키·샤부샤부 코스',
+       '🥩 12:20 니시진 하츠키 본점 (예약) — 흑모와규 스키야키 코스. 음료는 콜라·우롱차, 디저트로 나온 레몬 샤베트도 맛있었어요',
        '🦢 13:50 지하철 니시진 → 오호리코엔, 오호리 공원 산책',
        '🛍️ 15:30 지하철로 텐진 이동, 텐진 지하상가·미츠코시 식품관 구경',
-       '☕ 16:30 카페마다 사람이 많아 찾다가 카페 드 크리에 텐진 이마이즈미점',
+       '☕ 16:30 카페마다 사람이 많아 찾다가 카페 드 크리에 텐진 이마이즈미점 — 아이스커피, 스트로베리 밀크, 아이스티(얼그레이)',
        '🍣 17:50 저녁은 가마카츠 대신 미츠코시 식품관에서 회·초밥·도시락을 사서 숙소에서',
        '🏨 18:13 지하철 텐진 → 기온, 기온역 근처 세븐일레븐에서 앞접시·나무젓가락 사고 18:40 숙소 복귀',
-       '🚇 지하철은 각자 카드, 시내버스 2번 (기온→모모치, 모모치→니시진)',
+       '🚇 지하철은 각자 카드, 시내버스 2번은 엄마가 예전에 남겨 둔 엔화로 냈어요 (¥260×3, ¥210×3)',
      ],
      spend:[
        {card:'트래블월렛', what:'니시진 하츠키 3명', y:25500},
@@ -793,6 +795,7 @@ const REPORT = [
        {card:'트래블월렛', what:'미츠코시 식품관 (회·초밥·도시락)', y:3960},
        {card:'트래블월렛', what:'세븐일레븐 앞접시·젓가락', y:512},
        {card:'현금', what:'돈키호테 아빠 파스 2통 (약)', y:2500},
+       {card:'엄마 예전 엔화', what:'시내버스 기온→모모치 ¥260×3, 모모치→니시진 ¥210×3', y:1410},
      ],
      plan:34500,
      left:[['트래블월렛 남은 금액', 9372],['트래블로그 남은 금액', 29784],['지갑 현금 (약)', 24800]],
@@ -806,9 +809,8 @@ const REPORT = [
     {n:'니시진 하츠키 본점', ico:'🥩', photo:'photos/d2-hatsuki.jpg', ll:[33.5845,130.3572], q:'西新 初喜 本店', img:'Sukiyaki_001.jpg', ex:true, sub:'早良区西新 · 12/27 12:30 예약 완료', d:'규슈산 흑모와규(이마리규·사가규·이토시마규 등) 샤브샤브 또는 스키나베 코스.',
       menu:['<b>예약 코스 ¥8,500</b> (세금 포함, 6품, 2시간 노미호다이)','구성: 작은 반찬 → 특선 흑모와규 → 채소 → 우동 → 디저트','<b>스키나베</b>는 이토시마산 날계란에 찍어 먹어요 · 담백한 걸 원하면 <b>샤브샤브</b>(폰즈·참깨·다시 소스)'], tip:'예약 화면 기준 정보예요. 화요일 휴무.'},
     {n:'오호리 공원', ico:'🌳', photo:'photos/d2-ohori.jpg', ll:[33.5862,130.3768], q:'Ohori Park', img:'Ohori_Park_02.jpg', sub:'넓은 호수 공원 · 무료', d:'둘레 약 2km 호수를 따라 산책로가 이어져요. 해 질 녘(17:20경) 호수 풍경이 예뻐요. 일본정원은 들어가지 않아요.'},
-    {n:'카페 드 크리에 텐진 이마이즈미점', ico:'☕', ll:[33.5857,130.3978], q:'カフェ・ド・クリエ 天神今泉店', photo:'photos/d2-cafe.jpg', sub:'실제로 들른 곳 · 中央区今泉', d:'텐진 카페들이 붐벼서 찾아다니다 들어간 체인 카페. 딸기 요거트 음료와 아이스커피를 마셨어요.'},
+    {n:'카페 드 크리에 텐진 이마이즈미점', ico:'☕', ll:[33.5857,130.3978], q:'カフェ・ド・クリエ 天神今泉店', photo:'photos/d2-cafe.jpg', sub:'실제로 들른 곳 · 中央区今泉', d:'텐진 카페들이 붐벼서 찾아다니다 들어간 체인 카페. 아이스커피·스트로베리 밀크·얼그레이 아이스티를 마셨어요.'},
     {n:'후쿠오카 미츠코시 식품관', ico:'🍣', ll:[33.5888,130.3992], q:'福岡三越', photo:'photos/d2-dinner.jpg', sub:'실제로 들른 곳 · 텐진역 바로 위 · 지하 2층', d:'저녁은 가마카츠 대신 식품관에서 회(후쿠오카산 참돔)·초밥·도시락을 사서 호텔에서 먹었어요.'},
-    {n:'가와바타 상점가', ico:'🏮', ll:null, q:'Kawabata Shopping Arcade Fukuoka', img:'Hakata_Kawabata-dori_Shopping_Street_20170918-2.jpg', sub:'⏭️ 이번엔 안 들름 · 지붕 있는 100년 아케이드', d:'나카스카와바타역과 바로 이어지는 오래된 아케이드 상점가. 비 오는 날에도 구경하기 좋아요.'},
     {n:'도진마치 상점가', ico:'🛍️', ll:null, q:'唐人町商店街', sub:'⏭️ 이번엔 안 들름 · 니시진 → 오호리 공원 사이', d:'지붕 있는 현지 상점가. 하츠키에서 오호리 공원까지 소화시키며 걷는 길목이에요.'},
     {n:'카페 아쿠아무', ico:'☕', ll:null, q:'カフェ アクアム 福岡市美術館', img:'Ohori_Park_02.jpg', ex:true, sub:'⏭️ 이번엔 안 들름 · 오호리 공원 안 시립미술관 1층 · 9:00~19:00 · 월요일·연말연시 휴무', d:'호수를 보며 쉬는 카페. 미술관 전시는 보지 않아도 카페만 이용할 수 있어요.',
       menu:['<b>오호리 도그</b>(핫도그)·<b>바게트 샌드</b>·<b>전갱이 튀김 샌드</b>가 리뷰에 자주 나와요','<b>치즈케이크</b>, <b>소프트크림</b>'], warn:'연말연시 휴무가 있어 12/27(일) 영업 여부를 꼭 확인하세요.'},
@@ -991,6 +993,7 @@ const BUDGET_DEFAULT = [
     {k:'tx6c', pay:'cash', n:'4일 호텔 → 공항 택시 (GO·우버, 호출비 포함)', b:'car', v:2900, day:3},
   ]},
   {id:'shop', name:'쇼핑', color:'--s6', items:[
+    {k:'a2_bus', pay:'mom', n:'2일 시내버스 2번 (엄마가 남겨 둔 엔화, 공용 돈 아님)', b:'g', v:1410, day:1, act:true},
     {k:'a2_patch', pay:'cash', n:'2일 니시진 돈키호테 아빠 파스 2통 (약)', b:'g', v:2500, day:1, act:true},
     {k:'s3', pay:'card', n:'부모님 쇼핑 남은 예산 (백화점·돈키호테, 파스 사용분 뺌)', b:'kj', v:180000, day:null},
     {k:'s4', pay:'card', n:'부모님 기념품 (명란·과자·스즈카케 화과자)', b:'kj', v:150000, day:null},
@@ -1109,7 +1112,7 @@ function renderBudget(full){
     $('#cats').innerHTML = cats.map(c => `<details class="card cat" ${store.get('open-'+c.id, c.id==='food')?'open':''} data-cat="${c.id}">
       <summary class="cat-head"><span class="sw" style="background:var(${c.color})"></span><span class="nm">${c.name}</span>
       ${c.paid?'<span class="badge b-ok">신용카드 결제 완료</span>':''}<span class="amt" data-amt="${c.id}"></span><span class="chev">›</span></summary>
-      <div class="items">${c.note?`<div class="item"><div class="basis" style="color:var(--text-2)">${esc(c.note)}</div></div>`:''}${c.items.map(it => `<div class="item ${c.paid?'paid':''}"><div>${esc(it.n)}<div class="basis">${it.act?'<b style="color:var(--ok)">✅ 실제</b> · ':''}${BASIS[it.b]}${it.b==='car'?` × ${Math.ceil(P/4)}대`:''}${it.pay?(it.pay==='cash'?' · 💴 현금':' · 💳 카드'):''}</div></div>
+      <div class="items">${c.note?`<div class="item"><div class="basis" style="color:var(--text-2)">${esc(c.note)}</div></div>`:''}${c.items.map(it => `<div class="item ${c.paid?'paid':''}"><div>${esc(it.n)}<div class="basis">${it.act?'<b style="color:var(--ok)">✅ 실제</b> · ':''}${BASIS[it.b]}${it.b==='car'?` × ${Math.ceil(P/4)}대`:''}${it.pay?(it.pay==='cash'?' · 💴 현금':it.pay==='mom'?' · 👛 엄마 엔화':' · 💳 카드'):''}</div></div>
         <input type="number" min="0" step="${it.b==='krw'||it.b==='kj'?10000:100}" data-k="${it.k}" value="${c.paid && !(bvals[it.k] ?? it.v) ? '' : (bvals[it.k] ?? it.v)}" aria-label="${esc(it.n)} 단가" ${c.paid?'placeholder="결제 금액"':''}>
         <div class="sum" data-sum="${it.k}"></div></div>`).join('')}
         ${c.paid?'<div class="item"><div class="basis">💡 결제하신 금액을 입력하면 총액에 반영돼요</div></div>':''}</div></details>`).join('');
