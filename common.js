@@ -37,6 +37,8 @@ function makeLightbox(){
   document.body.append(lb);
   lb.addEventListener('click', e => { if (e.target.closest('[data-close]')) lb.close(); const s = e.target.closest('[data-step]'); if (s) showShot(shot + +s.dataset.step); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showShot(shot - 1); if (e.key === 'ArrowRight') showShot(shot + 1); });
+  // 닫기 버튼으로 닫으면 열 때 넣은 방문 기록도 함께 지워요
+  lb.addEventListener('close', () => { if (history.state && history.state.photo) history.back(); });
   let x0 = null; const st = $('.stage', lb);
   st.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive:true});
   st.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) showShot(shot + (d < 0 ? 1 : -1)); });
@@ -44,5 +46,8 @@ function makeLightbox(){
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-full]'); if (!b) return;
   if (!lb) makeLightbox();
-  shots = $$('[data-full]', b.closest('[data-gallery]') || document); showShot(shots.indexOf(b)); lb.showModal();
+  shots = $$('[data-full]', b.closest('[data-gallery]') || document); showShot(shots.indexOf(b));
+  history.pushState({photo:true}, ''); lb.showModal();
 });
+/* 뒤로가기를 누르면 페이지를 나가지 않고 사진만 닫아요 */
+addEventListener('popstate', () => { if (lb && lb.open) lb.close(); });

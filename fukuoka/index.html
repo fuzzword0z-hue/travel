@@ -54,6 +54,10 @@
 .dayhead h2{margin:0;font-size:22px}
 .dayhead .muted{margin-top:4px;font-size:15px}
 .dayhead .btn{margin-top:14px}
+.nextline{margin-top:6px;color:var(--text-2)}
+.nextline b{color:var(--accent)}
+.past{border-top:1px solid var(--line);margin-bottom:16px}
+.past>summary{color:var(--text-3)}
 .notice{padding:14px 16px;border-radius:10px;background:var(--soft);font-size:15px;color:var(--text-2);margin-bottom:22px}
 .notice b{color:var(--text)}
 .tl{list-style:none;margin:0;padding:0}
@@ -136,10 +140,10 @@ input[type=number]{width:96px;min-height:44px;border:1px solid var(--line);borde
 .bnav button:focus-visible{outline-offset:-4px;border-radius:10px}
 @media print{section[hidden]{display:block!important}}
 </style>
-<script src="../common.js?v=1"></script>
+<script src="../common.js?v=2"></script>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 
 <!-- 홈 -->
 <section id="tab-home" class="view">
@@ -249,13 +253,17 @@ input[type=number]{width:96px;min-height:44px;border:1px solid var(--line);borde
 
 <!-- 준비물 -->
 <section id="tab-check" class="view" hidden>
-  <h1>준비물</h1>
+  <h1>귀국 준비</h1>
   <p class="lead" style="margin-top:0">체크한 내용은 이 기기에만 저장돼요.</p>
-  <h2>예약 · 확인</h2><ul class="check" data-group="resv"></ul>
-  <h2>챙길 것</h2><ul class="check" data-group="pack"></ul>
-  <h2>앱 · 결제</h2><ul class="check" data-group="app"></ul>
+  <h2>오늘 밤 짐 쌀 때</h2><ul class="check" data-group="tonight"></ul>
+  <h2>체크아웃할 때</h2><ul class="check" data-group="checkout"></ul>
+  <h2>공항에서</h2><ul class="check" data-group="airport"></ul>
+  <details class="fold" style="margin-top:36px;border-top:1px solid var(--line)"><summary>출발 전에 쓴 준비물 목록</summary><div class="in">
+    <h2 style="margin-top:12px">예약 · 확인</h2><ul class="check" data-group="resv"></ul>
+    <h2>챙길 것</h2><ul class="check" data-group="pack"></ul>
+    <h2>앱 · 결제</h2><ul class="check" data-group="app"></ul></div></details>
 </section>
-</div>
+</main>
 
 <nav class="bnav" aria-label="메뉴"><div role="tablist">
   <button role="tab" data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg>홈</button>
@@ -403,14 +411,14 @@ function renderNow(){
     let d = i, s = nextStop(i), k = `${i+1}일차 · 다음 일정`;
     if (!s && i + 1 < DAYS){ d = i + 1; s = PLAN[d].items.find(x => !x.mv && mins(x.t) !== null); k = '오늘 일정 끝 · 내일 첫 일정'; }
     el.innerHTML = s ? `<p class="k">${k}</p><p class="t num">${esc(s.t)}</p><p class="w">${esc(s.title)}</p>${s.desc ? `<p class="d">${s.descHtml ? s.desc : esc(s.desc)}</p>` : ''}${btns(s.q, d, d === i ? '오늘 일정 전체' : '내일 일정 전체')}`
-      : `<p class="k">${i+1}일차</p><p class="w" style="margin-top:6px">${esc(PLAN[i].title)}</p>${btns('', i, '오늘 일정 전체')}`;
+      : `<p class="k">${i+1}일차 · 마지막 날</p><p class="w" style="margin-top:6px">오늘 일정을 모두 마쳤어요</p>${btns('', i, '오늘 일정 전체')}`;
   }
   $('#qdays').innerHTML = PLAN.map((p, n) => `<button type="button" class="dayrow ${n === i ? 'today' : ''}" data-go="${n}"><span><b>${n+1}일차</b><small>${p.date} (${p.dow})</small></span><span class="tt">${esc(p.title)}</span><span class="st ${n === i ? 'now-st' : ''}">${n === i ? '오늘' : n < i ? '다녀옴' : ''}</span></button>`).join('');
 }
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'), r = e.target.closest('[data-report]');
-  if (g){ rainMode = false; curDay = +g.dataset.go; renderPlan(); showView('plan'); }
-  if (r){ mapDay = +r.dataset.report; renderReport(); drawMap(); showView('ideas'); }
+  if (g){ rainMode = false; curDay = +g.dataset.go; renderPlan(); showView('plan', true); }
+  if (r){ mapDay = +r.dataset.report; renderReport(); drawMap(); showView('ideas', true); }
 });
 
 /* ---------- 일정 ---------- */
@@ -424,20 +432,27 @@ function tipsHTML(it){
   const li = it.tips.map(t => `<li>${it.tipsHtml ? t : esc(t)}</li>`).join('');
   return it.tips.length === 1 ? `<div class="tips">${it.tipsHtml ? it.tips[0] : esc(it.tips[0])}</div>` : `<details class="tips mini"><summary>참고 ${it.tips.length}가지</summary><ul>${li}</ul></details>`;
 }
-function renderPlan(){
-  dayTabs($('#dayBtns'), rainMode ? -1 : curDay, i => { rainMode = false; curDay = i; renderPlan(); });
-  const d = rainMode ? D_RAIN : PLAN[curDay];
-  const next = !rainMode && curDay === tripDay() ? nextStop(curDay) : null;
-  const sub = rainMode ? '예비 일정' : d.done ? '실제로 다녀온 기록' : curDay === tripDay() ? '오늘' : '예정';
-  $('#dayView').innerHTML = `<div class="dayhead"><span class="tag ${sub === '오늘' ? 'hot' : ''}">${sub}</span><h2>${esc(d.title)}</h2><p class="muted">${esc(d.summary)}</p>
-      ${!rainMode && ACTUAL[curDay] ? `<button type="button" class="btn" data-report="${curDay}">이날 사진과 기록</button>` : ''}</div>
-    ${d.notice ? `<div class="notice">${d.notice}</div>` : ''}
-    <ol class="tl">${d.items.map(it => it.mv ? `<li class="move"><span></span><div class="body"><div class="hd"><span><b>${esc(it.mode)}</b> ${esc(it.dur)} · ${esc(it.cost)}${it.alt ? `<br>${esc(it.alt)}` : ''}</span>
+const tlHTML = (items, next) => `<ol class="tl">${items.map(it => it.mv ? `<li class="move"><span></span><div class="body"><div class="hd"><span><b>${esc(it.mode)}</b> ${esc(it.dur)} · ${esc(it.cost)}${it.alt ? `<br>${esc(it.alt)}` : ''}</span>
         ${it.from ? `<a class="btn" target="_blank" rel="noopener" href="${dir(it.from, it.to, it.gm)}">길찾기</a>` : ''}</div></div></li>`
       : `<li class="${it.key ? 'key' : ''} ${it === next ? 'next' : ''}"><time>${esc(it.t)}</time><div class="body"><div class="hd"><h3>${it === next ? '<span class="lab">다음 일정</span>' : ''}${esc(it.title)}</h3>${mapBtn(it.q)}</div>
         ${it.desc ? `<p class="desc">${it.descHtml ? it.desc : esc(it.desc)}</p>` : ''}
         ${it.end || it.pay || it.tags ? `<p class="meta">${it.end ? `<span>${esc(it.end)}</span>` : ''}${it.pay ? `<span class="${it.pay}">${it.pay === 'cash' ? '현금' : '카드'}</span>` : ''}${(it.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</p>` : ''}
         ${tipsHTML(it)}</div></li>`).join('')}</ol>`;
+function renderPlan(){
+  dayTabs($('#dayBtns'), rainMode ? -1 : curDay, i => { rainMode = false; curDay = i; renderPlan(); });
+  const d = rainMode ? D_RAIN : PLAN[curDay];
+  const next = !rainMode && curDay === tripDay() ? nextStop(curDay) : null;
+  // 오늘은 '바로 앞 일정'부터 보여주고, 그 전에 끝난 일정은 접어 둬요
+  let from = next ? d.items.indexOf(next) - 1 : 0;
+  while (from > 0 && d.items[from].mv) from--;
+  from = Math.max(0, from);
+  const past = d.items.slice(0, from), pastN = past.filter(x => !x.mv).length;
+  const sub = rainMode ? '예비 일정' : d.done ? '실제로 다녀온 기록' : curDay === tripDay() ? '오늘' : '예정';
+  $('#dayView').innerHTML = `<div class="dayhead"><span class="tag ${sub === '오늘' ? 'hot' : ''}">${sub}</span><h2>${esc(d.title)}</h2>${next ? `<p class="nextline">다음 일정 <b class="num">${esc(next.t)}</b> ${esc(next.title)}</p>` : `<p class="muted">${esc(d.summary)}</p>`}
+      ${!rainMode && ACTUAL[curDay] ? `<button type="button" class="btn" data-report="${curDay}">이날 사진과 기록</button>` : ''}</div>
+    ${d.notice ? `<div class="notice">${d.notice}</div>` : ''}
+    ${pastN ? `<details class="fold past"><summary>지난 일정 ${pastN}곳</summary>${tlHTML(past)}</details>` : ''}
+    ${tlHTML(d.items.slice(from), next)}`;
   const t = $('#planToggle'); t.textContent = rainMode ? '여행 일정으로 돌아가기' : '비 오는 날 예비 일정 보기'; t.hidden = !rainMode && dayIndex() >= DAYS;
   t.onclick = () => { rainMode = !rainMode; renderPlan(); window.scrollTo(0, 0); };
 }
@@ -520,7 +535,7 @@ function renderReport(){
     return `<li><span class="pin">${i+1}</span><div><div class="hd"><h3>${esc(s.n)}</h3>${mapBtn(s.q)}</div>
       <p class="d">${esc(s.d)}</p>
       ${more ? `<details class="more mini"><summary>${s.menu ? '메뉴 · 참고' : '참고 사진'}</summary>
-        ${w ? `<a href="${w.page}" target="_blank" rel="noopener"><img loading="lazy" src="${w.src}" alt="${esc(s.n)} 참고 사진" onerror="this.remove()"></a>` : ''}
+        ${w ? `<a href="${w.page}" target="_blank" rel="noopener"><img loading="lazy" src="${w.src}" alt="${esc(s.n)} 참고 사진" onerror="this.parentElement.remove()"></a>` : ''}
         ${s.menu ? `<ul>${s.menu.map(m => `<li>${m}</li>`).join('')}</ul>` : ''}${s.tip ? `<p>${esc(s.tip)}</p>` : ''}</details>` : ''}</div></li>`; }).join('');
   $('#reportMoney').innerHTML = a ? moneyHTML(a) : '';
 }
@@ -662,6 +677,25 @@ $('#resetBudget').onclick = () => {
 
 /* ---------- 준비물 ---------- */
 const CHECK = {
+  tonight:[
+    ['바세린 3개는 부치는 짐에', '크림류는 100ml가 넘는 통이면 기내에 못 가져가요'],
+    ['보조배터리는 기내 가방에', '부치는 짐에 넣으면 안 돼요 · 1인 2개까지, 비행기 안에서는 충전도 사용도 금지'],
+    ['세금 환급으로 산 물건은 따로 빼 두기', '있을 때만 · 공항에서 짐을 부치기 전에 세관 확인을 받아야 해요'],
+    ['과자 상자는 눌리지 않게', '러스크와 사브리나는 접이식 가방에 따로 들기'],
+    ['고기 든 간식은 가져오지 않기', '소시지·육포 같은 고기 제품은 한국에서 검역 대상이에요'],
+  ],
+  checkout:[
+    ['여권 3개', '엄마, 아빠, 나 · 부치는 짐 말고 손가방에'],
+    ['충전기 · 멀티탭 · 고데기', '콘센트, 욕실, 냉장고를 한 번 더 보기'],
+    ['프런트에 짐 맡기기', '보관표는 사진으로 찍어 두기'],
+    ['택시비 현금 ¥2,900쯤 남기기', '호텔에서 공항까지'],
+  ],
+  airport:[
+    ['14:20쯤 택시 앱으로 부르기', '목적지는 ‘후쿠오카 공항 국제선’ · GO가 안 잡히면 우버로'],
+    ['짐 부치기 전에 세관 확인', '세금 환급으로 산 물건이 있을 때만 · 여권과 물건을 함께 보여주세요'],
+    ['한국 면세 한도 확인', '1인 US$800까지 · 술·담배·향수는 따로 계산하고, 넘으면 신고해요'],
+  ],
+  /* 아래 셋은 출발 전에 쓴 목록 (접어 둠) */
   resv:[
     ['쇼쿠도 오완 저녁', '12/28(월) 20:30 · 현금 ¥10,500 준비해 둠', true],
     ['택시 앱 GO·우버 둘 다 설치', '12/29 14:20쯤 호출 · 목적지 ‘후쿠오카 공항 국제선’'],
@@ -697,20 +731,37 @@ $$('.check input').forEach(c => c.addEventListener('change', () => { checked[c.d
 
 /* ---------- 아래 메뉴 ---------- */
 const VIEWS = ['home','plan','ideas','budget','check'];
-function showView(id, {scroll=true} = {}){
+let curView = null; const scrolls = {};
+/* push: 사용자가 눌러서 옮길 때 true — 방문 기록에 남아서 뒤로가기를 누르면 이전 탭으로 돌아가요 */
+function showView(id, push = false){
   if (!VIEWS.includes(id)) id = 'home';
+  if (id === curView){ if (push) window.scrollTo(0, 0); return; }
+  const first = curView === null;
+  if (!first) scrolls[curView] = window.scrollY;
   $$('.bnav button').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === id));
   VIEWS.forEach(v => $('#tab-'+v).hidden = v !== id);
-  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#'+id);
-  store.set('tab', id);
-  if (scroll) window.scrollTo(0, 0);
+  if (push) history.pushState(null, '', '#'+id); else if (location.hash.slice(1) !== id) history.replaceState(null, '', '#'+id);
+  curView = id; store.set('tab', id);
+  if (!first) window.scrollTo(0, push ? 0 : scrolls[id] || 0);
   if (id === 'ideas') setTimeout(() => loadLeaflet(drawMap), 0);
 }
 renderNow(); renderPlan(); renderReport(); renderBudget(true);
-$$('.bnav button').forEach(t => t.onclick = () => showView(t.dataset.tab));
-window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
-document.addEventListener('visibilitychange', () => { if (!document.hidden){ renderNow(); renderPlan(); } });
-showView(location.hash.slice(1) || store.get('tab','home'), {scroll:false});
+$$('.bnav button').forEach(t => t.onclick = () => showView(t.dataset.tab, true));
+window.addEventListener('popstate', () => showView(location.hash.slice(1)));
+showView(location.hash.slice(1) || store.get('tab','home'));
+
+/* 켜 둔 채 시간이 지나도 맞게: 날짜나 다음 일정이 바뀌면 다시 그려요 */
+const upcoming = () => tripDay() >= 0 ? nextStop(tripDay()) : null;
+let seenDay = dayIndex(), seenNext = upcoming();
+function refresh(){
+  if (document.hidden) return;
+  const d = dayIndex(), n = upcoming();
+  if (d === seenDay && n === seenNext) return;
+  if (d !== seenDay){ curDay = mapDay = Math.max(0, tripDay()); rainMode = false; renderReport(); drawMap(); }
+  seenDay = d; seenNext = n; renderNow(); renderPlan();
+}
+document.addEventListener('visibilitychange', refresh);
+setInterval(refresh, 60000);
 
 /* ---------- 오프라인 지원 ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', {scope:'../'}).catch(() => {});

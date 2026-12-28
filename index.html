@@ -42,10 +42,10 @@
 .day{padding-top:34px;scroll-margin-top:52px}
 .day h3{font-size:20px;letter-spacing:-.015em}
 </style>
-<script src="common.js?v=1"></script>
+<script src="common.js?v=2"></script>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header class="hero"><div class="topbar"><h1>가족여행</h1><button class="textbtn" type="button" data-theme-toggle>어두운 화면</button></div>
     <p class="lead" style="margin-top:0">엄마, 아빠, 나. 우리 가족 여행 모음</p></header>
 
@@ -54,9 +54,9 @@
     <button type="button" role="tab" id="segReports" aria-controls="viewReports" aria-selected="false">여행 리포트</button>
   </div>
 
-  <main id="viewTrips" role="tabpanel" aria-labelledby="segTrips"></main>
-  <main id="viewReports" role="tabpanel" aria-labelledby="segReports" hidden></main>
-</div>
+  <div id="viewTrips" role="tabpanel" aria-labelledby="segTrips"></div>
+  <div id="viewReports" role="tabpanel" aria-labelledby="segReports" hidden></div>
+</main>
 
 <!-- 여행편마다 report.js 한 줄 추가 -->
 <script src="fukuoka/report.js"></script>
@@ -105,15 +105,18 @@ $('#viewReports').innerHTML = REPORTS.map(({t, days}, ri) => {
     </div></details>`;
 }).join('') || '<p class="empty">여행을 다녀오면 리포트가 여기에 모여요.</p>';
 
-const showSeg = (rep, save) => {
+const showSeg = (rep, push) => {
+  if (push && rep === !$('#viewReports').hidden) return;
   $('#viewTrips').hidden = rep; $('#viewReports').hidden = !rep;
   $('#segTrips').setAttribute('aria-selected', !rep); $('#segReports').setAttribute('aria-selected', rep);
-  if (save) history.replaceState(null, '', rep ? '#reports' : location.pathname + location.search);
+  if (push) history.pushState(null, '', rep ? '#reports' : location.pathname + location.search);
 };
 $('#segTrips').onclick = () => showSeg(false, true);
 $('#segReports').onclick = () => showSeg(true, true);
 const fromHash = () => showSeg(location.hash === '#reports');
-addEventListener('hashchange', fromHash); fromHash();
+addEventListener('popstate', fromHash); fromHash();
+/* 켜 둔 채 날짜가 바뀌면 새로 열어요 */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && new Date().toDateString() !== today.toDateString()) location.reload(); });
 $$('[data-jump]').forEach(b => b.onclick = () => document.getElementById(b.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
