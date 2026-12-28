@@ -1,0 +1,106 @@
+/* 가족여행 공용 디자인 — 첫 화면과 모든 여행편이 함께 써요.
+   원칙: 남색(--primary)은 선택·버튼, 빨강(--accent)은 '지금·다음·부족'에만. 상자 대신 여백과 선으로 나눠요.
+   고치면 각 페이지의 common.css?v= 숫자와 sw.js를 함께 올려요 */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f3f5f7; --line:#e2e6ea; --track:#e6eaee;
+  --text:#151a21; --text-2:#47505c; --text-3:#66707d;
+  --primary:#1f2f4d; --on-primary:#ffffff; --tint:#a9b6cc; --panel:#1f2f4d; --accent:#c23a24;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#11151a; --soft:#1c2229; --line:#2c343d; --track:#28303a;
+    --text:#eef1f4; --text-2:#bcc4cd; --text-3:#96a0ac;
+    --primary:#b3c5e8; --on-primary:#11151a; --tint:#56688a; --panel:#22324f; --accent:#ff8a73;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#11151a; --soft:#1c2229; --line:#2c343d; --track:#28303a;
+  --text:#eef1f4; --text-2:#bcc4cd; --text-3:#96a0ac;
+  --primary:#b3c5e8; --on-primary:#11151a; --tint:#56688a; --panel:#22324f; --accent:#ff8a73;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 56px max(20px,env(safe-area-inset-left,0px))}
+h1{font-size:30px;font-weight:800;line-height:1.25;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:20px;font-weight:700;line-height:1.35;letter-spacing:-.015em;margin:44px 0 10px}
+h3{font-size:17px;font-weight:700;line-height:1.4;margin:0}
+p{margin:0}
+.lead{color:var(--text-2);margin-top:6px}
+.muted{color:var(--text-3);font-size:14px}
+.foot{color:var(--text-3);font-size:14px;margin-top:44px}
+.num,time,.amt{font-variant-numeric:tabular-nums}
+.accent{color:var(--accent)}
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:60px;margin-bottom:8px}
+.textbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--text-2);font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.back::before{content:"";width:8px;height:8px;margin:0 8px 0 3px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:0 15px;border:0;border-radius:10px;background:var(--soft);color:var(--text);font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;color:var(--primary);white-space:nowrap}
+.tag.hot{color:var(--accent)}
+
+/* 탭 */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tabs button{border:0;background:none;min-height:54px;padding:8px 2px;color:var(--text-3);font-size:16px;font-weight:600;line-height:1.3;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button small{display:block;font-size:13px;font-weight:500}
+.tabs button[aria-selected="true"]{color:var(--primary);font-weight:800;border-bottom-color:var(--primary)}
+.tabs button:focus-visible{outline-offset:-3px}
+
+/* 접는 줄 */
+.fold{border-bottom:1px solid var(--line)}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 0;font-weight:600}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 2px;border:solid var(--text-3);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fold>summary:not(:has(.amt))::after{margin-left:auto}
+.fold[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.fold>summary .muted{font-weight:400}
+.fold>summary .amt{margin-left:auto;font-weight:700}
+.fold .in{padding:0 0 18px;color:var(--text-2);font-size:15px}
+.fold .in b{color:var(--text)}
+.folds{border-top:1px solid var(--line)}
+.mini>summary{list-style:none;cursor:pointer;color:var(--text-3);font-weight:600;font-size:14px;line-height:36px}
+.mini>summary::-webkit-details-marker{display:none}
+.mini>summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mini[open]>summary::after{margin-bottom:0;transform:rotate(225deg)}
+.plain{margin:0;padding-left:20px}
+.plain li+li{margin-top:6px}
+
+/* 이름–금액 줄 */
+.ledger{list-style:none;margin:0;padding:0;font-size:15px}
+.ledger li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0;color:var(--text-2)}
+.ledger li+li{border-top:1px solid var(--line)}
+.ledger small{display:block;color:var(--text-3);font-size:13px}
+.ledger b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger .sum{font-weight:700;color:var(--text)}
+
+/* 하루 이야기와 사진 */
+.diary{list-style:none;margin:14px 0 0;padding:0}
+.diary li{display:grid;grid-template-columns:52px 1fr;gap:4px;padding:5px 0;color:var(--text-2)}
+.diary time{font-weight:700;color:var(--text)}
+.diary .full{grid-column:1/-1}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;margin-top:18px}
+.photos figure{margin:0;min-width:0}
+.photos button{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--soft);cursor:zoom-in}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{color:var(--text-3);font-size:14px;line-height:1.45;margin-top:6px}
+@media (max-width:639px){.photos figure:first-child:nth-last-child(odd){grid-column:1/-1}}
+@media (min-width:640px){.photos{grid-template-columns:repeat(3,1fr)}}
+
+/* 사진 크게 보기 */
+.lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0d0f12;color:#fff}
+.lb .in{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:max(10px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
+.lb .bar{display:flex;align-items:center;justify-content:space-between}
+.lb button{border:0;border-radius:10px;background:#2a2e34;color:#fff;font-weight:600;min-height:48px;padding:0 18px;cursor:pointer}
+.lb button:focus-visible{outline-color:#fff}
+.lb .stage{min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .cap{text-align:center;margin:10px 0 12px}
+.lb .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media print{.bnav,.topbar .textbtn{display:none}}

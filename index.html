@@ -23,256 +23,98 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://fuzzword0z-hue.github.io/travel/og-image.jpg">
 <meta name="description" content="우리 가족 여행 일정·동선·예산·준비물을 한눈에">
+<link rel="stylesheet" href="common.css?v=1">
 <style>
-/* 가족여행 허브 — 여행편 카드 목록. 각 여행편 페이지와 같은 색 토큰을 써요 */
-:root{
-  color-scheme: light;
-  --bg:#f6f3ee; --surface:#ffffff; --surface-2:#f1ece4; --line:#e4ddd2;
-  --text:#1d1b19; --text-2:#5f5a54; --text-3:#8d867d;
-  --accent:#c8452f; --accent-soft:#fbe9e4; --navy:#1f2f4d; --navy-soft:#e7ecf5;
-  --ok:#2f7d4f; --ok-soft:#e3f2e8;
-  --shadow:0 1px 2px rgba(30,25,20,.06),0 4px 16px rgba(30,25,20,.05);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --bg:#141311; --surface:#1d1c1a; --surface-2:#262421; --line:#34312d;
-    --text:#f1ede7; --text-2:#b7b0a6; --text-3:#857e74;
-    --accent:#ee6a52; --accent-soft:#3a221d; --navy:#9fb4dc; --navy-soft:#1f2635;
-    --ok:#5fc187; --ok-soft:#1c2e23; --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --bg:#141311; --surface:#1d1c1a; --surface-2:#262421; --line:#34312d;
-  --text:#f1ede7; --text-2:#b7b0a6; --text-3:#857e74;
-  --accent:#ee6a52; --accent-soft:#3a221d; --navy:#9fb4dc; --navy-soft:#1f2635;
-  --ok:#5fc187; --ok-soft:#1c2e23; --shadow:none;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
-.wrap{max-width:880px;margin:0 auto;padding-block:0 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.hero{padding:36px 0 8px;position:relative}
-.hero .eyebrow{font-size:13px;color:var(--accent);font-weight:800;letter-spacing:.08em}
-.hero h1{font-size:34px;line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em;text-wrap:balance}
-.hero p{margin:0;color:var(--text-2)}
-.faces{font-size:30px;margin-top:12px;letter-spacing:2px}
-.theme-btn{position:absolute;right:0;top:36px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
-.next{margin-top:18px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--navy);color:var(--bg);text-decoration:none}
-.next .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.next .t{font-size:13.5px;opacity:.9}
-.next .t b{display:block;font-size:15px;opacity:1}
-.next .go{margin-left:auto;font-weight:800}
-.sec{font-size:15px;color:var(--text-2);font-weight:800;margin:28px 0 10px;display:flex;align-items:center;gap:8px}
-.sec span{font-size:12.5px;color:var(--text-3);font-weight:600}
-.trips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (max-width:640px){.trips{grid-template-columns:1fr}}
-.trip{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s}
-.trip:hover{transform:translateY(-2px)}
-.trip:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-.cover{position:relative;height:132px;display:flex;align-items:center;justify-content:center;font-size:64px}
-.cover .no{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.85);color:#1d1b19;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
-.cover .st{position:absolute;right:12px;top:12px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#1f2f4d;color:#fff}
-.cover .st.done{background:#2f7d4f}
-.cover .st.now{background:#c8452f}
-.tb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
-.tt{font-size:19px;font-weight:800;letter-spacing:-.01em}
-.meta{font-size:13.5px;color:var(--text-2);display:flex;flex-wrap:wrap;gap:4px 12px}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-.tags span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
-.open{margin-top:6px;font-size:13.5px;font-weight:800;color:var(--accent)}
-.empty{border:2px dashed var(--line);border-radius:18px;padding:22px 16px;text-align:center;color:var(--text-3);font-size:14px}
-.empty .e{font-size:32px;display:block;margin-bottom:6px}
-.seg{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px -4px 0;padding:8px 4px;background:var(--bg)}
-.seg button{border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:12px;min-height:46px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
-.seg button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
-.seg button:focus-visible,.chips a:focus-visible,.ph button:focus-visible,.lb button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.rep{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-top:14px;box-shadow:var(--shadow)}
-.rep>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:12px}
-.rep>summary::-webkit-details-marker{display:none}
-.rep>summary img{width:88px;height:88px;object-fit:cover;border-radius:12px;flex:none;background:var(--surface-2)}
-.rep .rt{font-size:19px;font-weight:800;letter-spacing:-.01em}
-.rep .rm{font-size:14px;color:var(--text-2)}
-.rep .chev{margin-left:auto;font-size:22px;color:var(--text-3);transition:transform .15s;padding-right:6px}
-.rep[open] .chev{transform:rotate(90deg)}
-.rb{padding:0 14px 16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips a{font-size:14px;font-weight:700;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px}
-.rd{padding-top:22px;scroll-margin-top:62px}
-.rd h3{margin:0;font-size:18px;line-height:1.35}
-.rd .dt{font-size:13.5px;font-weight:800}
-.rd ul{margin:10px 0 0;padding:0;list-style:none;font-size:15.5px;line-height:1.6;color:var(--text-2)}
-.rd li+li{margin-top:7px}
-.ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-@media (min-width:700px){.ph{grid-template-columns:repeat(3,1fr)}}
-.ph figure{margin:0;min-width:0}
-.ph button{display:block;width:100%;padding:0;border:0;background:var(--surface-2);border-radius:12px;overflow:hidden;cursor:zoom-in}
-.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.ph figcaption{font-size:13px;color:var(--text-2);margin-top:5px}
-@media (max-width:699px){.ph figure:first-child:nth-last-child(odd){grid-column:1/-1}}
-.more{display:block;margin-top:20px;padding:13px;border-radius:12px;background:var(--surface-2);color:var(--accent);font-weight:800;text-align:center;text-decoration:none}
-.lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(12,11,10,.95);color:#fff}
-.lb::backdrop{background:rgba(12,11,10,.95)}
-.lb .in{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:max(10px,env(safe-area-inset-top,0px)) 12px max(14px,env(safe-area-inset-bottom,0px))}
-.lb .bar{display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.lb button{border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:16px;font-weight:700;min-width:48px;min-height:48px;padding:0 18px;cursor:pointer}
-.lb .stage{min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
-.lb img{max-width:100%;max-height:100%;object-fit:contain}
-.lb .cap{text-align:center;font-size:15px;margin:10px 0 12px}
-.lb .nav{display:flex;justify-content:space-between;gap:10px}
-.lb .nav button{flex:1}
-.foot{margin-top:32px;color:var(--text-3);font-size:12.5px;text-align:center}
+.hero{padding:36px 0 18px}
+.hero .topbar{min-height:0;margin:0;align-items:flex-start}
+.trip{display:block;text-decoration:none;margin-top:26px}
+.trip img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--soft)}
+.trip .tag{font-size:15px;margin-top:16px}
+.trip h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.trip p{color:var(--text-2)}
+.trip .go{display:flex;margin-top:14px;background:var(--primary);color:var(--on-primary);min-height:50px;font-size:16px}
+.empty{color:var(--text-3);margin-top:26px}
+.rep>summary{padding:18px 0}
+.rep>summary img{width:76px;height:76px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none}
+.rep .rt{display:block;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+.rep>summary::after{margin-left:auto}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.day{padding-top:34px;scroll-margin-top:52px}
+.day h3{font-size:20px;letter-spacing:-.015em}
 </style>
+<script src="common.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <div class="eyebrow">FAMILY TRIP</div>
-    <h1>가족여행 🧳</h1>
-    <p>엄마 · 아빠 · 나, 우리 가족이 함께 떠나는 여행 모음</p>
-    <div class="faces" aria-hidden="true">👨👩👧</div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 전환">🌓</button>
-  </header>
+  <header class="hero"><div class="topbar"><h1>가족여행</h1><button class="textbtn" type="button" data-theme-toggle>어두운 화면</button></div>
+    <p class="lead" style="margin-top:0">엄마, 아빠, 나. 우리 가족 여행 모음</p></header>
 
-  <div class="seg" role="tablist" aria-label="보기 선택">
-    <button type="button" role="tab" id="segTrips" aria-controls="viewTrips" aria-selected="true">🧳 여행편</button>
-    <button type="button" role="tab" id="segReports" aria-controls="viewReports" aria-selected="false">📖 여행 리포트</button>
+  <div class="tabs" role="tablist" aria-label="보기 선택">
+    <button type="button" role="tab" id="segTrips" aria-controls="viewTrips" aria-selected="true">여행편</button>
+    <button type="button" role="tab" id="segReports" aria-controls="viewReports" aria-selected="false">여행 리포트</button>
   </div>
 
-  <main id="viewTrips" role="tabpanel" aria-labelledby="segTrips">
-  <a class="next" id="nextTrip" hidden></a>
-
-  <h2 class="sec">✈️ 다가오는 여행 <span id="upCount"></span></h2>
-  <div class="trips" id="upcoming"></div>
-
-  <h2 class="sec">📸 다녀온 여행 <span id="pastCount"></span></h2>
-  <div class="trips" id="past"></div>
-
-  <p class="foot">각 여행편을 눌러 일정·동선·예산·준비물을 확인하세요. 한 번 열어둔 여행편은 데이터 없이도 열려요.</p>
-  </main>
-
-  <main id="viewReports" role="tabpanel" aria-labelledby="segReports" hidden>
-    <div id="reports"></div>
-    <p class="foot">다녀온 날의 사진과 이야기만 모았어요. 사진을 누르면 크게 볼 수 있어요.</p>
-  </main>
+  <main id="viewTrips" role="tabpanel" aria-labelledby="segTrips"></main>
+  <main id="viewReports" role="tabpanel" aria-labelledby="segReports" hidden></main>
 </div>
-
-<dialog class="lb" id="lb" aria-label="사진 크게 보기"><div class="in">
-  <div class="bar"><span id="lbNo"></span><button type="button" id="lbClose" aria-label="닫기">✕ 닫기</button></div>
-  <div class="stage" id="lbStage"><img id="lbImg" alt=""></div>
-  <div><div class="cap" id="lbCap"></div><div class="nav"><button type="button" id="lbPrev">‹ 이전</button><button type="button" id="lbNext">다음 ›</button></div></div>
-</div></dialog>
 
 <!-- 여행편마다 report.js 한 줄 추가 -->
 <script src="fukuoka/report.js"></script>
 <script>
 /* ---------- 여행편 목록 ----------
    새 여행을 추가할 때: 폴더(예: jeju/)를 만들고 아래에 한 줄 추가 + sw.js의 TRIPS에 폴더 이름 추가
-   리포트 모아보기: 위쪽에 <script src="폴더/report.js"> 한 줄 추가 */
+   리포트 모아보기: 위쪽에 <script src="폴더/report.js"> 한 줄 추가. photo는 카드에 보이는 대표 사진이에요 */
 const TRIPS = [
-  {no:1, path:'fukuoka/', title:'후쿠오카 여행편', emoji:'🍜', place:'🇯🇵 일본 후쿠오카', start:'2026-12-26', end:'2026-12-29',
-   members:'엄마 · 아빠 · 나', cover:['#ffe3d6','#ffd0bf'], tags:['이치란 라멘','하츠키 와규','오호리 공원','시로가네사보 팬케이크','하카타역 쇼핑']},
+  {path:'fukuoka/', title:'후쿠오카 여행편', place:'일본 후쿠오카', start:'2026-12-26', end:'2026-12-29', photo:'photos/d1-nakasu-night.jpg',
+   tags:['이치란 라멘','하츠키 와규','오호리 공원','시로가네사보 팬케이크','하카타역 쇼핑']},
 ];
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
-const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const DOW = ['일','월','화','수','목','금','토'];
-const fmt = s => { const d = day(s); return `${d.getMonth()+1}/${d.getDate()} (${DOW[d.getDay()]})`; };
+const fmt = s => { const d = day(s); return `${d.getMonth()+1}월 ${d.getDate()}일(${DOW[d.getDay()]})`; };
+const gap = (a, b) => Math.round((b - a) / 86400000);
 
-function status(t){
-  const s = day(t.start), e = day(t.end);
-  const nights = Math.round((e - s) / 86400000);
-  const label = `${nights}박 ${nights+1}일`;
-  if (today < s) { const n = Math.round((s - today) / 86400000); return {k:'up', chip:`D-${n}`, n, label}; }
-  if (today <= e) { const n = Math.round((today - s) / 86400000) + 1; return {k:'now', chip:`여행 중 · ${n}일차`, n:0, label}; }
-  return {k:'done', chip:'다녀왔어요', n:Infinity, label};
-}
 function card(t){
-  const st = status(t);
-  return `<a class="trip" href="${esc(t.path)}">
-    <div class="cover" style="background:linear-gradient(135deg,${t.cover[0]},${t.cover[1]})">
-      <span class="no">여행편 #${t.no}</span><span class="st ${st.k}">${st.chip}</span>
-      <span aria-hidden="true">${t.emoji}</span></div>
-    <div class="tb">
-      <div class="tt">${esc(t.title)}</div>
-      <div class="meta"><span>${esc(t.place)}</span><span>${fmt(t.start)} – ${fmt(t.end)} · ${st.label}</span><span>${esc(t.members)}</span></div>
-      <div class="tags">${t.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-      <div class="open">일정 보러 가기 →</div>
-    </div></a>`;
+  const s = day(t.start), e = day(t.end), n = gap(s, e);
+  const [cls, st] = today < s ? ['', `${gap(today, s)}일 남았어요`] : today <= e ? ['hot', `여행 중 · ${gap(s, today)+1}일차`] : ['', '다녀왔어요'];
+  return `<a class="trip" href="${esc(t.path)}">${t.photo ? `<img src="${esc(t.path + t.photo)}" alt="">` : ''}
+    <span class="tag ${cls}">${st}</span><h3>${esc(t.title)}</h3>
+    <p>${fmt(t.start)} – ${fmt(t.end)}, ${n}박 ${n+1}일</p><p class="muted">${t.tags.map(esc).join(' · ')}</p>
+    <span class="btn go">${today > e ? '여행 돌아보기' : '일정 보기'}</span></a>`;
 }
-const list = TRIPS.map(t => ({t, st:status(t)}));
-const up = list.filter(x => x.st.k !== 'done').sort((a,b) => day(a.t.start) - day(b.t.start));
-const past = list.filter(x => x.st.k === 'done').sort((a,b) => day(b.t.start) - day(a.t.start));
-$('#upcoming').innerHTML = up.length ? up.map(x=>card(x.t)).join('') : '<div class="empty"><span class="e">🗺️</span>다음 여행을 계획하면 여기에 생겨요</div>';
-$('#past').innerHTML = past.length ? past.map(x=>card(x.t)).join('') : '<div class="empty"><span class="e">📸</span>첫 여행이 끝나면 여기에 모여요</div>';
-$('#upCount').textContent = up.length ? `${up.length}개` : '';
-$('#pastCount').textContent = past.length ? `${past.length}개` : '';
-if (up.length){
-  const n = up[0], st = n.st;
-  const el = $('#nextTrip'); el.hidden = false; el.href = n.t.path;
-  el.innerHTML = `<span class="big">${st.k==='now' ? '🧳' : st.chip}</span><span class="t"><b>${st.k==='now' ? '지금 여행 중이에요' : '다음 여행까지'}</b>${esc(n.t.title)} · ${fmt(n.t.start)} 출발</span><span class="go">→</span>`;
-}
+const up = TRIPS.filter(t => today <= day(t.end)).sort((a,b) => day(a.start) - day(b.start));
+const past = TRIPS.filter(t => today > day(t.end)).sort((a,b) => day(b.start) - day(a.start));
+$('#viewTrips').innerHTML = (up.length ? up.map(card).join('') : '<p class="empty">다음 여행을 계획하면 여기에 생겨요.</p>')
+  + (past.length ? `<h2>다녀온 여행</h2>${past.map(card).join('')}` : '');
 
 /* ---------- 여행 리포트 모아보기 ----------
    각 여행편 폴더의 report.js(window.TRIP_REPORTS)를 읽어요. 최근 여행이 먼저, 첫 번째만 펼쳐서 보여줘요 */
 const REPORTS = TRIPS.map(t => ({t, days:(window.TRIP_REPORTS || {})[t.path] || []}))
   .filter(r => r.days.length).sort((a,b) => day(b.t.start) - day(a.t.start));
-const SHOTS = [];
-const thumb = (t, src) => t.path + src.replace('photos/', 'photos/t/');
-$('#reports').innerHTML = REPORTS.map((r, ri) => {
-  const {t, days} = r, photos = days.flatMap(d => d.actual.photos || []);
-  const cover = photos[0];
-  return `<details class="rep" ${ri === 0 ? 'open' : ''}>
-    <summary>${cover ? `<img src="${esc(thumb(t, cover.src))}" alt="">` : ''}
-      <span><span class="rt">${esc(t.title)} ${t.emoji}</span><br><span class="rm">${fmt(t.start)} – ${fmt(t.end)}<br>${days.length}일 기록 · 사진 ${photos.length}장</span></span>
-      <span class="chev" aria-hidden="true">›</span></summary>
-    <div class="rb">
-      <div class="chips">${days.map((d,i) => `<a href="#r${t.no}-${i+1}" data-jump="r${t.no}-${i+1}">${esc(d.day)}</a>`).join('')}</div>
-      ${days.map((d,i) => `<section class="rd" id="r${t.no}-${i+1}">
-        <div class="dt" style="color:${d.color}">${esc(d.day)} · ${esc(d.date)}</div>
-        <h3>${esc(d.title)}</h3>
-        <ul>${(d.actual.diary || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="ph">${(d.actual.photos || []).map(p => { const n = SHOTS.push({src:t.path + p.src, cap:p.cap}) - 1;
-          return `<figure><button type="button" data-shot="${n}" aria-label="${esc(p.cap)} 크게 보기"><img loading="lazy" src="${esc(thumb(t, p.src))}" alt="${esc(p.cap)}"></button><figcaption>${esc(p.cap)}</figcaption></figure>`; }).join('')}</div>
-      </section>`).join('')}
-      <a class="more" href="${esc(t.path)}#ideas">🗺️ 지도와 쓴 돈까지 자세히 보기 →</a>
+$('#viewReports').innerHTML = REPORTS.map(({t, days}, ri) => {
+  const photos = days.flatMap(d => d.actual.photos || []), id = i => `r${ri}-${i+1}`;
+  return `<details class="fold rep" ${ri === 0 ? 'open' : ''}>
+    <summary>${photos[0] ? `<img src="${esc(t.path + photos[0].src.replace('photos/','photos/t/'))}" alt="">` : ''}
+      <span><span class="rt">${esc(t.title)}</span><span class="muted">${fmt(t.start)} – ${fmt(t.end)}<br>${days.length}일 기록, 사진 ${photos.length}장</span></span></summary>
+    <div data-gallery>
+      <div class="jump">${days.map((d,i) => `<button type="button" class="btn" data-jump="${id(i)}">${esc(d.day)}</button>`).join('')}</div>
+      ${days.map((d,i) => `<section class="day" id="${id(i)}"><span class="tag">${esc(d.day)} · ${esc(d.date)}</span><h3>${esc(d.title)}</h3>
+        ${diaryHTML(d.actual.diary)}${photosHTML(d.actual.photos, t.path)}</section>`).join('')}
+      <p style="padding:30px 0"><a class="btn" href="${esc(t.path)}#ideas">지도와 쓴 돈까지 보기</a></p>
     </div></details>`;
-}).join('') || '<div class="empty" style="margin-top:14px"><span class="e">📖</span>여행을 다녀오면 리포트가 여기에 모여요</div>';
+}).join('') || '<p class="empty">여행을 다녀오면 리포트가 여기에 모여요.</p>';
 
-const showSeg = (rep, jump) => {
+const showSeg = (rep, save) => {
   $('#viewTrips').hidden = rep; $('#viewReports').hidden = !rep;
   $('#segTrips').setAttribute('aria-selected', !rep); $('#segReports').setAttribute('aria-selected', rep);
-  if (jump) history.replaceState(null, '', rep ? '#reports' : location.pathname + location.search);
+  if (save) history.replaceState(null, '', rep ? '#reports' : location.pathname + location.search);
 };
 $('#segTrips').onclick = () => showSeg(false, true);
 $('#segReports').onclick = () => showSeg(true, true);
 const fromHash = () => showSeg(location.hash === '#reports');
 addEventListener('hashchange', fromHash); fromHash();
-document.querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
-
-/* 사진 크게 보기 */
-let shot = 0; const lb = $('#lb');
-const showShot = n => { shot = (n + SHOTS.length) % SHOTS.length; const p = SHOTS[shot]; $('#lbImg').src = p.src; $('#lbImg').alt = p.cap; $('#lbCap').textContent = p.cap; $('#lbNo').textContent = `${shot+1} / ${SHOTS.length}`; };
-document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { showShot(+b.dataset.shot); lb.showModal(); });
-$('#lbClose').onclick = () => lb.close();
-$('#lbPrev').onclick = () => showShot(shot - 1);
-$('#lbNext').onclick = () => showShot(shot + 1);
-lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showShot(shot - 1); if (e.key === 'ArrowRight') showShot(shot + 1); });
-let sx = null;
-$('#lbStage').addEventListener('touchstart', e => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive:true});
-$('#lbStage').addEventListener('touchend', e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 50) showShot(shot + (d < 0 ? 1 : -1)); });
-
-/* 테마 (여행편 페이지와 같은 설정을 써요) */
-try { const t = JSON.parse(localStorage.getItem('fuk26:theme')); if (t) document.documentElement.dataset.theme = t; } catch(e) {}
-$('#themeBtn').onclick = () => {
-  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('fuk26:theme', JSON.stringify(next)); } catch(e) {}
-};
+$$('[data-jump]').forEach(b => b.onclick = () => document.getElementById(b.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
