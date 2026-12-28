@@ -303,18 +303,19 @@ $('#resvList').innerHTML = RESV.map(([t,d,on]) => `<div style="margin:0 0 8px"><
 const HOTEL = '9 Hotel Hakata, 9-16 Reisenmachi, Hakata Ward, Fukuoka';
 const OWAN = '食堂おわん, 9-20 Reisenmachi, Hakata Ward, Fukuoka';
 const D1_B = {
-  date:'12/26', dow:'토', title:'도착 · 이치란 · 나카스 야경', summary:'택시로 호텔 → 이치란 라멘 → 가와바타 상점가 → 나카스 야타이 거리 → 펭귄 베이커리',
+  date:'12/26', dow:'토', title:'도착 · 나카스 야경 · 이치란', summary:'택시로 호텔 → 기온마치 → 가와바타 상점가 → 나카스 강변 → 이치란 라멘 → 펭귄 베이커리',
   done:true,
   items:[
     {t:'15:35', title:'청주 출발 → 후쿠오카', desc:'17:00 도착 비행기', key:true},
     {t:'도착', title:'후쿠오카공항 세븐뱅크 ATM', desc:'트래블로그로 ¥30,000 인출 (수수료 면제)'},
     {mv:true, mode:'택시', dur:'공항 → 호텔', cost:'¥2,600 (트래블월렛)'},
-    {t:'체크인', title:'9호텔 하카타', desc:'숙박세 ¥2,700은 현금으로 냈어요', q:HOTEL},
-    {t:'저녁', end:'50분 넘게 대기', title:'이치란 라멘 총본점', desc:'눈바람 속에서 기다려 먹은 첫 끼 · 3명 ¥5,220', pay:'card', q:'Ichiran Ramen Main Store Nakasu', key:true},
-    {t:'밤', title:'가와바타 상점가 → 나카스 야타이 거리', desc:'나카스 강으로 가면서 상점가를 보고, 포장마차 거리와 강변 야경을 구경했어요', q:'Nakasu Yatai Fukuoka', key:true},
-    {t:'밤', title:'펭귄 베이커리 Coco 니시나카스점', desc:'아빠가 빵을 드시고 싶어 해서 들른 빵집 · ¥1,146', pay:'card', q:'ペンギンベーカリー Coco 西中洲店'},
+    {t:'18:06', title:'9호텔 하카타 도착', desc:'택시 요금을 내고 들어가 18:15쯤까지 짐을 풀었어요 · 숙박세 ¥2,700은 현금', q:HOTEL},
+    {t:'18:15', title:'기온마치 → 가와바타 상점가 → 나카스 강변', desc:'상점가를 지나 강 쪽으로 걸으며 포장마차 거리와 강변 야경을 구경했어요', q:'Nakasu Yatai Fukuoka', key:true},
+    {t:'19:44', end:'50분~1시간 대기 후 입장', title:'이치란 라멘 총본점', desc:'눈바람 속에서 기다려 먹은 첫 끼. 키오스크에서 결제하고 앉았어요 · 3명 ¥5,220', pay:'card', q:'Ichiran Ramen Main Store Nakasu', key:true},
+    {t:'20:15', title:'맞은편 패밀리마트', desc:'간식을 사려다 마땅한 게 없어서 구경만 했어요'},
+    {t:'20:41', title:'펭귄 베이커리 Coco 니시나카스점', desc:'아빠가 빵을 드시고 싶어 해서 들른 빵집 · ¥1,146', pay:'card', q:'ペンギンベーカリー Coco 西中洲店'},
     {mv:true, mode:'도보', dur:'빵집 → 호텔', cost:'무료'},
-    {t:'밤', title:'호텔 복귀', desc:''},
+    {t:'21:00', title:'호텔 복귀', desc:'9시쯤 도착'},
   ]
 };
 
@@ -462,15 +463,15 @@ function renderPlan(){
 const ACTUAL_DATA = (window.TRIP_REPORTS || {})['fukuoka/'] || [];
 const ACTUAL = ACTUAL_DATA.map(d => d.actual);
 const REPORT = [
-  {day:'1일차', date:'12/26 (토)', title:'도착 · 이치란 · 나카스 야경',
+  {day:'1일차', date:'12/26 (토)', title:'도착 · 나카스 야경 · 이치란',
    spots:[
     {n:'9호텔 하카타', ll:[33.5925,130.4090], q:HOTEL, d:'나카스·가와바타 상점가·기온역이 모두 걸어서 5~10분인 위치. 이번 여행의 거점이에요.'},
-    {n:'이치란 라멘 총본점', ll:[33.5935,130.4052], q:'Ichiran Ramen Main Store Nakasu', img:'Ichiran_Ramen.JPG', d:'1인 칸막이 ‘맛집중 카운터’로 유명한 이치란의 본점. 진한 돈코츠 국물에 잡내 없이 깔끔하다는 평이 많아요.',
-      menu:['<b>천연 돈코츠 라멘</b> — 기본 한 그릇에 맛 설정표(국물 진하기·기름·마늘·파·차슈·비밀 매운 소스)를 체크','<b>반숙 달걀·차슈 추가</b>가 인기 토핑','면 추가(카에다마)로 2번째 면을 주문하는 사람이 많아요'], tip:'부모님은 ‘비밀 소스’를 기본(1/2)보다 약하게 시작하세요. 웨이팅 30~60분 각오.'},
     {n:'가와바타 상점가', ll:[33.5940,130.4072], q:'Kawabata Shopping Arcade Fukuoka', img:'Hakata_Kawabata-dori_Shopping_Street_20170918-2.jpg', d:'나카스카와바타역과 바로 이어지는 오래된 아케이드 상점가. 비 오는 날에도 구경하기 좋아요.'},
-    {n:'펭귄 베이커리 Coco 니시나카스점', ll:[33.5868,130.4038], q:'ペンギンベーカリー Coco 西中洲店', photo:'photos/d1-penguin-bakery.jpg', d:'나카스 강변 근처의 빵집. 다음 날 아침에 먹을 빵을 샀어요.'},
     {n:'나카스 강변 · 야타이', ll:[33.5893,130.4048], q:'Nakasu Yatai Fukuoka', img:'Nakasu_Yatai_Stalls_(19979437930).jpg', d:'강을 따라 포장마차 불빛이 이어지는 후쿠오카 대표 밤 풍경. 밥 먹고 천천히 걷기 좋아요.',
       menu:['<b>야키라멘</b>(볶음 라멘)·<b>교자</b>·<b>오뎅</b>이 야타이 단골 메뉴','배부르면 오뎅 한 접시만 나눠 먹어도 충분'], tip:'현금만 받는 곳이 많아요.'},
+    {n:'이치란 라멘 총본점', ll:[33.5935,130.4052], q:'Ichiran Ramen Main Store Nakasu', img:'Ichiran_Ramen.JPG', d:'1인 칸막이 ‘맛집중 카운터’로 유명한 이치란의 본점. 진한 돈코츠 국물에 잡내 없이 깔끔하다는 평이 많아요.',
+      menu:['<b>천연 돈코츠 라멘</b> — 기본 한 그릇에 맛 설정표(국물 진하기·기름·마늘·파·차슈·비밀 매운 소스)를 체크','<b>반숙 달걀·차슈 추가</b>가 인기 토핑','면 추가(카에다마)로 2번째 면을 주문하는 사람이 많아요'], tip:'부모님은 ‘비밀 소스’를 기본(1/2)보다 약하게 시작하세요. 웨이팅 30~60분 각오.'},
+    {n:'펭귄 베이커리 Coco 니시나카스점', ll:[33.5868,130.4038], q:'ペンギンベーカリー Coco 西中洲店', photo:'photos/d1-penguin-bakery.jpg', d:'나카스 강변 근처의 빵집. 다음 날 아침에 먹을 빵을 샀어요.'},
   ]},
   {day:'2일차', date:'12/27 (일)', title:'절 산책 · 모모치 · 하츠키 · 텐진',
    spots:[
