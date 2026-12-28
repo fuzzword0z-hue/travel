@@ -40,6 +40,9 @@
 .rep>summary::after{margin-left:auto}
 .jump{display:flex;gap:8px;flex-wrap:wrap}
 .day{padding-top:34px;scroll-margin-top:52px}
+/* 일차 사이에만 구분선 — 마지막 날 아래에는 없어요 */
+.day+.day{margin-top:40px;border-top:1px solid var(--line)}
+.rep[open]:last-child{border-bottom:0}
 .day h3{font-size:20px;letter-spacing:-.015em}
 </style>
 <script src="common.js?v=2"></script>
