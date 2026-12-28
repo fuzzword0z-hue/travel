@@ -7,6 +7,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon.svg">
+<meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="theme-color" content="#1f2f4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="가족여행">
@@ -143,16 +144,16 @@ section[hidden]{display:none}
 .stop .desc{margin:4px 0 0;color:var(--text-2);font-size:14px}
 .stop .tips{margin:8px 0 0;padding:8px 10px;background:var(--surface-2);border-radius:10px;font-size:13px;color:var(--text-2)}
 .stop .tips div+div{margin-top:3px}
-.stop .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.maplink{font-size:12.5px;color:var(--navy);text-decoration:none;font-weight:600}
-.maplink:hover{text-decoration:underline}
+.stop .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.maplink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--navy);text-decoration:none;font-weight:700;font-size:14.5px}
+.maplink:hover{background:var(--surface-2)}
 .move{display:grid;grid-template-columns:58px 1fr;gap:10px;margin:0}
 .move .rail{position:relative}
 .move .rail::after{content:"";position:absolute;right:-6px;top:0;bottom:0;border-right:2px dotted var(--line)}
 .move .mv{margin:6px 0 6px 6px;padding:6px 10px;border-radius:10px;font-size:13px;color:var(--text-2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .move .mv .mode{font-weight:700;color:var(--text)}
 .move .mv .alt{flex-basis:100%;font-size:12.5px;color:var(--text-3)}
-.move .mv a{color:var(--navy);font-weight:600;text-decoration:none;font-size:12.5px}
+.move .mv a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--navy);text-decoration:none;font-weight:700;font-size:14.5px}
 /* analysis */
 .taste{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .why{margin:0;padding-left:18px;color:var(--text-2);font-size:14px}
@@ -166,6 +167,7 @@ section[hidden]{display:none}
 @media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpis .card:first-child{grid-column:1/-1}}
 .kpi .lab{font-size:12.5px;color:var(--text-3);font-weight:600}
 .kpi .val{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpis .card:first-child .val{font-size:32px}
 .kpi .sm{font-size:12.5px;color:var(--text-2)}
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .ctl{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);padding:6px 10px;border-radius:12px;font-size:13.5px;color:var(--text-2)}
@@ -343,7 +345,7 @@ details[open] .chev{transform:rotate(90deg)}
   <div class="card">
     <h3>🏨 숙소 <span class="badge b-ok">결제 완료</span></h3>
     <div style="font-weight:800;font-size:18px">9호텔 하카타</div>
-    <div style="color:var(--text-2);font-size:14px;margin-top:4px">12/26 체크인 → 12/29 체크아웃 (3박)<br>예상 체크인 <b style="color:var(--text)">18:20~18:50</b></div>
+    <div style="color:var(--text-2);font-size:14px;margin-top:4px">12/26 체크인 → 12/29 체크아웃 (3박)</div>
     <div style="color:var(--text-3);font-size:12.5px;margin-top:6px">〒812-0039 福岡市博多区冷泉町 9-16</div>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-navy">나카스 도보 10분</span><span class="badge b-navy">가와바타 상점가 도보 5분</span><span class="badge b-navy">기온역 도보 5분</span></div>
     <div style="margin-top:8px"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=9-16+Reisenmachi+Hakata+Ward+Fukuoka">📍 지도에서 보기</a></div>
@@ -358,8 +360,8 @@ details[open] .chev{transform:rotate(90deg)}
   <h3>♿ 엄마 계단 피하기 · 🚇 지하철 타는 법</h3>
   <div style="font-size:14px;color:var(--text-2)">
     <div>• <b style="color:var(--text)">후쿠오카 지하철</b>은 이용객 많은 역의 바리어프리화가 끝나서 이번에 타는 역(기온·나카스카와바타·텐진·니시진·도진마치·하카타·구시다진자마에·와타나베도리)은 엘리베이터가 있어요. 역 안에서 <b style="color:var(--text)">‘エレベーター / EV’</b> 표시를 따라가세요. 엘리베이터가 한쪽 출구에만 있는 역도 있어 조금 돌아갈 수 있어요.</div>
-    <div style="margin-top:4px">• <b style="color:var(--text)">다자이후</b>는 니시테츠 전철 환승역(후츠카이치)에 계단 구간이 있다는 후기가 있어서, 갈 때·올 때 모두 <b style="color:var(--text)">하카타 버스터미널 직행버스</b>로 바꿨어요. 버스 승차 계단은 1~2칸 — 앞문 손잡이를 잡고 천천히.</div>
-    <div style="margin-top:4px">• <b style="color:var(--text)">요금 내기</b>: 지하철은 컨택리스(터치) <b style="color:var(--text)">Visa·Mastercard·JCB·AMEX</b> 카드를 개찰구에 대면 되고, 하루 최대 ¥640으로 자동 상한돼요. <b style="color:var(--text)">카카오페이 Tap&amp;go</b>는 카카오페이 공식 안내상 <b style="color:var(--text)">안드로이드 전용</b> NFC 터치 결제로 일본 지하철에서 쓸 수 있어요(앱 → 결제하기 → 상단 Tap&amp;go 켜기 → 개찰구에 폰 대기). 단 <b style="color:var(--text)">폰·카드 1개 = 1명</b>이라 부모님은 각자 <b style="color:var(--text)">각자 개인 카드</b>(컨택리스)나 발권기 승차권으로 타요. 지하철 요금은 공용 예산이 아니라 <b style="color:var(--text)">각자 개인 카드에서 지출</b>돼요.</div>
+    <div style="margin-top:4px">• <b style="color:var(--text)">29일 오전에 다자이후에 간다면</b> 전철은 환승역(후츠카이치)에 계단 구간이 있다는 후기가 있어서, 갈 때·올 때 모두 <b style="color:var(--text)">하카타 버스터미널 직행버스</b>가 좋아요. 버스 승차 계단은 1~2칸 — 앞문 손잡이를 잡고 천천히.</div>
+    <div style="margin-top:4px">• <b style="color:var(--text)">요금 내기</b>: 지하철은 컨택리스(터치) <b style="color:var(--text)">Visa·Mastercard·JCB·AMEX</b> 카드를 개찰구에 대면 되고, 하루 최대 ¥640으로 자동 상한돼요. <b style="color:var(--text)">카카오페이 Tap&amp;go</b>는 카카오페이 공식 안내상 <b style="color:var(--text)">안드로이드 전용</b> NFC 터치 결제로 일본 지하철에서 쓸 수 있어요(앱 → 결제하기 → 상단 Tap&amp;go 켜기 → 개찰구에 폰 대기). 단 <b style="color:var(--text)">폰·카드 1개 = 1명</b>이라 트래블월렛·트래블로그·토스 카드를 한 명이 하나씩 터치해요. 트래블월렛·트래블로그로 탄 요금은 <b style="color:var(--text)">공용 예산</b>에 넣고 있어요.</div>
   </div>
 </div>
 
@@ -378,7 +380,7 @@ details[open] .chev{transform:rotate(90deg)}
 <!-- 일정 -->
 <section id="tab-plan" class="view" hidden>
   <h2 class="sec-title">일정 & 당일 동선</h2>
-  <p class="sec-desc">이동 시간·요금은 예상치(3인 기준)예요. 택시는 공항 오갈 때만 타요. ♿ 지하철은 엘리베이터로, 다자이후는 계단 많은 환승을 피해 직행버스로 다녀요. 🚇 지하철은 카드 한 장씩 각자 터치해요. 💴 현금 / 💳 카드 표시는 결제 수단 추천이에요.</p>
+  <p class="sec-desc">다녀온 날은 실제 기록으로 바꿨고, 남은 일정의 시간·요금은 예상치예요. 택시는 공항 오갈 때만 타요. ♿ 지하철은 엘리베이터로, 카드 한 장씩 각자 터치해요.</p>
   <p class="plans-hint">← 옆으로 넘겨 다른 플랜 보기 →</p>
   <div class="plans" id="planBtns"></div>
   <div class="days" id="dayBtns" role="tablist" aria-label="날짜"></div>
@@ -419,9 +421,9 @@ details[open] .chev{transform:rotate(90deg)}
     <button class="btn-sm" id="resetBudget" type="button">기본값으로</button>
   </div>
   <div class="kpis">
-    <div class="card kpi"><div class="lab">총 예상 경비</div><div class="val" id="kTotal">-</div><div class="sm" id="kTotalYen">-</div></div>
-    <div class="card kpi"><div class="lab">✅ 결제 완료</div><div class="val" id="kPaid" style="color:var(--ok)">-</div><div class="sm">항공 + 숙박 · 한국 신용카드</div></div>
-    <div class="card kpi"><div class="lab">💴 일본에서 쓸 돈</div><div class="val" id="kLocal" style="color:var(--accent)">-</div><div class="sm" id="kPer">-</div></div>
+    <div class="card kpi"><div class="lab">💴 지금까지 일본에서 쓴 돈</div><div class="val" id="kLocal" style="color:var(--accent)">-</div><div class="sm" id="kPer">-</div></div>
+    <div class="card kpi"><div class="lab">✅ 항공 + 숙박</div><div class="val" id="kPaid" style="color:var(--ok)">-</div><div class="sm">한국 신용카드 결제 완료</div></div>
+    <div class="card kpi"><div class="lab">🧳 총 예상 경비</div><div class="val" id="kTotal">-</div><div class="sm" id="kTotalYen">-</div></div>
   </div>
   <div class="card" style="margin-top:10px" id="payCard">
     <h3>💳 일본 결제 계획 · 공용 트래블 카드</h3>
@@ -459,11 +461,6 @@ details[open] .chev{transform:rotate(90deg)}
       <div>갸또러스크·사브리나 선물<div class="basis"><b style="color:var(--ok)">✅ 실제</b> · 12/28 하카타 한큐 갸또러스크 ¥11,124 + 사브리나 ¥8,683 · 토스 남은 ¥13,798</div></div>
       <input type="number" min="0" step="100" id="tossAmt" placeholder="예상 ¥" aria-label="갸또러스크 선물 예상 금액">
       <div class="sum" id="tossKRW">-</div>
-    </div>
-    <div class="tips-box" style="margin-top:6px">
-      <div>💳 계산할 때 <b>토스 카드</b>를 내야 공용 환전금과 섞이지 않아요</div>
-      <div>📦 러스크 상자는 부피가 커요 — 3일차 텐진 쇼핑 때 사서 호텔에 두면 편해요. 캐리어 공간 미리 비워두기</div>
-      <div>📍 <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AC%E3%83%88%E3%83%BC%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF%E3%83%8F%E3%83%A9%E3%83%80+%E7%A6%8F%E5%B2%A1">후쿠오카 매장 찾기 (ガトーフェスタ ハラダ)</a> — 텐진·하카타 백화점 입점 여부 확인</div>
     </div>
   </div>
   <div class="card" style="margin-top:10px">
@@ -537,7 +534,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
 /* ---------- 예약 현황 ---------- */
 const RESV = [
-  ['니시진 하츠키 본점 12/27 12:30', 'ok', '예약 완료'],
+  ['니시진 하츠키 본점 12/27 12:30', 'ok', '다녀왔어요'],
   ['쇼쿠도 오완 12/28(월) 20:30', 'ok', '예약 완료 · 현금 준비'],
   ];
 $('#resvList').innerHTML = RESV.map(([t,c,l]) => `<li><span>${esc(t)}</span><span class="badge b-${c}">${l}</span></li>`).join('');
@@ -551,26 +548,22 @@ const NANKARA = '一丁目 なんから食堂, 1-1-7 Daimyo, Chuo Ward, Fukuoka'
 const OWAN = '食堂おわん, 9-20 Reisenmachi, Hakata Ward, Fukuoka';
 const TABITOZEN = '博多とんかつ 旅と膳, 4-202 Kamikawabatamachi, Hakata Ward, Fukuoka';
 const AOKIDO = '一膳めし 青木堂, 1-11-28 Daimyo, Chuo Ward, Fukuoka';
-const KAMAKATSU = '釜かつ, 1-5-27 Torikai, Chuo Ward, Fukuoka';
-const AQUAM = 'カフェ アクアム 福岡市美術館';
 const YAKATA = 'Yakata, 6-16 Reisenmachi, Hakata Ward, Fukuoka';
 const KAUHII = '28-2 Takatori, Sawara Ward, Fukuoka';
-const HATSUKI = {t:'12:30', end:'2시간 (최대 2시간 30분)', ico:'🥩', title:'니시진 하츠키 본점 — 와규 샤브샤브·스키나베', descHtml:true, desc:'예약 완료 · 1인 ¥8,500 (세금 포함) · <b>2시간 노미호다이 포함</b> · 이마리규·사가규·이토시마규 등 규슈산 흑모와규 6품', pay:'card', tags:[['ok','예약 완료'],['acc','¥8,500/인 · 음료 무제한']], tips:['샤브샤브 / 스키나베 중 선택 — 가족끼리 미리 정해두기 (스키나베는 이토시마 날계란에 찍어 먹어요)','구성: 작은 반찬 → 특선 와규 → 채소 → 우동 → 디저트','부모님 못 드시는 재료는 미리 전달'], q:'西新 初喜 本店', key:true};
-const D1 = {
-  date:'12/26', dow:'토', title:'도착 & 나카스 야경', summary:'입국 → 체크인 → 나카스 강변 → 이치란 총본점',
-  notice:'<b>연말 입국 혼잡</b> — 한국발 항공편이 몰려 입국심사가 40~60분 걸릴 수 있어요. Visit Japan Web QR을 미리 캡처해 두세요.',
+const DONE = '✅ <b>실제로 다녀온 기록이에요</b> — 사진과 쓴 돈은 📖 리포트 탭에 있어요.';
+const D1_B = {
+  date:'12/26', dow:'토', title:'도착 · 이치란 · 나카스 야경', summary:'택시로 호텔 → 이치란 라멘 → 가와바타 상점가 → 나카스 야타이 거리 → 펭귄 베이커리',
+  notice:DONE,
   items:[
-    {t:'13:35', ico:'🛫', title:'청주공항 도착', desc:'출발 2시간 전 도착 · 수하물 위탁', q:'청주국제공항'},
-    {t:'15:35', ico:'✈️', title:'청주 출발 → 후쿠오카', desc:'비행 약 1시간 25분', key:true},
-    {t:'17:00', ico:'🛬', title:'후쿠오카공항 국제선 도착', desc:'입국심사·세관·수하물 찾기 약 40~60분 → 17:50경 택시 승차', tips:['💴 도착 로비 세븐일레븐(세븐뱅크) ATM에서 트래블로그로 1차 현금 인출 (예산 탭 참고)','🚕 GO·우버 앱 택시는 <b>A4 출구</b>로 나가서 <b>12번 예약 택시 승강장</b>(ITN reserved Taxi Stand No.12)에서 타요 — 앱에서 승차 지점을 12번으로 설정','줄 서서 타는 일반 택시는 국제선 터미널 1층 정면 승강장','3인 + 캐리어는 일반 택시 1대로 충분 (트렁크 2~3개)'], tipsHtml:true, q:'Fukuoka Airport International Terminal'},
-    {mv:true, mode:'🚕 택시 (GO·우버 앱 호출)', dur:'15~25분', cost:'앱 예상 약 ¥1,600~2,500 + 수수료', from:'Fukuoka Airport International Terminal', to:HOTEL, gm:'driving', alt:'승차 지점: A4 출구 → 12번 예약 택시 승강장 (ITN reserved Taxi Stand No.12) · 앱 호출은 호출비·수수료가 붙을 수 있어 앱에 표시되는 요금을 확인하고 호출'},
-    {t:'18:30', end:'18:20~18:50', ico:'🏨', title:'9호텔 하카타 체크인', desc:'짐 풀고 방한 준비 후 19:10 출발', tips:['저녁이 20시경이라 공항/기내에서 가볍게 요기해 두면 좋아요'], q:HOTEL, key:true},
-    {mv:true, mode:'🚶 도보', dur:'약 10분 (호텔 → 나카강변)', cost:'무료', from:HOTEL, to:'Nakasu Yatai Fukuoka', gm:'walking', alt:'가와바타 상점가(지붕 있는 아케이드)를 지나 강변으로'},
-    {t:'19:15', end:'약 45분', ico:'🌃', title:'나카스 강변 산책 & 야타이 구경', desc:'나카강변 포장마차(야타이) 거리와 강에 비친 네온 야경. 후쿠하쿠 데아이바시 다리 → 하카타 리버레인 쪽으로 천천히', tips:['12월 밤 강바람이 차가워요 — 부모님 목도리·장갑·핫팩 챙기기','강변 산책로는 평지라 걷기 편해요. 힘드시면 중간에 바로 이치란으로'], q:'Nakasu Yatai Fukuoka', key:true},
-    {mv:true, mode:'🚶 도보', dur:'약 5분', cost:'무료', from:'Nakasu Yatai Fukuoka', to:'Ichiran Ramen Main Store Nakasu', gm:'walking'},
-    {t:'20:00', end:'웨이팅 30~60분', ico:'🍜', title:'이치란 라멘 총본점 (나카스)', desc:'24시간 영업 · 예약 불가. 토요일 저녁이라 대기가 있을 수 있어요', tips:['식권 자판기에서 카드 결제 가능 (트래블월렛)','부모님이 오래 서 계시기 힘들면 순번 받아두고 근처에서 쉬기','1인 ¥1,000~1,600 (토핑·반숙란·밥 추가 시)'], pay:'card', q:'Ichiran Ramen Main Store Nakasu', key:true},
-    {mv:true, mode:'🚶 도보', dur:'약 10분', cost:'무료', from:'Ichiran Ramen Main Store Nakasu', to:HOTEL, gm:'walking'},
-    {t:'21:30', ico:'🏪', title:'호텔 복귀 · 편의점', desc:'다음 날 아침 간식·음료 구매 후 휴식'},
+    {t:'15:35', ico:'✈️', title:'청주 출발 → 후쿠오카', desc:'17:00 도착 비행기', key:true},
+    {t:'도착', ico:'🏧', title:'후쿠오카공항 세븐뱅크 ATM', desc:'트래블로그로 ¥30,000 인출 (수수료 면제)'},
+    {mv:true, mode:'🚕 택시', dur:'공항 → 호텔', cost:'¥2,600 (트래블월렛)'},
+    {t:'체크인', ico:'🏨', title:'9호텔 하카타', desc:'숙박세 ¥2,700은 현금으로 냈어요', q:HOTEL},
+    {t:'저녁', end:'50분 넘게 대기', ico:'🍜', title:'이치란 라멘 총본점', desc:'눈바람 속에서 기다려 먹은 첫 끼 · 3명 ¥5,220', pay:'card', q:'Ichiran Ramen Main Store Nakasu', key:true},
+    {t:'밤', ico:'🏮', title:'가와바타 상점가 → 나카스 야타이 거리', desc:'나카스 강으로 가면서 상점가를 보고, 포장마차 거리와 강변 야경을 구경했어요', q:'Nakasu Yatai Fukuoka', key:true},
+    {t:'밤', ico:'🥐', title:'펭귄 베이커리 Coco 니시나카스점', desc:'아빠가 빵을 드시고 싶어 해서 들른 빵집 · ¥1,146', pay:'card', q:'ペンギンベーカリー Coco 西中洲店'},
+    {mv:true, mode:'🚶 도보', dur:'빵집 → 호텔', cost:'무료'},
+    {t:'밤', ico:'🏨', title:'호텔 복귀', desc:''},
   ]
 };
 
@@ -591,26 +584,27 @@ const D4_M = {date:'12/29', dow:'화', title:'오전 자유 (정하는 중) → 
     {t:'18:00', ico:'✈️', title:'후쿠오카 출발 → 청주', desc:'19:20 청주공항 도착 예정', key:true},
   ]};
 
-/* ---------- 내 계획 2·3일차 ---------- */
+/* ---------- 2·3일차 ---------- */
 const D2_A = {
-  date:'12/27', dow:'일', title:'기온 절 골목 → 하츠키 → 오호리 산책 → 釜かつ', summary:'하카타 구시가지 → 니시진 상점가 → 하츠키 와규 점심 → 도진마치 상점가 구경하며 오호리 공원까지 → 호숫가 카페 → 노을 → 釜かつ 저녁',
-  notice:'<b>서쪽에서 동쪽으로 한 방향</b> — 점심 후 니시진 → 도진마치 상점가(지붕 있는 아케이드) → 오호리 공원까지 <b>약 30분 평지를 걸으며 소화</b>하고, 호숫가 카페에서 쉬었다가 근처 釜かつ에서 저녁. 지하철은 아침·밤 2번이라 1회권으로 충분해요.',
+  date:'12/27', dow:'일', title:'절 산책 · 모모치 · 하츠키 · 텐진', summary:'쇼후쿠지·도초지 → 모모치 해변 → 니시진 → 하츠키 스키야키 → 오호리 공원 → 텐진 → 숙소에서 식품관 저녁',
+  notice:DONE,
   items:[
-    {t:'08:30', ico:'🥐', title:'호텔 조식', desc:'9:30 출발 — 걸어서 바로 구시가지로'},
-    {mv:true, mode:'🚶 도보', dur:'약 7분', cost:'무료', from:HOTEL, to:'聖福寺 福岡', gm:'walking'},
-    {t:'09:40', end:'약 1시간', ico:'🏯', title:'하카타 구시가지 — 기온의 절과 골목', descHtml:true, desc:'<b>쇼후쿠지</b>(일본 최초의 선종 사찰, 넓은 경내와 돌담길) → <b>조텐지</b>(돌 정원, 하카타 센넨몬) → <b>도초지</b>(붉은 오층탑) → 지붕 있는 <b>가와바타 상점가</b>. 모두 평지, 경내 산책 무료', tips:['큰길은 현대 도시라 ‘절 사이 골목 안쪽’을 따라 걸으세요','일요일이라 하카타 센넨몬 앞에 10~15시 관광 가이드'], q:'聖福寺 福岡', key:true},
-    {mv:true, mode:'🚇 지하철 공항선', dur:'나카스카와바타 → 니시진 약 10분 (환승 없음)', cost:'1인 ¥300', from:'Nakasu-Kawabata Station', to:'Nishijin Station Fukuoka', gm:'transit'},
-    {t:'11:00', end:'약 1시간 20분', ico:'🏮', title:'니시진 중앙상점가 구경', desc:'현지인 시장 분위기의 상점가. 예약 15분 전 식당 앞 도착', q:'Nishijin Shopping Street Fukuoka'},
-    HATSUKI,
-    {mv:true, mode:'🚶 소화 산책', dur:'니시진 → 도진마치 상점가 → 오호리 공원 약 30분 (평지)', cost:'무료', from:'西新 初喜 本店', to:'Ohori Park Fukuoka', gm:'walking', alt:'도진마치 상점가는 지붕 있는 아케이드라 바람을 피하며 구경해요 · 힘들면 니시진 → 오호리코엔 지하철 4분'},
-    {t:'14:30', end:'약 45분', ico:'🏮', title:'도진마치 상점가 구경', desc:'반찬가게·과일가게·잡화점이 이어진 현지 상점가를 구경하며 오호리 공원 쪽으로', q:'唐人町商店街'},
-    {t:'15:20', end:'약 30분', ico:'🌳', title:'오호리 공원 호숫가 산책', desc:'넓은 호수를 따라 걷기 (일본정원은 들어가지 않아요)', q:'Ohori Park', key:true},
-    {t:'15:50', end:'약 1시간', ico:'☕', title:'호숫가 카페 — 카페 아쿠아무', pay:'cash', desc:'공원 안 시립미술관 1층에 있는 카페. 테라스·창가에서 호수 전망 (전시는 안 봐도 돼요). 9:00~19:00, 월요일 휴무 → 일요일 OK', tips:['대안: Café de OPERA(오호리코엔역 도보 3분, 수제 와플) 또는 공원 스타벅스'], q:AQUAM, key:true},
-    {t:'17:00', end:'약 30분', ico:'🌅', title:'호수 노을 산책', desc:'일몰(17:20경)에 맞춰 호숫가를 조금 더 걷기', q:'Ohori Park'},
-    {mv:true, mode:'🚶 도보', dur:'약 10~15분 (공원 서쪽 → 도리카이)', cost:'무료', from:'Ohori Park Fukuoka', to:KAMAKATSU, gm:'walking'},
-    {t:'17:45', end:'약 1시간 15분', ico:'🍚', title:'釜かつ — 저녁 (가마솥밥 정식)', pay:'cash', descHtml:true, desc:'주문하면 바로 짓는 <b>가마솥밥(가마메시)</b>이 메인인 일식집. 낮이나 밤이나 가마솥밥이 붙은 <b>정식·고젠(일본 가정식 세트)</b>을 내서 부모님 입맛에 잘 맞아요 · 中央区鳥飼 1-5-27', tips:['저녁 17:00~21:30 (마지막 주문 20:45) · 화요일 휴무 → 12/27(일) 영업 (공식 인스타그램 기준)','가마솥밥은 짓는 데 시간이 걸려요 — 자리에 앉자마자 주문','점심이 와규라 돈카츠보다 생선·닭 정식도 좋아요','전화 092-738-2856'], tags:[['ok','일요일 저녁 영업']], q:KAMAKATSU, key:true},
-    {mv:true, mode:'🚶+🚇 도보 → 지하철 공항선', dur:'도진마치역 도보 약 10분 · 도진마치 → 기온 약 12분 · 도보 5분', cost:'1인 ¥300', from:KAMAKATSU, to:HOTEL, gm:'transit'},
-    {t:'19:30', ico:'🏨', title:'호텔 복귀 · 휴식', desc:''},
+    {t:'07:50', ico:'🍳', title:'호텔 조식', desc:''},
+    {t:'09:30', ico:'🏯', title:'쇼후쿠지 · 도초지 산책', desc:'기온의 절과 골목 걷기', q:'聖福寺 福岡', key:true},
+    {mv:true, mode:'🚌 306번 버스', dur:'10:35 기온 → 후쿠오카 타워', cost:'1인 ¥260'},
+    {t:'11:00', ico:'🗼', title:'후쿠오카 타워 · 모모치 해변', desc:'바람이 너무 거세서 사진만 찍고 이동했어요', q:'福岡タワー'},
+    {mv:true, mode:'🚌 3번 버스', dur:'모모치 해변 → 니시진', cost:'1인 ¥210'},
+    {t:'11:30', ico:'🛒', title:'니시진 — 돈키호테 · 이온 · 다이소', desc:'아빠 파스 두 통 약 ¥2,500', pay:'cash', q:'ドン・キホーテ 西新店'},
+    {t:'12:20', ico:'🥩', title:'니시진 하츠키 본점', desc:'흑모와규 스키야키 코스 · 콜라·우롱차 · 디저트 레몬 샤베트 · 3명 ¥25,500', pay:'card', q:'西新 初喜 本店', key:true},
+    {mv:true, mode:'🚇 지하철', dur:'13:50 니시진 → 오호리코엔', cost:'이날 지하철 3번 합쳐 1인 ¥630'},
+    {t:'오후', ico:'🦢', title:'오호리 공원 산책', desc:'오리배와 다리가 보이는 호숫가 걷기', q:'Ohori Park', key:true},
+    {mv:true, mode:'🚇 지하철', dur:'15:30 오호리코엔 → 텐진', cost:'카드 터치'},
+    {t:'오후', ico:'🛍️', title:'텐진 지하상가 · 미츠코시 식품관 구경', desc:'', q:'Tenjin Underground Shopping Center'},
+    {t:'16:30', ico:'☕', title:'카페 드 크리에 텐진 이마이즈미점', desc:'아이스커피 · 스트로베리 밀크 · 얼그레이 아이스티 · ¥1,690', pay:'card', q:'カフェ・ド・クリエ 天神今泉店'},
+    {t:'17:50', ico:'🍣', title:'미츠코시 식품관에서 저녁거리 사기', desc:'참돔회 · 초밥 · 도시락 · ¥3,960', pay:'card', q:'福岡三越', key:true},
+    {mv:true, mode:'🚇 지하철', dur:'18:13 텐진 → 기온', cost:'카드 터치'},
+    {t:'18:29', ico:'🏪', title:'기온역 근처 세븐일레븐', desc:'앞접시 · 나무젓가락 ¥512', pay:'card'},
+    {t:'18:40', ico:'🏨', title:'숙소 복귀 · 저녁', desc:'사 온 회·초밥·도시락으로 저녁'},
   ]
 };
 const D3_A = {
@@ -629,15 +623,6 @@ const D3_A = {
   ]
 };
 
-const D1_B = {...D1, title:'도착 & 일찍 먹고 야타이 산책', summary:'체크인 → 이치란 먼저 → 나카스 강변·야타이',
-  items:[
-    ...D1.items.slice(0,5),
-    {mv:true, mode:'🚶 도보', dur:'약 10분', cost:'무료', from:HOTEL, to:'Ichiran Ramen Main Store Nakasu', gm:'walking'},
-    {t:'19:10', end:'웨이팅 30~60분', ico:'🍜', title:'이치란 라멘 총본점 (나카스)', desc:'배고프니 저녁 먼저! 대기 중 순번표 받고 근처 구경 가능', pay:'card', q:'Ichiran Ramen Main Store Nakasu', key:true},
-    {t:'20:30', end:'약 1시간', ico:'🌃', title:'나카스 강변 & 야타이 2차', desc:'배부르게 먹고 강변 산책. 야타이에서 교자·오뎅 한 접시 나눠 먹기(1인 ¥1,000 내외)', pay:'cash', tips:['추우면 따뜻한 포장마차 안에서 쉬어가기 — 현금만 받는 곳이 많아요'], q:'Nakasu Yatai Fukuoka'},
-    {mv:true, mode:'🚶 도보', dur:'약 10분', cost:'무료', from:'Nakasu Yatai Fukuoka', to:HOTEL, gm:'walking'},
-    {t:'21:45', ico:'🏪', title:'호텔 복귀 · 편의점', desc:'휴식'},
-  ]};
 /* ---------- 비 오는 날 예비 일정 ---------- */
 const D_RAIN = {
   rain:true, date:'비 오는 날', dow:'예비', title:'지붕·실내로만 이어지는 하루', summary:'가와바타 상점가 → 하카타 리버레인 → 텐진 지하상가 → 백화점 식당가 점심 → 텐진 츠타야·스타벅스 → 하카타역 쇼핑몰·파르페 → 역 식당가 저녁',
@@ -660,7 +645,7 @@ const D_RAIN = {
 };
 
 const PLANS = [
-  {id:'A', name:'내 계획', desc:'직접 짠 일정 · 하츠키(일) · 쇼쿠도 오완(월)', days:[D1_B,D2_A,D3_A,D4_M],
+  {id:'A', name:'내 계획', desc:'1~2일차는 실제 기록 · 오늘 저녁 쇼쿠도 오완', days:[D1_B,D2_A,D3_A,D4_M],
    change:'—', reason:'직접 고른 맛집과 동선. 1일차 이치란 먼저 먹고 나카스 강변 산책, 2일차 하츠키 후 오호리까지 걷기, 3일차는 비가 와서 시장·팬케이크·하카타역 쇼핑, 4일차는 하카타역 점심으로 마무리 (오전은 정하는 중)', load:'보통'},
   {id:'RAIN', pk:'예비', name:'☔ 비 오는 날', desc:'지붕·실내로만 이어지는 하루', days:[D_RAIN],
    change:'하루를 통째로 바꾸거나 일부만 빌려 쓰기', reason:'아케이드·지하상가·역 쇼핑몰이 지하철로 연결돼 우산을 거의 펴지 않아요', load:'가벼움'},
@@ -774,10 +759,8 @@ const REPORT_SOURCES = [
 
 
 
-  ['クロスロードふくおか · カフェ アクアム','https://www.crossroadfukuoka.jp/inbound-shop/15432'],
   ['aumo · 鈴懸','https://aumo.jp/articles/22882'],
   ['co-trip · 鈴懸 本店','https://co-trip.jp/article/75095/'],
-  ['釜かつ 鳥飼店 Instagram','https://www.instagram.com/kamakatsutorikai/'],
 
   ['Ekiten · 一蘭 本社総本店 口コミ','https://www.ekiten.jp/shop_1317730/review/'],
   ['福岡市 · 博多旧市街','https://www.city.fukuoka.lg.jp/hakataku/t-shinko/luw/'],
@@ -992,9 +975,12 @@ function renderPay(P, R, localYen){
   $('#txtWL').innerHTML = `카드결제 <b>${yen(wlCard)}</b> · 인출 <b>${yen(wlCash)}</b> · 남음 <b>${yen(WL-wlCash-wlCard)}</b>`;
 
   const actSum = items.filter(it=>it.act).reduce((a,it)=>a+itemYen(it,P),0);
-  $('#paySum').innerHTML = (actSum ? `✅ 지금까지 실제 지출 <b>${yen(actSum)}</b> (${[...new Set(items.filter(it=>it.act).map(it=>it.day))].sort().map(d=>d+1+'일차').join('·')}) · 남은 일정은 예상<br>` : '') + `예상 지출 <b>${yen(cashNeed+cardNeed)}</b> = 💴 현금 <b>${yen(cashNeed)}</b> + 💳 카드 <b>${yen(cardNeed)}</b><br>충전액 합계 <b>${yen(TL+WL)}</b> → ` +
+  const momYen = need('mom');
+  const actDays = [...new Set(items.filter(it=>it.act).map(it=>it.day))].sort().map(d=>d+1);
+  $('#kLocal').textContent = yen(actSum);
+  $('#kPer').innerHTML = `약 ${won(actSum*R/100)} · ${actDays.length>1 ? actDays[0]+'~'+actDays[actDays.length-1] : actDays[0]||''}일차<br>여행 끝까지 예상 <b>${yen(localYen)}</b> (앞으로 ${yen(localYen-actSum)})`;
+  $('#paySum').innerHTML = `공용 돈에서 나갈 금액 <b>${yen(cashNeed+cardNeed)}</b> = 💴 현금 <b>${yen(cashNeed)}</b> + 💳 카드 <b>${yen(cardNeed)}</b>` + (momYen ? `<br><span style="color:var(--text-3);font-size:12.5px">엄마의 예전 엔화로 낸 버스비 ${yen(momYen)}은 뺀 금액이에요</span>` : '') + `<br>충전액 합계 <b>${yen(TL+WL)}</b> → ` +
     (short > 0 ? `<span class="short">${yen(short)} 부족 (약 ${won(short*R/100)})</span>` : `<b style="color:var(--ok)">${yen(spare)} 여유</b>`);
-  $('#kPer').innerHTML = `약 ${won(localYen*R/100)} · ` + (short > 0 ? `<span class="short">충전액보다 ${yen(short)} 많음</span>` : `충전액 안에서 해결 ✓`);
 
   // ATM 인출 계획: 1차(1일차 공항) = 1·2일차 현금 + 예비비 절반, 2차(3일차 아침) = 나머지
   const cashBy = d => items.filter(it=>it.pay==='cash' && it.day===d).reduce((s,it)=>s+itemYen(it,P),0);
@@ -1031,7 +1017,6 @@ function renderBudget(full){
   $('#kTotal').textContent = manwon(total);
   $('#kTotalYen').textContent = `1인당 약 ${manwon(total/P)}`;
   $('#kPaid').textContent = paid ? manwon(paid) : '금액 입력';
-  $('#kLocal').textContent = yen(localYen);
   renderPay(P, R, localYen);
 
   const stack = $('#stack');
@@ -1091,9 +1076,7 @@ document.addEventListener('pointermove', e => {
 const CHECK = {
   resv:[
     ['쇼쿠도 오완 저녁 ✅ 예약 완료', '12/28(월) 20:30 · 현금 ¥10,500 준비해 둠', true],
-    ['택시 앱 GO·우버 둘 다 설치', '해외 카드 등록까지 미리 · 도착: A4 출구 → 12번 예약 택시 승강장(ITN reserved Taxi Stand No.12) · 출국: 목적지 ‘후쿠오카 공항 국제선’'],
-    ['釜かつ 12/27(일) 연말 영업 확인', '화요일 휴무라 일요일은 정상 영업 · 연말 특별 휴무만 확인 (092-738-2856)'],
-    ['하츠키 샤브샤브 / 스키나베 정하기', '예약 완료 · 노미호다이 포함 · 못 드시는 재료 있으면 미리 연락'],
+    ['택시 앱 GO·우버 둘 다 설치', '12/29 14:20쯤 호출 · 목적지 ‘후쿠오카 공항 국제선’'],
   ],
   pack:[
     ['여권 (유효기간 6개월 이상)', '가족 모두'],
@@ -1114,7 +1097,7 @@ const CHECK = {
     ['지하철 결제 수단 (1인 1개)', '트래블월렛·트래블로그·토스 카드를 한 명이 하나씩 터치 · 요금은 하루치가 모여 나중에 청구돼요'],
     ['트래블로그 앱에서 해외 인출 기준 통화 확인', '하나머니 엔화 잔액에서 인출되도록 설정 — 그래야 수수료 무료'],
     ['구글 지도 오프라인 저장', '후쿠오카 시내'],
-    ['구글맵 대중교통 길찾기 연습', '버스 정류장·시간은 구글맵이 가장 정확해요 · 2일차는 지하철 1일권(¥640)'],
+    ['구글맵 대중교통 길찾기 연습', '버스 정류장·시간은 구글맵이 가장 정확해요'],
   ],
 };
 let checked = store.get('checked', {});
