@@ -410,7 +410,7 @@ details[open] .chev{transform:rotate(90deg)}
 <!-- 예산 -->
 <section id="tab-budget" class="view" hidden>
   <h2 class="sec-title">여행 예산</h2>
-  <div class="notice" id="actNotice">✅ <b>실제 지출 반영 중</b> — 끝난 날은 실제 사용 내역으로 바꿔요. 지금: 1~2일차(12/26~27) 반영 · 3~4일차는 예상</div>
+  <div class="notice" id="actNotice">✅ <b>실제 지출 반영 중</b> — 끝난 날은 실제 사용 내역으로 바꿔요. 지금: 1~2일차 반영 · 3일차(12/28)는 지금까지 쓴 것 반영 중 · 4일차는 예상</div>
   <p class="sec-desc">인원·환율을 바꾸면 자동 계산돼요. 단가를 눌러 직접 수정할 수 있고, 이 기기에 저장됩니다.</p>
   <div class="controls">
     <label class="ctl">👨‍👩‍👧 인원 <input type="number" id="people" min="1" max="12" value="3">명</label>
@@ -456,7 +456,7 @@ details[open] .chev{transform:rotate(90deg)}
   <div class="card" style="margin-top:10px">
     <h3>👤 내 개인 지출 · 토스 <span class="badge b-acc">가족 예산과 별도</span></h3>
     <div class="item" style="border-bottom:0">
-      <div>갸또러스크 선물 (친구·회사)<div class="basis">가토 페스타 하라다 · 토스 환전금</div></div>
+      <div>갸또러스크 선물 (친구·회사)<div class="basis"><b style="color:var(--ok)">✅ 실제</b> · 12/28 하카타 한큐 ¥11,124 + ¥8,683 · 토스 남은 ¥13,798</div></div>
       <input type="number" min="0" step="100" id="tossAmt" placeholder="예상 ¥" aria-label="갸또러스크 선물 예상 금액">
       <div class="sum" id="tossKRW">-</div>
     </div>
@@ -812,14 +812,36 @@ const REPORT = [
     {n:'카페 드 크리에 텐진 이마이즈미점', ico:'☕', ll:[33.5857,130.3978], q:'カフェ・ド・クリエ 天神今泉店', photo:'photos/d2-cafe.jpg', sub:'실제로 들른 곳 · 中央区今泉', d:'텐진 카페들이 붐벼서 찾아다니다 들어간 체인 카페. 아이스커피·스트로베리 밀크·얼그레이 아이스티를 마셨어요.'},
     {n:'후쿠오카 미츠코시 식품관', ico:'🍣', ll:[33.5888,130.3992], q:'福岡三越', photo:'photos/d2-dinner.jpg', sub:'실제로 들른 곳 · 텐진역 바로 위 · 지하 2층', d:'저녁은 가마카츠 대신 식품관에서 회(후쿠오카산 참돔)·초밥·도시락을 사서 호텔에서 먹었어요.'},
   ]},
-  {day:'3일차', date:'12/28 (월)', title:'다자이후 · 텐진 · 파르페', color:'#00b894', spots:[
-    {n:'다자이후 텐만구', ico:'⛩️', ll:[33.5215,130.5350], q:'Dazaifu Tenmangu', img:'Honden_Dazaifu_Tenmangu_Shrine_(15558158424).jpg', sub:'직행버스 ‘타비토’ 약 40분', d:'학문의 신을 모신 신사. 기와지붕 상점이 늘어선 참배길 구경이 이 날의 하이라이트예요.',
-      menu:['<b>우메가에모치</b> — 노포 <b>가사노야</b>(1922년 창업, 참배길 4개 점포) 1개 ¥150, 갓 구워 겉이 바삭하고 팥이 달지 않다는 평','<b>사보 기쿠치</b>의 ‘메오토모치’(우메가에모치 2개 세트) ¥280'], tip:'가게마다 갓 구운 걸 비교해 먹는 사람이 많아요.'},
-    {n:'우메가에모치', ico:'🍡', ll:null, img:'Umegaemochi_in_Dazaifu.jpg', sub:'다자이후 명물 구운 찹쌀떡', d:'얇은 찹쌀 반죽에 팥소를 넣고 매화 무늬 틀에 구워요. 참배길 곳곳에서 바로 구워 팔아요.'},
-    {n:'一膳めし 青木堂', ico:'🍚', ll:[33.5872,130.3925], q:AOKIDO, img:'Tonjiru_teishoku.jpg', ex:true, sub:'中央区大名 1-11-28 · 1957년 창업 · 일요일 휴무', d:'쇼와 레트로 분위기의 대중식당. 진열된 반찬을 골라 밥·된장국과 먹는 방식이에요.',
-      menu:['반찬을 하나씩 골라 담는 <b>일본 가정식</b>','리뷰에서는 <b>볶음 요리·면 요리 종류가 많은 점</b>이 장점으로 꼽혀요'], tip:'현금 준비 권장.'},
-    {n:'텐진 쇼핑 (이와타야·다이마루)', ico:'🛍️', ll:[33.5890,130.3990], q:'Iwataya Department Store Tenjin', img:'Daimaru_Fukuoka-Tenjin_Department_Store_20171111.jpg', sub:'지하상가로 연결', d:'백화점 두 곳과 텐진 지하상가. 여권을 보여주면 ¥5,000 이상 면세.'},
-    {n:'다이묘 파르페 프루츠 플래닛', ico:'🍨', ll:[33.5866,130.3936], q:'大名パフェ フルーツプラネット', img:'Strawberry_Parfait,_Senbikiya_(6639279479).jpg', ex:true, sub:'中央区大名 1-15-7 · 과일가게가 운영', d:'파르페가 100종 넘게 있는 과일 파르페 전문점. 아이스크림을 파르페용으로 따로 만들어 과일 맛을 살린 산뜻한 단맛이라는 평이에요.',
+  {day:'3일차', date:'12/28 (월)', title:'비 오는 날 · 텐진 · 하카타역 쇼핑', color:'#00b894',
+   actual:{
+     photos:[],
+     diary:[
+       '☔ 하루 종일 비 예보라 다자이후는 빼고 실내 위주로 다녔어요. (진행 중 — 지금까지 기록)',
+       '🥞 시로가네사보에서 팬케이크 브런치 (현금)',
+       '🛍️ 12:27 다이마루 텐진 → 15:28 하카타 마루이 → 15:00 아뮤플라자 카페 오 바카날 → 요도바시 카메라 하카타 → 16:20 하카타 한큐',
+       '🎁 하카타 한큐의 갸또러스크 등 선물은 내 토스 카드로 따로 결제 (가족 예산과 별도)',
+       '🚇 지하철 ¥1 결제는 카드 확인용 임시 승인이에요. 실제 요금은 하루치를 모아 다음 날 청구돼요 (트래블월렛에 12/27 지하철 ¥630이 오늘 빠져나감)',
+     ],
+     spend:[
+       {card:'현금', what:'시로가네사보 팬케이크 브런치', y:5070},
+       {card:'트래블로그', what:'다이마루 텐진', y:5280},
+       {card:'트래블월렛', what:'하카타 마루이', y:1805},
+       {card:'트래블로그', what:'카페 오 바카날 (아뮤플라자 하카타)', y:5320},
+       {card:'트래블월렛', what:'요도바시 카메라 하카타', y:3510},
+       {card:'트래블월렛', what:'요도바시 카메라 하카타', y:1833},
+       {card:'트래블로그', what:'하카타 한큐', y:7020},
+     ],
+     plan:20700,
+     left:[['트래블월렛 남은 금액', 1594],['트래블로그 남은 금액 (약)', 12163],['지갑 현금 (약)', 19730]],
+     note:'토스(개인) 하카타 한큐 ¥11,124 + ¥8,683 = ¥19,807은 위 합계에서 뺐어요. 예상 ¥20,700은 원래 다자이후 일정 기준이라 쇼핑이 섞인 실제 금액과 단순 비교는 어려워요.'
+   },
+   spots:[
+    {n:'시로가네사보', ico:'🥞', ll:[33.5803,130.4022], q:'白金茶房', sub:'실제로 들른 곳 · 中央区白金 1-11-7', d:'푹신한 팬케이크로 유명한 카페. 비 오는 아침 브런치로 들렀어요.'},
+    {n:'다이마루 후쿠오카 텐진', ico:'🛍️', ll:[33.5880,130.4000], q:'大丸福岡天神店', sub:'실제로 들른 곳 · 텐진', d:'백화점 쇼핑 (트래블로그).'},
+    {n:'하카타 마루이 · 아뮤플라자 하카타', ico:'🏬', ll:[33.5898,130.4198], q:'アミュプラザ博多', sub:'실제로 들른 곳 · 하카타역', d:'하카타역 건물 안에서 쇼핑하고, 카페 오 바카날에서 쉬었어요. 비 맞을 일이 없어 좋아요.'},
+    {n:'요도바시 카메라 하카타', ico:'🎮', ll:[33.5884,130.4228], q:'ヨドバシカメラ マルチメディア博多', sub:'실제로 들른 곳 · 하카타역 동쪽 · 면세', d:'하카타역 지쿠시구치 쪽 대형 전자·생활용품점. 면세로 구매했어요.'},
+    {n:'하카타 한큐 백화점', ico:'🎁', ll:[33.5895,130.4203], q:'博多阪急', sub:'실제로 들른 곳 · 하카타역 바로 위', d:'선물·기념품 쇼핑. 갸또러스크는 토스 카드로 따로 계산했어요.'},
+    {n:'다이묘 파르페 프루츠 플래닛', ico:'🍨', ll:[33.5866,130.3936], q:'大名パフェ フルーツプラネット', img:'Strawberry_Parfait,_Senbikiya_(6639279479).jpg', ex:true, sub:'⏳ 아직 안 감 — 가면 기록할게요 · 中央区大名 1-15-7 · 과일가게가 운영', d:'파르페가 100종 넘게 있는 과일 파르페 전문점. 아이스크림을 파르페용으로 따로 만들어 과일 맛을 살린 산뜻한 단맛이라는 평이에요.',
       menu:['<b>하카타 아마오우 파르페</b> — 제철 딸기의 단맛이 잘 느껴지고 달지 않다는 리뷰','<b>머스크멜론 & 크림치즈 아이스 파르페</b>(잡지 소개 ¥1,836)'], warn:'리뷰상 ‘밤 파르페 전문점’이에요. 오후 3~4시에 여는지 꼭 확인하세요. 안 열면 다이마루 텐진점 안 FRUITS PLANET(10:00~20:00 게재)을 확인해 보세요.'},
   ]},
   {day:'4일차', date:'12/29 (화)', title:'시장 · 모츠나베 · 귀국', color:'#f47230', spots:[
@@ -974,9 +996,9 @@ const BUDGET_DEFAULT = [
     {k:'a2_cafe', pay:'card', n:'2일 카페 드 크리에 텐진', b:'g', v:1690, day:1, act:true},
     {k:'a2_mitsu', pay:'card', n:'2일 미츠코시 식품관 저녁 (회·초밥·도시락)', b:'g', v:3960, day:1, act:true},
     {k:'a2_seven', pay:'card', n:'2일 세븐일레븐 앞접시·젓가락', b:'g', v:512, day:1, act:true},
-    {k:'f5', pay:'cash', n:'3일 다자이후 간식 (우메가에모치 등)', b:'p', v:800, day:2},
-    {k:'f18', pay:'cash', n:'3일 一膳めし 青木堂 점심', b:'p', v:1500, day:2},
-    {k:'f11', pay:'cash', n:'3일 아마오우 파르페 (프루츠 플래닛)', b:'p', v:2000, day:2},
+    {k:'a3_shirogane', pay:'cash', n:'3일 시로가네사보 팬케이크 브런치', b:'g', v:5070, day:2, act:true},
+    {k:'a3_bacch', pay:'card', n:'3일 카페 오 바카날 (아뮤플라자)', b:'g', v:5320, day:2, act:true},
+    {k:'f11', pay:'cash', n:'3일 아마오우 파르페 (가면)', b:'p', v:2000, day:2},
     {k:'f25', pay:'cash', n:'3일 저녁거리 (식품관·마트, 배고프면)', b:'p', v:1200, day:2},
     {k:'f8b', pay:'cash', n:'4일 야나기바시 시장 간식', b:'p', v:1500, day:3},
     {k:'f24', pay:'card', n:'4일 오오야마 미야코호텔점 모츠나베 점심', b:'p', v:2500, day:3},
@@ -984,13 +1006,16 @@ const BUDGET_DEFAULT = [
   ]},
   {id:'trans', name:'교통', color:'--s4', note:'🚇 지하철은 각자 개인 카드(카카오페이 Tap&go 등)로 터치 결제 — 공용 예산에서 빠지지 않아요', items:[
     {k:'a1_taxi', pay:'card', n:'1일 공항 → 호텔 택시 (KT TAXI)', b:'g', v:2600, day:0, act:true},
-    {k:'tx17', pay:'cash', n:'3일 다자이후 직행버스 왕복', b:'p', v:1400, day:2},
     {k:'tx6c', pay:'cash', n:'4일 호텔 → 공항 택시 (GO·우버, 호출비 포함)', b:'car', v:2900, day:3},
   ]},
   {id:'shop', name:'쇼핑', color:'--s6', items:[
     {k:'a2_bus', pay:'mom', n:'2일 시내버스 2번 (엄마가 남겨 둔 엔화, 공용 돈 아님)', b:'g', v:1410, day:1, act:true},
     {k:'a2_patch', pay:'cash', n:'2일 니시진 돈키호테 아빠 파스 2통 (약)', b:'g', v:2500, day:1, act:true},
-    {k:'s3', pay:'card', n:'부모님 쇼핑 남은 예산 (백화점·돈키호테, 파스 사용분 뺌)', b:'kj', v:180000, day:null},
+    {k:'a3_daimaru', pay:'card', n:'3일 다이마루 텐진', b:'g', v:5280, day:2, act:true},
+    {k:'a3_marui', pay:'card', n:'3일 하카타 마루이', b:'g', v:1805, day:2, act:true},
+    {k:'a3_yodo', pay:'card', n:'3일 요도바시 카메라 (2건)', b:'g', v:5343, day:2, act:true},
+    {k:'a3_hankyu', pay:'card', n:'3일 하카타 한큐', b:'g', v:7020, day:2, act:true},
+    {k:'s3', pay:'card', n:'부모님 쇼핑 남은 예산 (돈키호테 등, 지금까지 쓴 만큼 뺌)', b:'kj', v:20000, day:null},
     {k:'s4', pay:'card', n:'부모님 기념품 (명란·과자·스즈카케 화과자)', b:'kj', v:150000, day:null},
   ]},
   {id:'etc', name:'기타', color:'--s7', items:[
@@ -1057,7 +1082,7 @@ function renderPay(P, R, localYen){
   $('#txtWL').innerHTML = `카드결제 <b>${yen(wlCard)}</b> · 인출 <b>${yen(wlCash)}</b> · 남음 <b>${yen(WL-wlCash-wlCard)}</b>`;
 
   const actSum = items.filter(it=>it.act).reduce((a,it)=>a+itemYen(it,P),0);
-  $('#paySum').innerHTML = (actSum ? `✅ 지금까지 실제 지출 <b>${yen(actSum)}</b> (${ACTUAL_DAYS.map(d=>d+1+'일차').join('·')}) · 남은 일정은 예상<br>` : '') + `예상 지출 <b>${yen(cashNeed+cardNeed)}</b> = 💴 현금 <b>${yen(cashNeed)}</b> + 💳 카드 <b>${yen(cardNeed)}</b><br>충전액 합계 <b>${yen(TL+WL)}</b> → ` +
+  $('#paySum').innerHTML = (actSum ? `✅ 지금까지 실제 지출 <b>${yen(actSum)}</b> (${[...new Set(items.filter(it=>it.act).map(it=>it.day))].sort().map(d=>d+1+'일차').join('·')}) · 남은 일정은 예상<br>` : '') + `예상 지출 <b>${yen(cashNeed+cardNeed)}</b> = 💴 현금 <b>${yen(cashNeed)}</b> + 💳 카드 <b>${yen(cardNeed)}</b><br>충전액 합계 <b>${yen(TL+WL)}</b> → ` +
     (short > 0 ? `<span class="short">${yen(short)} 부족 (약 ${won(short*R/100)})</span>` : `<b style="color:var(--ok)">${yen(spare)} 여유</b>`);
   $('#kPer').innerHTML = `약 ${won(localYen*R/100)} · ` + (short > 0 ? `<span class="short">충전액보다 ${yen(short)} 많음</span>` : `충전액 안에서 해결 ✓`);
 
@@ -1072,14 +1097,14 @@ function renderPay(P, R, localYen){
   const w2 = Math.max(0, Math.min(wTotal, Math.floor((TL - done) / 1000) * 1000 + done) - w1);
   $('#atmPlan').innerHTML =
     (done ? `<div>✅ <b>1차 인출 완료 · ${WITHDRAWN.map(x=>x.date+' '+x.where).join(', ')}</b> — <b>${yen(done)}</b> (트래블로그 남은 금액 ${yen(TL-done)})</div>` : `<div>🏧 <b>1차 인출 · 12/26 공항 도착 로비 세븐일레븐 ATM</b> — 트래블로그로 <b>${yen(w1)}</b></div>`) +
-    `<div>🏧 <b>2차 인출 · 12/28 아침 호텔 근처 세븐일레븐 ATM</b> — <b>${yen(w2)}</b> (다자이후 버스·간식·青木堂·파르페·3일차 저녁거리·4일차 시장·공항 택시) · 남은 현금 보고 조정</div>` +
+    `<div>🏧 <b>2차 인출 · 12/28 아침 호텔 근처 세븐일레븐 ATM</b> — <b>${yen(w2)}</b> (파르페·3일차 저녁거리·4일차 시장·공항 택시) · 남은 현금 보고 조정</div>` +
     `<div>💳 이치란·하츠키·오오야마·백화점·돈키호테·편의점은 <b>트래블월렛</b>으로 먼저 결제, 잔액이 모자라면 트래블로그 카드로</div>` +
     (short > 0 ? `<div class="short">⚠️ ${yen(short)} 부족 (현금 ${yen(cashLeft)} · 카드 ${yen(cardLeft)}) — 현금이 모자라면 <b>트래블로그</b>(인출용)에, 카드가 모자라면 <b>트래블월렛</b>에 추가 충전하거나 한국 신용카드(해외결제 수수료 있음)로 보충</div>` : '') +
     `<div style="color:var(--text-3);font-size:12.5px">트래블로그는 세븐일레븐(세븐뱅크) ATM에서 수수료 없이 인출돼요 (하나머니 엔화 잔액 기준). 1회 최대 ¥100,000 · 1,000엔 단위. 아래 출금 순서 참고</div>`;
 }
 balTL.addEventListener('input', () => { store.set('balTL', +balTL.value); renderBudget(false); });
 const tossEl = $('#tossAmt');
-{ const v = store.get('tossAmt', null); if (v) tossEl.value = v; }
+tossEl.value = 19807; // 실제: 12/28 하카타 한큐 ¥11,124 + ¥8,683
 function renderToss(){ const v = +tossEl.value||0; $('#tossKRW').textContent = v ? '약 ' + won(v * (+rateEl.value||RATE.v) / 100) : '-'; }
 tossEl.addEventListener('input', () => { store.set('tossAmt', +tossEl.value||0); renderToss(); });
 rateEl.addEventListener('input', renderToss);
