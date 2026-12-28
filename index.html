@@ -83,6 +83,44 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Var
 .open{margin-top:6px;font-size:13.5px;font-weight:800;color:var(--accent)}
 .empty{border:2px dashed var(--line);border-radius:18px;padding:22px 16px;text-align:center;color:var(--text-3);font-size:14px}
 .empty .e{font-size:32px;display:block;margin-bottom:6px}
+.seg{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px -4px 0;padding:8px 4px;background:var(--bg)}
+.seg button{border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:12px;min-height:46px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.seg button:focus-visible,.chips a:focus-visible,.ph button:focus-visible,.lb button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-top:14px;box-shadow:var(--shadow)}
+.rep>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:12px}
+.rep>summary::-webkit-details-marker{display:none}
+.rep>summary img{width:88px;height:88px;object-fit:cover;border-radius:12px;flex:none;background:var(--surface-2)}
+.rep .rt{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.rep .rm{font-size:14px;color:var(--text-2)}
+.rep .chev{margin-left:auto;font-size:22px;color:var(--text-3);transition:transform .15s;padding-right:6px}
+.rep[open] .chev{transform:rotate(90deg)}
+.rb{padding:0 14px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:14px;font-weight:700;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.rd{padding-top:22px;scroll-margin-top:62px}
+.rd h3{margin:0;font-size:18px;line-height:1.35}
+.rd .dt{font-size:13.5px;font-weight:800}
+.rd ul{margin:10px 0 0;padding:0;list-style:none;font-size:15.5px;line-height:1.6;color:var(--text-2)}
+.rd li+li{margin-top:7px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media (min-width:700px){.ph{grid-template-columns:repeat(3,1fr)}}
+.ph figure{margin:0;min-width:0}
+.ph button{display:block;width:100%;padding:0;border:0;background:var(--surface-2);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph figcaption{font-size:13px;color:var(--text-2);margin-top:5px}
+@media (max-width:699px){.ph figure:first-child:nth-last-child(odd){grid-column:1/-1}}
+.more{display:block;margin-top:20px;padding:13px;border-radius:12px;background:var(--surface-2);color:var(--accent);font-weight:800;text-align:center;text-decoration:none}
+.lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(12,11,10,.95);color:#fff}
+.lb::backdrop{background:rgba(12,11,10,.95)}
+.lb .in{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:max(10px,env(safe-area-inset-top,0px)) 12px max(14px,env(safe-area-inset-bottom,0px))}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.lb button{border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:16px;font-weight:700;min-width:48px;min-height:48px;padding:0 18px;cursor:pointer}
+.lb .stage{min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .cap{text-align:center;font-size:15px;margin:10px 0 12px}
+.lb .nav{display:flex;justify-content:space-between;gap:10px}
+.lb .nav button{flex:1}
 .foot{margin-top:32px;color:var(--text-3);font-size:12.5px;text-align:center}
 </style>
 </head>
@@ -96,6 +134,12 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Var
     <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 전환">🌓</button>
   </header>
 
+  <div class="seg" role="tablist" aria-label="보기 선택">
+    <button type="button" role="tab" id="segTrips" aria-controls="viewTrips" aria-selected="true">🧳 여행편</button>
+    <button type="button" role="tab" id="segReports" aria-controls="viewReports" aria-selected="false">📖 여행 리포트</button>
+  </div>
+
+  <main id="viewTrips" role="tabpanel" aria-labelledby="segTrips">
   <a class="next" id="nextTrip" hidden></a>
 
   <h2 class="sec">✈️ 다가오는 여행 <span id="upCount"></span></h2>
@@ -105,11 +149,26 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard Var
   <div class="trips" id="past"></div>
 
   <p class="foot">각 여행편을 눌러 일정·동선·예산·준비물을 확인하세요. 한 번 열어둔 여행편은 데이터 없이도 열려요.</p>
+  </main>
+
+  <main id="viewReports" role="tabpanel" aria-labelledby="segReports" hidden>
+    <div id="reports"></div>
+    <p class="foot">다녀온 날의 사진과 이야기만 모았어요. 사진을 누르면 크게 볼 수 있어요.</p>
+  </main>
 </div>
 
+<dialog class="lb" id="lb" aria-label="사진 크게 보기"><div class="in">
+  <div class="bar"><span id="lbNo"></span><button type="button" id="lbClose" aria-label="닫기">✕ 닫기</button></div>
+  <div class="stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div><div class="cap" id="lbCap"></div><div class="nav"><button type="button" id="lbPrev">‹ 이전</button><button type="button" id="lbNext">다음 ›</button></div></div>
+</div></dialog>
+
+<!-- 여행편마다 report.js 한 줄 추가 -->
+<script src="fukuoka/report.js"></script>
 <script>
 /* ---------- 여행편 목록 ----------
-   새 여행을 추가할 때: 폴더(예: jeju/)를 만들고 아래에 한 줄 추가 + sw.js의 TRIPS에 폴더 이름 추가 */
+   새 여행을 추가할 때: 폴더(예: jeju/)를 만들고 아래에 한 줄 추가 + sw.js의 TRIPS에 폴더 이름 추가
+   리포트 모아보기: 위쪽에 <script src="폴더/report.js"> 한 줄 추가 */
 const TRIPS = [
   {no:1, path:'fukuoka/', title:'후쿠오카 여행편', emoji:'🍜', place:'🇯🇵 일본 후쿠오카', start:'2026-12-26', end:'2026-12-29',
    members:'엄마 · 아빠 · 나', cover:['#ffe3d6','#ffd0bf'], tags:['이치란 라멘','하츠키 와규','오호리 공원','시로가네사보 팬케이크','하카타역 쇼핑']},
@@ -155,6 +214,55 @@ if (up.length){
   const el = $('#nextTrip'); el.hidden = false; el.href = n.t.path;
   el.innerHTML = `<span class="big">${st.k==='now' ? '🧳' : st.chip}</span><span class="t"><b>${st.k==='now' ? '지금 여행 중이에요' : '다음 여행까지'}</b>${esc(n.t.title)} · ${fmt(n.t.start)} 출발</span><span class="go">→</span>`;
 }
+
+/* ---------- 여행 리포트 모아보기 ----------
+   각 여행편 폴더의 report.js(window.TRIP_REPORTS)를 읽어요. 최근 여행이 먼저, 첫 번째만 펼쳐서 보여줘요 */
+const REPORTS = TRIPS.map(t => ({t, days:(window.TRIP_REPORTS || {})[t.path] || []}))
+  .filter(r => r.days.length).sort((a,b) => day(b.t.start) - day(a.t.start));
+const SHOTS = [];
+const thumb = (t, src) => t.path + src.replace('photos/', 'photos/t/');
+$('#reports').innerHTML = REPORTS.map((r, ri) => {
+  const {t, days} = r, photos = days.flatMap(d => d.actual.photos || []);
+  const cover = photos[0];
+  return `<details class="rep" ${ri === 0 ? 'open' : ''}>
+    <summary>${cover ? `<img src="${esc(thumb(t, cover.src))}" alt="">` : ''}
+      <span><span class="rt">${esc(t.title)} ${t.emoji}</span><br><span class="rm">${fmt(t.start)} – ${fmt(t.end)}<br>${days.length}일 기록 · 사진 ${photos.length}장</span></span>
+      <span class="chev" aria-hidden="true">›</span></summary>
+    <div class="rb">
+      <div class="chips">${days.map((d,i) => `<a href="#r${t.no}-${i+1}" data-jump="r${t.no}-${i+1}">${esc(d.day)}</a>`).join('')}</div>
+      ${days.map((d,i) => `<section class="rd" id="r${t.no}-${i+1}">
+        <div class="dt" style="color:${d.color}">${esc(d.day)} · ${esc(d.date)}</div>
+        <h3>${esc(d.title)}</h3>
+        <ul>${(d.actual.diary || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="ph">${(d.actual.photos || []).map(p => { const n = SHOTS.push({src:t.path + p.src, cap:p.cap}) - 1;
+          return `<figure><button type="button" data-shot="${n}" aria-label="${esc(p.cap)} 크게 보기"><img loading="lazy" src="${esc(thumb(t, p.src))}" alt="${esc(p.cap)}"></button><figcaption>${esc(p.cap)}</figcaption></figure>`; }).join('')}</div>
+      </section>`).join('')}
+      <a class="more" href="${esc(t.path)}#ideas">🗺️ 지도와 쓴 돈까지 자세히 보기 →</a>
+    </div></details>`;
+}).join('') || '<div class="empty" style="margin-top:14px"><span class="e">📖</span>여행을 다녀오면 리포트가 여기에 모여요</div>';
+
+const showSeg = (rep, jump) => {
+  $('#viewTrips').hidden = rep; $('#viewReports').hidden = !rep;
+  $('#segTrips').setAttribute('aria-selected', !rep); $('#segReports').setAttribute('aria-selected', rep);
+  if (jump) history.replaceState(null, '', rep ? '#reports' : location.pathname + location.search);
+};
+$('#segTrips').onclick = () => showSeg(false, true);
+$('#segReports').onclick = () => showSeg(true, true);
+const fromHash = () => showSeg(location.hash === '#reports');
+addEventListener('hashchange', fromHash); fromHash();
+document.querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+
+/* 사진 크게 보기 */
+let shot = 0; const lb = $('#lb');
+const showShot = n => { shot = (n + SHOTS.length) % SHOTS.length; const p = SHOTS[shot]; $('#lbImg').src = p.src; $('#lbImg').alt = p.cap; $('#lbCap').textContent = p.cap; $('#lbNo').textContent = `${shot+1} / ${SHOTS.length}`; };
+document.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { showShot(+b.dataset.shot); lb.showModal(); });
+$('#lbClose').onclick = () => lb.close();
+$('#lbPrev').onclick = () => showShot(shot - 1);
+$('#lbNext').onclick = () => showShot(shot + 1);
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showShot(shot - 1); if (e.key === 'ArrowRight') showShot(shot + 1); });
+let sx = null;
+$('#lbStage').addEventListener('touchstart', e => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive:true});
+$('#lbStage').addEventListener('touchend', e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 50) showShot(shot + (d < 0 ? 1 : -1)); });
 
 /* 테마 (여행편 페이지와 같은 설정을 써요) */
 try { const t = JSON.parse(localStorage.getItem('fuk26:theme')); if (t) document.documentElement.dataset.theme = t; } catch(e) {}
