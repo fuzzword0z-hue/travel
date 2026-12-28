@@ -12,7 +12,7 @@ fukuoka/index.html  여행편 #1 · 후쿠오카 (2026.12.26–12.29)
 fukuoka/report.js   실제 여행 기록 (여행편과 첫 화면 '여행 리포트'가 함께 사용)
 fukuoka/photos/     사진 · 같은 이름의 640px 썸네일은 photos/t/
 sw.js               오프라인 지원 (여행편 폴더 목록 TRIPS)
-manifest.webmanifest, icon.svg, og-image.jpg   공용 (홈 화면 아이콘, 메신저 미리보기)
+manifest.webmanifest, icon.svg, icon-*.png, og-image.jpg   공용 (홈 화면 아이콘, 메신저 미리보기)
 ```
 
 ## 새 여행편 추가하기
