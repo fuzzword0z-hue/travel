@@ -378,7 +378,7 @@ details[open] .chev{transform:rotate(90deg)}
 <!-- 일정 -->
 <section id="tab-plan" class="view" hidden>
   <h2 class="sec-title">일정 & 당일 동선</h2>
-  <p class="sec-desc">이동 시간·요금은 예상치(3인 기준)예요. 택시는 공항 오갈 때만 타요. ♿ 지하철은 엘리베이터로, 다자이후는 계단 많은 환승을 피해 직행버스로 다녀요. 🚇 지하철 요금은 각자 개인 카드에서 지출돼요. 💴 현금 / 💳 카드 표시는 결제 수단 추천이에요.</p>
+  <p class="sec-desc">이동 시간·요금은 예상치(3인 기준)예요. 택시는 공항 오갈 때만 타요. ♿ 지하철은 엘리베이터로, 다자이후는 계단 많은 환승을 피해 직행버스로 다녀요. 🚇 지하철은 카드 한 장씩 각자 터치해요. 💴 현금 / 💳 카드 표시는 결제 수단 추천이에요.</p>
   <p class="plans-hint">← 옆으로 넘겨 다른 플랜 보기 →</p>
   <div class="plans" id="planBtns"></div>
   <div class="days" id="dayBtns" role="tablist" aria-label="날짜"></div>
@@ -410,7 +410,7 @@ details[open] .chev{transform:rotate(90deg)}
 <!-- 예산 -->
 <section id="tab-budget" class="view" hidden>
   <h2 class="sec-title">여행 예산</h2>
-  <div class="notice" id="actNotice">✅ <b>실제 지출 반영 중</b> — 끝난 날은 실제 사용 내역으로 바꿔요. 지금: 1~2일차 반영 · 3일차(12/28)는 지금까지 쓴 것 반영 중 · 4일차는 예상</div>
+  <div class="notice" id="actNotice">✅ <b>실제 지출 반영 중</b> — 끝난 날은 실제 사용 내역으로 바꿔요. 지금: 1~2일차 반영 · 3일차(12/28)는 저녁 전까지 반영 · 4일차는 예상</div>
   <p class="sec-desc">인원·환율을 바꾸면 자동 계산돼요. 단가를 눌러 직접 수정할 수 있고, 이 기기에 저장됩니다.</p>
   <div class="controls">
     <label class="ctl">👨‍👩‍👧 인원 <input type="number" id="people" min="1" max="12" value="3">명</label>
@@ -508,7 +508,7 @@ const store = {
   set(k, v){ try{ localStorage.setItem('fuk26:'+k, JSON.stringify(v)); }catch(e){} }
 };
 const map = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-const PAY = {cash:['ok','💴 현금 · 트래블로그'], card:['navy','💳 카드 · 트래블월렛'], toss:['acc','👤 토스 · 개인']};
+const PAY = {cash:['ok','💴 현금'], card:['navy','💳 카드'], toss:['acc','👤 토스 · 개인']};
 const dir = (a, b, mode='transit') => `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a)}&destination=${encodeURIComponent(b)}&travelmode=${mode}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -537,7 +537,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 /* ---------- 예약 현황 ---------- */
 const RESV = [
   ['니시진 하츠키 본점 12/27 12:30', 'ok', '예약 완료'],
-  ['오오야마 미야코호텔점 12/29(화) 11:45', 'ok', '예약 완료 · 3명'],
+  ['쇼쿠도 오완 12/28(월) 20:30', 'ok', '예약 완료 · 현금 준비'],
   ];
 $('#resvList').innerHTML = RESV.map(([t,c,l]) => `<li><span>${esc(t)}</span><span class="badge b-${c}">${l}</span></li>`).join('');
 
@@ -547,7 +547,7 @@ $('#resvList').innerHTML = RESV.map(([t,c,l]) => `<li><span>${esc(t)}</span><spa
 */
 const HOTEL = '9 Hotel Hakata, 9-16 Reisenmachi, Hakata Ward, Fukuoka';
 const NANKARA = '一丁目 なんから食堂, 1-1-7 Daimyo, Chuo Ward, Fukuoka';
-const OYAMA_MIYAKO = 'もつ鍋おおやま 都ホテル博多, 2-1-1 Hakataekihigashi, Hakata Ward, Fukuoka';
+const OWAN = '食堂おわん, 9-20 Reisenmachi, Hakata Ward, Fukuoka';
 const TABITOZEN = '博多とんかつ 旅と膳, 4-202 Kamikawabatamachi, Hakata Ward, Fukuoka';
 const AOKIDO = '一膳めし 青木堂, 1-11-28 Daimyo, Chuo Ward, Fukuoka';
 const KAMAKATSU = '釜かつ, 1-5-27 Torikai, Chuo Ward, Fukuoka';
@@ -573,20 +573,19 @@ const D1 = {
   ]
 };
 
-const D4_M = {date:'12/29', dow:'화', title:'야나기바시 시장 → 스미요시 산책 → 모츠나베 → 귀국', summary:'지하철로 야나기바시 시장 → 스미요시 거리 구경하며 하카타역 쪽으로 → 오오야마 미야코호텔점 모츠나베 점심 → 하카타역 옥상 정원 → 천천히 걸어 스즈카케 포장 → 짐 찾고 앱 택시로 공항',
-  notice:'<b>마지막 날은 시장에서 시작</b> — 야나기바시 시장은 아침 8시쯤부터 열고 일요일·공휴일 휴무라 12/29(화)는 영업해요 (연말 장보기로 붐빌 수 있어요). 시장에서 스미요시 쪽으로 걸어 하카타역 동쪽 미야코 호텔에서 모츠나베 점심, 숙소로 돌아와 공항으로.',
+const D4_M = {date:'12/29', dow:'화', title:'야나기바시 시장 → 스미요시 산책 → 하카타역 → 귀국', summary:'지하철로 야나기바시 시장 → 스미요시 거리 구경하며 하카타역 쪽으로 → 하카타역에서 점심(정하는 중) → 하카타역 옥상 정원 → 천천히 걸어 스즈카케 포장 → 짐 찾고 앱 택시로 공항',
+  notice:'<b>마지막 날은 시장에서 시작</b> — 야나기바시 시장은 아침 8시쯤부터 열고 일요일·공휴일 휴무라 12/29(화)는 영업해요 (연말 장보기로 붐빌 수 있어요). 시장에서 스미요시 쪽으로 걸어 하카타역에서 점심, 숙소로 돌아와 공항으로. <b>모츠나베 예약은 취소했어요</b> — 점심은 정하는 중.',
   items:[
     {t:'08:00', ico:'🥐', title:'가벼운 조식 & 체크아웃', desc:'시장 간식이 있으니 가볍게 · 9:00 체크아웃 → 프런트에 짐 맡기기', tips:['짐 보관표 사진 찍어두기']},
     {mv:true, mode:'🚇 지하철 나나쿠마선', dur:'구시다진자마에역(호텔 도보 약 5분) → 와타나베도리 2정거장 약 4분 · 시장까지 도보 약 5분', cost:'1인 ¥210', from:HOTEL, to:'Yanagibashi Rengo Market', gm:'transit', alt:'역 이름만 신사 이름일 뿐, 신사는 들르지 않아요'},
-    {t:'09:20', end:'약 1시간', ico:'🐟', title:'야나기바시 연합시장', pay:'cash', desc:'‘하카타의 부엌’. 어묵 튀김·명란·해산물 간식, 연말 장보기 분위기 구경', tips:['현금 필수 · 1인 ¥1,000~1,500','점심 모츠나베 배는 남겨두기'], q:'Yanagibashi Rengo Market', key:true},
+    {t:'09:20', end:'약 1시간', ico:'🐟', title:'야나기바시 연합시장', pay:'cash', desc:'‘하카타의 부엌’. 어묵 튀김·명란·해산물 간식, 연말 장보기 분위기 구경', tips:['현금 필수 · 1인 ¥1,000~1,500','12/28에 짧게 구경했어요 — 건너뛰고 늦게 출발해도 괜찮아요'], q:'Yanagibashi Rengo Market', key:true},
     {mv:true, mode:'🚶 도보', dur:'약 15분 (평지)', cost:'무료', from:'Yanagibashi Rengo Market', to:'Sumiyoshi Shrine Fukuoka', gm:'walking'},
     {t:'10:35', end:'약 40분', ico:'🚶', title:'스미요시 거리 구경 → 하카타역 쪽으로', desc:'스미요시 신사 쪽 골목과 동네 가게를 구경하며 하카타역으로 천천히 걸어가요', tips:['하카타역은 건물 안 통로로 동쪽(지쿠시 출구)까지 지나갈 수 있어요 — 엘리베이터·에스컬레이터 이용'], q:'Sumiyoshi Shrine Fukuoka'},
-    {mv:true, mode:'🚶 도보', dur:'스미요시 → 하카타역 지쿠시 출구 → 미야코 호텔 약 20분 (평지, 역 통과)', cost:'무료', from:'Sumiyoshi Shrine Fukuoka', to:OYAMA_MIYAKO, gm:'walking'},
-    {t:'11:45', end:'약 1시간 10분', ico:'🍲', title:'모츠나베 오오야마 — 미야코 호텔 하카타점 점심', pay:'card', descHtml:true, desc:'하카타역 지쿠시 출구 바로 앞 <b>미야코 호텔 하카타 2층</b>. 손님 대부분이 시키는 <b>미소 모츠나베</b> 점심 메뉴 3인 · 마무리 짬뽕면 · 博多区博多駅東 2-1-1', tags:[['ok','예약 완료'],['acc','12/29 11:45 · 3명']], tips:['호텔 2층이라 엘리베이터로 올라가요','12:55에는 일어나야 옥상 정원·스즈카케까지 여유 있어요','전화 050-5268-7791'], q:OYAMA_MIYAKO, key:true},
-    {mv:true, mode:'🚶 도보', dur:'미야코 호텔 → 하카타역 건물(JR 하카타시티) 약 5분', cost:'무료', from:OYAMA_MIYAKO, to:'JR Hakata City', gm:'walking'},
+    {mv:true, mode:'🚶 도보', dur:'스미요시 → 하카타역 약 15분 (평지)', cost:'무료', from:'Sumiyoshi Shrine Fukuoka', to:'JR Hakata City', gm:'walking'},
+    {t:'11:45', end:'약 1시간', ico:'🍽️', title:'하카타역에서 점심 (정하는 중)', pay:'card', desc:'예약 없이 하카타역 건물 식당가에서. 바로 위 옥상 정원으로 이어져요', tags:[['navy','미정']], tips:['엘리베이터로 식당가까지 올라가요','12시 전에 들어가면 덜 기다려요'], q:'JR Hakata City'},
     {t:'13:00', end:'약 20분', ico:'🌿', title:'하카타역 옥상 정원 — 츠바메노모리 히로바', desc:'JR 하카타시티 옥상의 탁 트인 정원. 시내를 내려다보며 소화시키기 (10:00~22:00)', tips:['엘리베이터로 옥상까지 올라가요','바람이 불면 짧게 보고 내려오기'], q:'つばめの杜ひろば', key:true},
     {mv:true, mode:'🚶 느긋하게 소화 산책', dur:'하카타역 → 기온 → 가와바타 약 20~25분 (평지)', cost:'무료', from:'JR Hakata City', to:'鈴懸 本店', gm:'walking', alt:'힘들면 하카타 → 나카스카와바타 지하철 2정거장 (엘리베이터)'},
-    {t:'13:45', end:'약 10분', ico:'🎁', title:'스즈카케 본점 과자점 — 포장만', pay:'card', desc:'1층 과자점(菓舗)에서 선물용 화과자만 빠르게 포장', tips:['카페 줄은 서지 않고 매장만 · 포장 상자는 캐리어에 눕히지 않게'], q:'鈴懸 本店'},
+    {t:'13:45', end:'약 10분', ico:'🎁', title:'스즈카케 본점 과자점 — 포장만 (선택)', pay:'card', desc:'기념품은 거의 다 샀으니 더 살 게 있을 때만 들러요', tags:[['navy','선택']], tips:['카페 줄은 서지 않고 매장만 · 포장 상자는 캐리어에 눕히지 않게'], q:'鈴懸 本店'},
     {mv:true, mode:'🚶 도보', dur:'약 8분', cost:'무료', from:'鈴懸 本店', to:HOTEL, gm:'walking', alt:'호텔에 일찍 도착하면 로비에서 쉬다가 짐 찾기'},
     {t:'14:05', ico:'🧳', title:'9호텔 — 짐 찾기 · 택시 앱 호출', desc:'14:20쯤 앱으로 택시 호출 → 14:30 출발 · 시간이 빠듯하면 옥상 정원을 짧게', tips:['📍 앱 목적지: <b>후쿠오카 공항 국제선</b> (福岡空港 国際線ターミナル) — 국내선과 헷갈리지 않게','GO 앱 → 안 잡히면 우버(Uber)로 · 둘 다 안 되면 프런트에 부탁','앱 호출은 호출비(迎車料金, 택시 회사별 약 ¥0~500)와 앱 수수료(약 ¥100)가 붙어요 — 호출 전 앱에 표시되는 요금 확인','호출비를 아끼려면 큰길에서 지나가는 빈 택시를 잡아도 돼요 (짐이 있으니 호텔 앞 호출이 편해요)','연말이라 미리 여유 있게 호출'], tipsHtml:true, q:HOTEL},
     {mv:true, mode:'🚕 택시 → 후쿠오카 공항 국제선', dur:'20~30분', cost:'약 ¥2,000~2,500 + 호출비 약 ¥300~400', from:HOTEL, to:'Fukuoka Airport International Terminal', gm:'driving', alt:'목적지는 ‘후쿠오카 공항 국제선’ · 앱으로 호텔 앞까지 부르면 호출(迎車)비가 붙어요 · 연말 도로 정체 감안해 30분 잡기'},
@@ -617,24 +616,18 @@ const D2_A = {
   ]
 };
 const D3_A = {
-  date:'12/28', dow:'월', title:'다자이후 → 青木堂 점심 → 텐진 쇼핑·파르페', summary:'다자이후 텐만구 → 一膳めし 青木堂 점심 → 텐진 백화점 → 아마오우 파르페 → 돈키호테 → 배고프면 저녁거리 사서 호텔로',
-  notice:'<b>저녁은 호텔에서 가볍게</b> — 파르페를 먹었으니 배고프면 백화점 식품관이나 마트에서 저녁거리를 사서 호텔에서 먹어요. 쇼핑 짐도 바로 정리할 수 있어요.',
+  date:'12/28', dow:'월', title:'비 오는 날 — 시장 · 팬케이크 · 하카타역 쇼핑 · 오완 저녁', summary:'우산 사서 야나기바시 시장 → 시로가네사보 팬케이크 → 다이마루 텐진 → 하카타역 카페·쇼핑 → 저녁 8:30 쇼쿠도 오완',
+  notice:'<b>☔ 비가 와서 다자이후 대신 실내 위주로 바꿨어요</b> — 이동은 전부 지하철. 저녁은 호텔 근처 <b>쇼쿠도 오완 20:30 예약</b>, 현금 ¥10,500을 따로 준비해 뒀어요.',
   items:[
-    {t:'07:45', ico:'🥐', title:'호텔 조식', desc:'8:40 출발'},
-    {mv:true, mode:'🚇 지하철 → 🚌 직행버스 ‘타비토’', dur:'기온 → 하카타 1정거장(2분) · 하카타 버스터미널 → 다자이후 약 40분', cost:'1인 ¥210 + ¥700', from:'Hakata Bus Terminal', to:'Dazaifu Tenmangu', gm:'transit', alt:'버스터미널은 하카타역과 연결 · 환승 없이 앉아서 가요'},
-    {t:'09:40', end:'약 2시간 20분 (참배길 구경·카페)', ico:'⛩️', title:'다자이후 텐만구', pay:'cash', desc:'참배, 기와지붕 상점이 늘어선 참배길 구경, 갓 구운 우메가에모치, 스타벅스에서 쉬어가기', tips:['♿ 경내 연못의 아치형 다리(다이코바시)는 경사가 가팔라요 — 난간 잡고 천천히, 힘들면 옆길로'], q:'Dazaifu Tenmangu', key:true},
-    {mv:true, mode:'🚌 직행버스 → 🚇 지하철', dur:'다자이후 → 하카타 버스터미널 약 40분 · 하카타 → 텐진 5분 (엘리베이터)', cost:'1인 ¥700 + ¥210', from:'Dazaifu Tenmangu', to:'Tenjin Station Fukuoka', gm:'transit', alt:'12:00 전후 출발 · 전철은 후츠카이치역 환승에 계단이 있을 수 있어 갈 때·올 때 모두 버스로'},
-    {mv:true, mode:'🚶 도보', dur:'약 10분 (평지)', cost:'무료', from:'Tenjin Station Fukuoka', to:AOKIDO, gm:'walking'},
-    {t:'13:10', end:'약 1시간', ico:'🍚', title:'一膳めし 青木堂 — 점심', pay:'cash', descHtml:true, desc:'텐진 한복판의 <b>레트로 대중식당</b>. 진열된 반찬을 골라 밥·된장국과 먹는 일본 가정식이라 아빠 입맛에도 잘 맞아요 · 中央区大名 1-11-28', tips:['일요일 휴무 → 12/28(월) 영업','반찬을 하나씩 고르는 방식 — 1인 ¥1,000~2,000 정도','현금 준비 권장'], q:AOKIDO, key:true},
-    {mv:true, mode:'🚶 도보', dur:'약 7분', cost:'무료', from:AOKIDO, to:'Iwataya Department Store Tenjin', gm:'walking'},
-    {t:'14:20', end:'약 1시간 20분', ico:'🛍️', title:'텐진 쇼핑 (이와타야·다이마루·지하상가)', pay:'card', desc:'백화점과 지하상가 구경 · 부모님 쇼핑. 쉬고 싶으면 대형 카페(그랑미라주 홀노트 카페 등)', tips:['백화점은 여권 제시 시 면세(¥5,000 이상)','👤 갸또러스크 선물은 개인 토스 카드로 따로 결제','집합 장소·시간 정해두기'], q:'Iwataya Department Store Tenjin', key:true},
-    {mv:true, mode:'🚶 도보', dur:'약 7분 (다이묘 쪽으로)', cost:'무료', from:'Iwataya Department Store Tenjin', to:'大名パフェ フルーツプラネット', gm:'walking'},
-    {t:'15:50', end:'약 50분', ico:'🍨', title:'파르페 — 다이묘 파르페 프루츠 플래닛', pay:'cash', desc:'청과 도매상이 운영하는 과일 파르페 전문점. 겨울엔 후쿠오카 딸기 ‘아마오우’ 파르페', tips:['⚠️ 리뷰상 ‘밤 파르페 전문점’ — 오후에 여는지 꼭 확인. 안 열면 다이마루 텐진점 안 FRUITS PLANET(10:00~20:00 게재) 확인','3인이면 2개 시켜 나눠 먹어도 충분 — 저녁 모츠나베 배 남겨두기'], tags:[['acc','파르페'],['warn','영업시간 확인']], q:'大名パフェ フルーツプラネット', key:true},
-    {mv:true, mode:'🚶 도보', dur:'약 10분', cost:'무료', from:'大名パフェ フルーツプラネット', to:'Don Quijote Fukuoka Tenjin', gm:'walking'},
-    {t:'17:00', end:'약 50분', ico:'🏬', title:'돈키호테 텐진본점', pay:'card', desc:'과자·약·화장품 구매 & 면세', q:'Don Quijote Fukuoka Tenjin'},
-    {mv:true, mode:'🚇 지하철', dur:'텐진 → 기온 약 4분 · 호텔까지 도보 5분', cost:'1인 ¥210', from:'Tenjin Station Fukuoka', to:HOTEL, gm:'transit'},
-    {t:'18:00', end:'약 20분', ico:'🛒', title:'저녁거리 사기 (배고프면)', pay:'cash', desc:'텐진 백화점 지하 식품관(데파치카)의 도시락·반찬, 또는 호텔 근처 마트·편의점에서 간단히 사서 호텔로', tips:['백화점 식품관은 저녁 7시 무렵부터 도시락·반찬 할인 스티커가 붙기도 해요','배가 안 고프면 건너뛰기'], tags:[['navy','선택']], q:'スーパー 博多区冷泉町'},
-    {t:'18:30', ico:'🏨', title:'호텔에서 저녁 · 짐 싸기', desc:'산 것으로 가볍게 저녁 먹고 다음 날 체크아웃 대비 쇼핑 짐 정리'},
+    {t:'아침', ico:'☂️', title:'다이소에서 비닐 우산', pay:'cash', desc:'¥550'},
+    {t:'오전', end:'짧게', ico:'🐟', title:'야나기바시 연합시장', desc:'비가 와서 짧게 구경', q:'Yanagibashi Rengo Market'},
+    {t:'11:18', ico:'🥞', title:'시로가네사보 — 팬케이크 브런치', pay:'cash', desc:'中央区白金 1-11-7 · 시간은 결제 시각', q:'白金茶房', key:true},
+    {mv:true, mode:'🚇 지하철', dur:'텐진 쪽으로 이동', cost:'각자 카드 터치', from:'白金茶房', to:'大丸福岡天神店', gm:'transit'},
+    {t:'12:27', ico:'🧺', title:'다이마루 후쿠오카 텐진', pay:'card', desc:'엄마 거즈 행주 (선물용 포함)', q:'大丸福岡天神店'},
+    {mv:true, mode:'🚇 지하철', dur:'텐진 → 하카타 약 5분', cost:'각자 카드 터치', from:'Tenjin Station Fukuoka', to:'JR Hakata City', gm:'transit'},
+    {t:'14:58', ico:'🍰', title:'카페 오 바카날 (아뮤플라자 하카타)', pay:'card', desc:'밀푀유 케이크, 수플레 오므라이스, 잠봉 바게트, 양파 수프', q:'オーバカナル アミュプラザ博多店', key:true},
+    {t:'15:28', end:'16:34까지', ico:'🛍️', title:'하카타역 쇼핑 — 마루이 · 요도바시 · 한큐', pay:'card', desc:'포켓몬 카드·리카짱 인형(조카 선물), 바세린, 갸또러스크·사브리나 과자', q:'博多阪急'},
+    {t:'20:30', ico:'🍚', title:'쇼쿠도 오완 (食堂おわん) — 저녁', pay:'cash', desc:'博多区冷泉町 9-20 1층 · 호텔에서 걸어서 금방', tags:[['ok','예약 완료']], tips:['현금 ¥10,500 따로 준비해 둠'], q:OWAN, key:true},
   ]
 };
 
@@ -669,8 +662,8 @@ const D_RAIN = {
 };
 
 const PLANS = [
-  {id:'A', name:'내 계획', desc:'직접 짠 일정 · 하츠키(일) · 青木堂(월) · 오오야마(화)', days:[D1_B,D2_A,D3_A,D4_M],
-   change:'—', reason:'직접 고른 맛집과 동선. 1일차 이치란 먼저 먹고 나카스 강변 산책, 2일차 하츠키 후 오호리까지 걷기, 3일차 다자이후·텐진·파르페, 4일차 시장·스미요시 산책 후 오오야마 모츠나베 점심으로 마무리', load:'보통'},
+  {id:'A', name:'내 계획', desc:'직접 짠 일정 · 하츠키(일) · 쇼쿠도 오완(월)', days:[D1_B,D2_A,D3_A,D4_M],
+   change:'—', reason:'직접 고른 맛집과 동선. 1일차 이치란 먼저 먹고 나카스 강변 산책, 2일차 하츠키 후 오호리까지 걷기, 3일차는 비가 와서 시장·팬케이크·하카타역 쇼핑, 4일차 시장·스미요시 산책 후 하카타역 점심으로 마무리', load:'보통'},
   {id:'RAIN', pk:'예비', name:'☔ 비 오는 날', desc:'지붕·실내로만 이어지는 하루', days:[D_RAIN],
    change:'하루를 통째로 바꾸거나 일부만 빌려 쓰기', reason:'아케이드·지하상가·역 쇼핑몰이 지하철로 연결돼 우산을 거의 펴지 않아요', load:'가벼움'},
 ];
@@ -813,70 +806,73 @@ const REPORT = [
     {n:'카페 드 크리에 텐진 이마이즈미점', ico:'☕', ll:[33.5857,130.3978], q:'カフェ・ド・クリエ 天神今泉店', photo:'photos/d2-cafe.jpg', sub:'실제로 들른 곳 · 中央区今泉', d:'텐진 카페들이 붐벼서 찾아다니다 들어간 체인 카페. 아이스커피·스트로베리 밀크·얼그레이 아이스티를 마셨어요.'},
     {n:'후쿠오카 미츠코시 식품관', ico:'🍣', ll:[33.5888,130.3992], q:'福岡三越', photo:'photos/d2-dinner.jpg', sub:'실제로 들른 곳 · 텐진역 바로 위 · 지하 2층', d:'저녁은 가마카츠 대신 식품관에서 회(후쿠오카산 참돔)·초밥·도시락을 사서 호텔에서 먹었어요.'},
   ]},
-  {day:'3일차', date:'12/28 (월)', title:'비 오는 날 · 텐진 · 하카타역 쇼핑', color:'#00b894',
+  {day:'3일차', date:'12/28 (월)', title:'비 오는 날 · 팬케이크 · 하카타역 쇼핑', color:'#00b894',
    actual:{
-     photos:[],
+     photos:[
+       {src:'photos/d3-shirogane.jpg', cap:'시로가네사보 — 소시지·훈제 베이컨 에그 팬케이크'},
+       {src:'photos/d3-millefeuille.jpg', cap:'카페 오 바카날 — 딸기 밀푀유'},
+       {src:'photos/d3-pokemon.jpg', cap:'조카 선물 포켓몬 카드 스타터 세트'},
+     ],
      diary:[
-       '☔ 하루 종일 비 예보라 다자이후는 빼고 실내 위주로 다녔어요. (진행 중 — 지금까지 기록)',
+       '☔ 하루 종일 비 예보라 다자이후는 빼고 실내 위주로 다녔어요. 이동은 전부 지하철.',
+       '☂️ 아침에 다이소에서 비닐 우산을 사고, 야나기바시 시장을 짧게 구경했어요',
        '🥞 11:18 시로가네사보 — 소시지·훈제 베이컨 에그 팬케이크 2개, 모닝 팬케이크 세트 2개와 음료 (현금)',
        '🧺 12:27 다이마루 텐진 — 엄마가 사고 싶어 했던 거즈 행주. 선물용까지 함께 7장',
        '🍰 14:58 카페 오 바카날 (아뮤플라자 하카타) — 밀푀유 케이크, 수플레 오므라이스, 잠봉 바게트, 양파 수프',
-       '🃏 15:28 하카타 마루이 — 포켓몬 카드',
+       '🃏 15:28 하카타 마루이 포켓몬센터 — 조카 선물 포켓몬 카드',
        '🎎 15:51 요도바시 카메라 — 조카 선물 리카짱 인형, 바세린 3개',
-       '🎁 16:20 하카타 한큐 — 갸또러스크(트래블로그·토스로 나눠 결제), 16:34 사브리나 과자 (토스)',
+       '🎁 16:20 하카타 한큐 — 갸또러스크(트래블로그·토스로 나눠 결제), 16:34 사브리나 과자 (토스). 트래블로그로 산 러스크는 엄마가 고른 선물',
+       '🍚 20:30 저녁은 쇼쿠도 오완 예약 — 다녀오면 기록할게요',
      ],
      spend:[
+       {card:'현금', what:'다이소 비닐 우산', y:550},
        {card:'현금', what:'시로가네사보 팬케이크 브런치', y:5070},
        {card:'트래블로그', what:'다이마루 텐진 — 거즈 행주 7장 (엄마·선물용)', y:5280},
        {card:'트래블로그', what:'카페 오 바카날 — 케이크·오므라이스·잠봉 바게트·양파 수프', y:5320},
-       {card:'트래블월렛', what:'포켓몬센터 (하카타 마루이) — 포켓몬 카드', y:1805},
+       {card:'트래블월렛', what:'포켓몬센터 (하카타 마루이) — 포켓몬 카드 (조카 선물)', y:1805},
        {card:'트래블월렛', what:'요도바시 — 리카짱 인형 (조카 선물)', y:3510},
        {card:'트래블월렛', what:'요도바시 — 바세린 3개', y:1833},
-       {card:'트래블로그', what:'하카타 한큐 — 갸또러스크', y:7020},
+       {card:'트래블로그', what:'하카타 한큐 — 갸또러스크 (엄마 선물용)', y:7020},
      ],
      personal:[
        {card:'토스', what:'하카타 한큐 — 갸또러스크 (16:22)', y:11124},
        {card:'토스', what:'하카타 한큐 — 사브리나 과자 6개 (16:34)', y:8683},
      ],
      plan:20700,
-     left:[['트래블월렛 남은 금액', 1594],['트래블로그 남은 금액 (약)', 12163],['지갑 현금 (약)', 19730]],
-     note:'예상 ¥20,700은 원래 다자이후 일정 기준이라 쇼핑이 섞인 실제 금액과 단순 비교는 어려워요.'
+     left:[['트래블월렛 남은 금액', 1594],['트래블로그 남은 금액 (약)', 12163],['지갑 지폐 (오완 ¥10,500 포함)', 18500]],
+     note:'오늘 저녁 쇼쿠도 오완은 아직 합계에 없어요. 예상 ¥20,700은 원래 다자이후 일정 기준이라 쇼핑이 섞인 실제 금액과 단순 비교는 어려워요.'
    },
    spots:[
-    {n:'시로가네사보', ico:'🥞', ll:[33.5803,130.4022], q:'白金茶房', sub:'실제로 들른 곳 · 中央区白金 1-11-7', d:'비 오는 아침 브런치로 들른 팬케이크 카페. 소시지·훈제 베이컨 에그 팬케이크와 모닝 팬케이크 세트를 먹었어요.'},
+    {n:'야나기바시 연합시장', ico:'🐟', ll:[33.5838,130.4010], q:'Yanagibashi Rengo Market', img:'Yanagibashi_Rengo_Ichiba_by_LWY_in_Fukuoka.jpg', sub:'실제로 들른 곳 · 비 와서 짧게', d:'비 오는 아침, 팬케이크 먹으러 가기 전에 짧게 구경했어요.'},
+    {n:'시로가네사보', ico:'🥞', ll:[33.5803,130.4022], q:'白金茶房', photo:'photos/d3-shirogane.jpg', sub:'실제로 들른 곳 · 中央区白金 1-11-7', d:'비 오는 아침 브런치로 들른 팬케이크 카페. 소시지·훈제 베이컨 에그 팬케이크와 모닝 팬케이크 세트를 먹었어요.'},
     {n:'다이마루 후쿠오카 텐진', ico:'🛍️', ll:[33.5880,130.4000], q:'大丸福岡天神店', sub:'실제로 들른 곳 · 텐진', d:'엄마가 사고 싶어 했던 거즈 행주를 선물용까지 함께 샀어요.'},
-    {n:'카페 오 바카날 아뮤플라자 하카타점', ico:'🍰', ll:[33.5900,130.4205], q:'オーバカナル アミュプラザ博多店', sub:'실제로 들른 곳 · 하카타역 아뮤플라자', d:'밀푀유 케이크, 수플레 오므라이스, 잠봉 바게트, 양파 수프를 먹었어요.'},
-    {n:'하카타 마루이', ico:'🃏', ll:[33.5892,130.4192], q:'博多マルイ', sub:'실제로 들른 곳 · 하카타역 옆', d:'포켓몬 카드를 샀어요.'},
+    {n:'카페 오 바카날 아뮤플라자 하카타점', ico:'🍰', ll:[33.5900,130.4205], q:'オーバカナル アミュプラザ博多店', photo:'photos/d3-millefeuille.jpg', sub:'실제로 들른 곳 · 하카타역 아뮤플라자', d:'밀푀유 케이크, 수플레 오므라이스, 잠봉 바게트, 양파 수프를 먹었어요.'},
+    {n:'하카타 마루이', ico:'🃏', ll:[33.5892,130.4192], q:'博多マルイ', photo:'photos/d3-pokemon.jpg', sub:'실제로 들른 곳 · 하카타역 옆', d:'포켓몬센터에서 조카에게 줄 포켓몬 카드 스타터 세트를 샀어요.'},
     {n:'요도바시 카메라 하카타', ico:'🎮', ll:[33.5884,130.4228], q:'ヨドバシカメラ マルチメディア博多', sub:'실제로 들른 곳 · 하카타역 동쪽 · 면세', d:'하카타역 지쿠시구치 쪽 대형 전자·생활용품점. 조카 선물 리카짱 인형과 바세린 3개를 샀어요.'},
     {n:'하카타 한큐 백화점', ico:'🎁', ll:[33.5895,130.4203], q:'博多阪急', sub:'실제로 들른 곳 · 하카타역 바로 위', d:'갸또러스크와 사브리나 과자를 샀어요.'},
-    {n:'다이묘 파르페 프루츠 플래닛', ico:'🍨', ll:[33.5866,130.3936], q:'大名パフェ フルーツプラネット', img:'Strawberry_Parfait,_Senbikiya_(6639279479).jpg', ex:true, sub:'⏳ 아직 안 감 — 가면 기록할게요 · 中央区大名 1-15-7 · 과일가게가 운영', d:'파르페가 100종 넘게 있는 과일 파르페 전문점. 아이스크림을 파르페용으로 따로 만들어 과일 맛을 살린 산뜻한 단맛이라는 평이에요.',
-      menu:['<b>하카타 아마오우 파르페</b> — 제철 딸기의 단맛이 잘 느껴지고 달지 않다는 리뷰','<b>머스크멜론 & 크림치즈 아이스 파르페</b>(잡지 소개 ¥1,836)'], warn:'리뷰상 ‘밤 파르페 전문점’이에요. 오후 3~4시에 여는지 꼭 확인하세요. 안 열면 다이마루 텐진점 안 FRUITS PLANET(10:00~20:00 게재)을 확인해 보세요.'},
+    {n:'쇼쿠도 오완 (食堂おわん)', ico:'🍚', ll:[33.5927,130.4094], q:OWAN, sub:'⏳ 오늘 20:30 예약 · 博多区冷泉町 9-20 1층', d:'호텔 근처 밥집. 다녀온 뒤 사진과 메뉴를 넣을게요.'},
   ]},
-  {day:'4일차', date:'12/29 (화)', title:'시장 · 모츠나베 · 귀국', color:'#f47230', spots:[
+  {day:'4일차', date:'12/29 (화)', title:'시장 · 하카타역 · 귀국', color:'#f47230', spots:[
     {n:'야나기바시 연합시장', ico:'🐟', ll:[33.5838,130.4010], q:'Yanagibashi Rengo Market', img:'Yanagibashi_Rengo_Ichiba_by_LWY_in_Fukuoka.jpg', sub:'‘하카타의 부엌’ · 8시쯤부터 · 일요일·공휴일 휴무', d:'생선가게·어묵가게가 모인 작은 시장. 연말 장보기로 활기차요.',
-      menu:['<b>멘도코로 산키</b>의 <b>마루텐 우동</b> ¥430 (1950년부터, 어묵튀김을 얹은 우동)','<b>야나기바시 식당</b>의 <b>해산물덮밥</b> ¥670 (생선가게 직영, 5가지 회)','<b>다카마쓰 가마보코</b> — 어묵·튀김 약 30종, 하나씩 사서 먹기 좋아요'], tip:'점심이 돈카츠라 간식으로 가볍게.'},
+      menu:['<b>멘도코로 산키</b>의 <b>마루텐 우동</b> ¥430 (1950년부터, 어묵튀김을 얹은 우동)','<b>야나기바시 식당</b>의 <b>해산물덮밥</b> ¥670 (생선가게 직영, 5가지 회)','<b>다카마쓰 가마보코</b> — 어묵·튀김 약 30종, 하나씩 사서 먹기 좋아요']},
     {n:'스미요시 거리', ico:'🚶', ll:[33.5862,130.4128], q:'Sumiyoshi Shrine Fukuoka', sub:'시장 → 숙소 쪽 산책길', d:'동네 가게를 구경하며 하카타역 서쪽을 지나 숙소 쪽으로 걸어 올라와요.'},
-    {n:'모츠나베 오오야마 · 미야코 호텔 하카타점', ico:'🍲', ll:[33.5905,130.4238], q:OYAMA_MIYAKO, img:'Motsunabe.jpg', ex:true, sub:'博多区博多駅東 2-1-1 미야코 호텔 2층 · 점심 11:00~15:00 · 12/29 11:45 3명 예약 완료', d:'하카타역 지쿠시 출구 바로 앞 호텔 안 지점. 손님의 약 90%가 주문한다는 미소 모츠나베의 대표 가게예요.',
-      menu:['<b>모츠나베 미소맛</b> — 규슈 된장·사이쿄 된장을 블렌딩한 대표 메뉴','<b>스모츠</b>(초간장 곱창 무침), <b>말고기 회</b>','마무리는 <b>짬뽕면</b>'], tip:'곱창 식감은 호불호가 있어요. 부모님 입맛엔 미소맛이 무난해요.', warn:'이 지점의 런치 메뉴·가격은 게재 정보가 없어요. 예약할 때 확인하세요 (050-5268-7791).'},
     {n:'하카타역 옥상 정원 (츠바메노모리 히로바)', ico:'🌿', ll:[33.5900,130.4205], q:'つばめの杜ひろば', sub:'JR 하카타시티 옥상 · 10:00~22:00 · 무료', d:'역 건물 옥상의 탁 트인 정원. 점심 후 시내 전망을 보며 잠깐 쉬어가요. 엘리베이터로 올라가요.'},
     {n:'스즈카케 본점', ico:'🎁', ll:[33.5948,130.4060], q:'鈴懸 本店', img:'Monaka-1.jpg', ex:true, sub:'上川端町 · 1층 과자점 9시 오픈', d:'후쿠오카를 대표하는 화과자점의 본점. 포장만 빠르게 해 가요.',
       menu:['<b>스즈노모나카</b> — 방울 모양 대표 과자, 팥소가 꽉 차고 껍질이 고소','<b>스즈노마루모치</b> — 손으로 구운 약 5cm 미니 도라야키','선물용은 <b>개별 포장 세트</b>나 직접 팥을 채우는 <b>오테즈메</b>가 편해요'], tip:'생과자는 유통기한이 2~3일이라 가족용으로, 선물은 개별 포장으로.'},
   ]},
 ];
 const REPORT_SOURCES = [
-  ['Hot Pepper · 博多もつ鍋 おおやま 本店','https://www.hotpepper.jp/strJ000112990/report/list_16/'],
-  ['GLTJP · おおやま 本店','https://www.gltjp.com/ja/directory/item/13260/'],
   ['Walker Plus · 柳橋連合市場','https://www.walkerplus.com/article/143951/'],
   ['クロスロードふくおか · 柳橋連合市場','https://www.crossroadfukuoka.jp/spot/12640'],
-  ['るるぶ&more · 太宰府 参道','https://rurubu.jp/andmore/article/3631'],
-  ['co-trip · 太宰府 食べ歩き','https://co-trip.jp/article/535919/'],
-  ['Walker Plus · 大名パフェ フルーツプラネット','https://www.walkerplus.com/article/192845/'],
-  ['Retty · 大名パフェ フルーツプラネット','https://retty.me/restaurant/100001430654/'],
+
+
+
+
   ['クロスロードふくおか · カフェ アクアム','https://www.crossroadfukuoka.jp/inbound-shop/15432'],
   ['aumo · 鈴懸','https://aumo.jp/articles/22882'],
   ['co-trip · 鈴懸 本店','https://co-trip.jp/article/75095/'],
   ['釜かつ 鳥飼店 Instagram','https://www.instagram.com/kamakatsutorikai/'],
-  ['autoreserve · 一膳めし 青木堂','https://autoreserve.com/it/restaurants/nVpHughWoPP4PnEm2KdZ'],
+
   ['Ekiten · 一蘭 本社総本店 口コミ','https://www.ekiten.jp/shop_1317730/review/'],
   ['福岡市 · 博多旧市街','https://www.city.fukuoka.lg.jp/hakataku/t-shinko/luw/'],
 ];
@@ -998,7 +994,7 @@ renderQuickDays();
 const BUDGET_DEFAULT = [
   {id:'air', name:'항공권', color:'--s1', paid:true, items:[{k:'air1', n:'청주 ⇄ 후쿠오카 왕복 (한국 신용카드)', b:'krw', v:1403700, day:null}]},
   {id:'hotel', name:'숙박', color:'--s2', paid:true, items:[{k:'ht1', n:'9호텔 하카타 3박 (한국 신용카드)', b:'krw', v:1650401, day:null}]},
-  {id:'food', name:'식비', color:'--s3', note:'💴 백화점·큰 식당(이치란·하츠키·오오야마) 말고는 현금만 받는 곳이 많아요 — 카페·작은 식당·시장은 현금으로 잡았어요', items:[
+  {id:'food', name:'식비', color:'--s3', note:'💴 백화점·큰 식당(이치란·하츠키) 말고는 현금만 받는 곳이 많아요 — 카페·작은 식당·시장은 현금으로 잡았어요', items:[
     {k:'a1_ichiran', pay:'card', n:'1일 이치란 라멘 3명', b:'g', v:5220, day:0, act:true},
     {k:'a1_bakery', pay:'card', n:'1일 펭귄 베이커리 (빵)', b:'g', v:1146, day:0, act:true},
     {k:'a2_hatsuki', pay:'card', n:'2일 니시진 하츠키 3명', b:'g', v:25500, day:1, act:true},
@@ -1007,33 +1003,31 @@ const BUDGET_DEFAULT = [
     {k:'a2_seven', pay:'card', n:'2일 세븐일레븐 앞접시·젓가락', b:'g', v:512, day:1, act:true},
     {k:'a3_shirogane', pay:'cash', n:'3일 시로가네사보 팬케이크 브런치', b:'g', v:5070, day:2, act:true},
     {k:'a3_bacch', pay:'card', n:'3일 카페 오 바카날 (케이크·오므라이스 등)', b:'g', v:5320, day:2, act:true},
-    {k:'f11', pay:'cash', n:'3일 아마오우 파르페 (가면)', b:'p', v:2000, day:2},
-    {k:'f25', pay:'cash', n:'3일 저녁거리 (식품관·마트, 배고프면)', b:'p', v:1200, day:2},
+    {k:'f_owan', pay:'cash', n:'3일 쇼쿠도 오완 저녁 (20:30 예약, 현금 준비)', b:'g', v:10500, day:2},
     {k:'f8b', pay:'cash', n:'4일 야나기바시 시장 간식', b:'p', v:1500, day:3},
-    {k:'f24', pay:'card', n:'4일 오오야마 미야코호텔점 모츠나베 점심', b:'p', v:2500, day:3},
-    {k:'f10', pay:'card', n:'편의점·간식 (4일간)', b:'p', v:2000, day:null},
+    {k:'f_d4lunch', pay:'card', n:'4일 하카타역 점심 (모츠나베 취소, 정하는 중)', b:'p', v:1500, day:3},
+    {k:'f_conv', pay:'card', n:'편의점·간식 (남은 이틀)', b:'g', v:2000, day:null},
   ]},
   {id:'trans', name:'교통', color:'--s4', note:'🚇 지하철은 한 명씩 트래블월렛·트래블로그·토스로 터치 — 트래블월렛·트래블로그로 탄 요금은 청구되는 대로 여기에 넣어요 (토스는 개인)', items:[
     {k:'a1_taxi', pay:'card', n:'1일 공항 → 호텔 택시 (KT TAXI)', b:'g', v:2600, day:0, act:true},
+    {k:'a2_subway', pay:'card', n:'2일 지하철 1명 (트래블월렛, 12/28 청구)', b:'g', v:630, day:1, act:true},
+    {k:'a2_bus', pay:'mom', n:'2일 시내버스 2번 (엄마가 남겨 둔 엔화, 공용 돈 아님)', b:'g', v:1410, day:1, act:true},
+    {k:'tx_sub', pay:'card', n:'2~4일 공용 카드 지하철 (아직 청구 전, 예상)', b:'g', v:2330, day:null},
     {k:'tx6c', pay:'cash', n:'4일 호텔 → 공항 택시 (GO·우버, 호출비 포함)', b:'car', v:2900, day:3},
   ]},
   {id:'shop', name:'쇼핑', color:'--s6', items:[
-    {k:'a2_subway', pay:'card', n:'2일 지하철 1명 (트래블월렛, 12/28 청구)', b:'g', v:630, day:1, act:true},
-    {k:'a2_bus', pay:'mom', n:'2일 시내버스 2번 (엄마가 남겨 둔 엔화, 공용 돈 아님)', b:'g', v:1410, day:1, act:true},
     {k:'a2_patch', pay:'cash', n:'2일 니시진 돈키호테 아빠 파스 2통 (약)', b:'g', v:2500, day:1, act:true},
+    {k:'a3_umbrella', pay:'cash', n:'3일 다이소 비닐 우산', b:'g', v:550, day:2, act:true},
     {k:'a3_daimaru', pay:'card', n:'3일 다이마루 — 거즈 행주 (엄마·선물용)', b:'g', v:5280, day:2, act:true},
-    {k:'a3_marui', pay:'card', n:'3일 하카타 마루이 — 포켓몬 카드', b:'g', v:1805, day:2, act:true},
+    {k:'a3_marui', pay:'card', n:'3일 하카타 마루이 — 포켓몬 카드 (조카 선물)', b:'g', v:1805, day:2, act:true},
     {k:'a3_licca', pay:'card', n:'3일 요도바시 — 리카짱 인형 (조카 선물)', b:'g', v:3510, day:2, act:true},
     {k:'a3_vaseline', pay:'card', n:'3일 요도바시 — 바세린 3개', b:'g', v:1833, day:2, act:true},
-    {k:'a3_hankyu', pay:'card', n:'3일 하카타 한큐 — 갸또러스크 (트래블로그)', b:'g', v:7020, day:2, act:true},
-    {k:'s3', pay:'card', n:'부모님 쇼핑 남은 예산 (파스·행주·바세린 뺌)', b:'kj', v:121000, day:null},
-    {k:'s4', pay:'card', n:'기념품 남은 예산 (명란·과자·스즈카케, 인형·카드·러스크 뺌)', b:'kj', v:48000, day:null},
+    {k:'a3_hankyu', pay:'card', n:'3일 하카타 한큐 — 갸또러스크 (엄마 선물용)', b:'g', v:7020, day:2, act:true},
   ]},
   {id:'etc', name:'기타', color:'--s7', items:[
     {k:'e1', n:'eSIM / 포켓와이파이 (한국에서 결제)', b:'krw', v:40000, day:null},
     {k:'e2', n:'여행자 보험 (한국에서 결제)', b:'krw', v:40000, day:null},
     {k:'a1_tax', pay:'cash', n:'1일 숙박세 (호텔 현지 결제)', b:'g', v:2700, day:0, act:true},
-    {k:'e3', pay:'cash', n:'예비비', b:'g', v:10000, day:null},
   ]},
 ];
 const BASIS = {kj:'가족 원화 예산 (현지 엔화로 결제)', krw:'총액(원)', p:'1인당 ¥', g:'가족 ¥', car:'택시 1대당 ¥'};
@@ -1108,8 +1102,8 @@ function renderPay(P, R, localYen){
   const w2 = Math.max(0, Math.min(wTotal, Math.floor((TL - done) / 1000) * 1000 + done) - w1);
   $('#atmPlan').innerHTML =
     (done ? `<div>✅ <b>1차 인출 완료 · ${WITHDRAWN.map(x=>x.date+' '+x.where).join(', ')}</b> — <b>${yen(done)}</b> (인출 직후 트래블로그 ${yen(TL-done)})</div>` : `<div>🏧 <b>1차 인출 · 12/26 공항 도착 로비 세븐일레븐 ATM</b> — 트래블로그로 <b>${yen(w1)}</b></div>`) +
-    `<div>🏧 <b>2차 인출 · 필요하면 호텔 근처 세븐일레븐 ATM</b> — <b>${yen(w2)}</b> (파르페·3일차 저녁거리·4일차 시장·공항 택시) · 남은 현금 보고 조정</div>` +
-    `<div>💳 이치란·하츠키·오오야마·백화점·돈키호테·편의점은 <b>트래블월렛</b>으로 먼저 결제, 잔액이 모자라면 트래블로그 카드로</div>` +
+    (w2 > 0 ? `<div>🏧 <b>2차 인출 · 호텔 근처 세븐일레븐 ATM</b> — <b>${yen(w2)}</b> · 남은 현금 보고 조정</div>` : `<div>👌 <b>2차 인출은 안 해도 돼요</b> — 지갑 현금으로 오완 저녁·4일차 시장·공항 택시까지 돼요</div>`) +
+    `<div>💳 남은 카드 결제는 잔액이 많은 <b>트래블로그</b>로 — 트래블월렛은 지하철 요금 청구분으로 남겨두기</div>` +
     (short > 0 ? `<div class="short">⚠️ ${yen(short)} 부족 (현금 ${yen(cashLeft)} · 카드 ${yen(cardLeft)}) — 현금이 모자라면 <b>트래블로그</b>(인출용)에, 카드가 모자라면 <b>트래블월렛</b>에 추가 충전하거나 한국 신용카드(해외결제 수수료 있음)로 보충</div>` : '') +
     `<div style="color:var(--text-3);font-size:12.5px">트래블로그는 세븐일레븐(세븐뱅크) ATM에서 수수료 없이 인출돼요 (하나머니 엔화 잔액 기준). 1회 최대 ¥100,000 · 1,000엔 단위. 아래 출금 순서 참고</div>`;
 }
@@ -1164,7 +1158,7 @@ function renderBudget(full){
     <span style="color:var(--text-2)">${labels[i]}</span>
     <div style="height:14px;background:var(--surface-2);border-radius:4px"><div data-tip="${labels[i]} · ${yen(v)} (약 ${won(v*R/100)})" style="height:100%;width:${v/mx*100}%;background:${ACTUAL_DAYS.includes(i)?'var(--ok)':'var(--s3)'};border-radius:0 4px 4px 0"></div></div>
     <b style="text-align:right;font-variant-numeric:tabular-nums">${yen(v)}</b></div>`).join('') +
-    `<div style="font-size:12.5px;color:var(--text-3)">✅ 초록 막대는 실제 지출 · 나머지는 예상 · 쇼핑 제외</div>`;
+    `<div style="font-size:12.5px;color:var(--text-3)">✅ 초록 막대는 실제 지출 · 나머지는 예상 · 토스 개인 지출 제외</div>`;
 }
 peopleEl.addEventListener('input', () => { store.set('people3', +peopleEl.value); renderBudget(true); });
 rateEl.addEventListener('input', () => { store.set('rate@'+RATE.date, +rateEl.value); renderBudget(false); });
@@ -1191,7 +1185,7 @@ document.addEventListener('pointermove', e => {
 /* ---------- 체크리스트 ---------- */
 const CHECK = {
   resv:[
-    ['모츠나베 오오야마 미야코호텔점 점심 ✅ 예약 완료', '12/29(화) 11:45, 3명 · 런치 메뉴·가격은 방문 때 확인'],
+    ['쇼쿠도 오완 저녁 ✅ 예약 완료', '12/28(월) 20:30 · 현금 ¥10,500 준비해 둠', true],
     ['택시 앱 GO·우버 둘 다 설치', '해외 카드 등록까지 미리 · 도착: A4 출구 → 12번 예약 택시 승강장(ITN reserved Taxi Stand No.12) · 출국: 목적지 ‘후쿠오카 공항 국제선’'],
     ['釜かつ 12/27(일) 연말 영업 확인', '화요일 휴무라 일요일은 정상 영업 · 연말 특별 휴무만 확인 (092-738-2856)'],
     ['하츠키 샤브샤브 / 스키나베 정하기', '예약 완료 · 노미호다이 포함 · 못 드시는 재료 있으면 미리 연락'],
