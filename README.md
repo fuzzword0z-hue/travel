@@ -10,7 +10,7 @@ fukuoka/data.js     후쿠오카 여행편의 모든 내용 (일정·이야기·
 fukuoka/photos/     사진 원본, 같은 이름의 작은 사진은 photos/t/ (짧은 쪽 480~640px)
 fukuoka/index.html  제목과 미리보기 정보만 있는 껍데기
 
-index.html          첫 화면 (여행편 카드, 여행 리포트 모아보기)
+index.html, home.js 첫 화면 (여행편 카드, 여행 리포트 모아보기)
 trip.js, trip.css   여행편 화면 (홈·리포트·쓴 돈·준비물). 모든 여행편이 함께 써요
 common.js, common.css  첫 화면과 여행편이 함께 쓰는 기능과 디자인 (색·글자·하루 이야기·사진 크게 보기)
 sw.js               오프라인 지원 (페이지와 작은 사진을 미리 저장)
@@ -20,11 +20,25 @@ manifest.webmanifest, icon.svg, icon-*.png, og-image.jpg   홈 화면 아이콘,
 이야기, 사진, 금액은 `data.js`에 한 번만 적어요. 첫 화면 리포트, 날짜별 합계, 분류별 합계는 거기서 자동으로 계산돼요.
 `sw.js`의 `CACHE` 숫자는 무엇을 고치든 올려요. `trip.*`나 `common.*`를 고치면 각 페이지와 `sw.js`의 `?v=` 숫자도 함께 올려요.
 
+## 비밀번호로 잠근 사이트 내보내기
+
+공개 저장소에는 원본 대신 암호화해서 내보낸 폴더만 올려요. 이 원본 저장소는 비공개로 둬요.
+
+```
+TRIP_PASSWORD='비밀번호' node tools/build.mjs ../travel-site
+```
+
+- `tools/build.mjs`가 `data.js`와 사진을 암호화하고(AES-256-GCM, 열쇠는 PBKDF2 100만 번), 사진 이름도 알아볼 수 없게 바꿔요.
+- `lock.js`는 비밀번호 화면이에요. 이 기기 안에서만 암호를 풀고, 열쇠를 저장해 한 번만 물어봐요.
+- 내보낼 때 `?v=` 숫자와 오프라인 저장 목록은 자동으로 정해져요.
+- 비밀번호를 바꾸려면 새 비밀번호로 다시 내보내요. 모든 기기에서 새 비밀번호를 물어봐요.
+- 폴더 이름(`fukuoka`)과 '가족여행' 제목, 아이콘, 화면 코드는 누구에게나 보여요.
+
 ## 새 여행편 추가하기
 
 1. `fukuoka/index.html`과 `fukuoka/data.js`를 새 폴더(예: `jeju/`)로 복사해요.
 2. `index.html`에서 제목·날짜·주소를, `data.js`에서 맨 위 `'fukuoka/'`와 `key`를 포함한 내용을 새 여행 것으로 바꿔요.
-3. 첫 화면 `index.html`에 `<script src="jeju/data.js"></script>` 한 줄을, `sw.js`의 `TRIPS`에 폴더 이름을 추가해요.
+3. 첫 화면 `index.html`에 `<script src="jeju/data.js"></script>` 한 줄을, `sw.js`와 `tools/build.mjs`의 `TRIPS`에 폴더 이름을 추가해요.
 
 여행 전에는 `items`에 계획을 적고 예상 금액에 `est:true`를 붙여요. 다녀온 뒤 이야기, 사진, 실제 금액으로 바꾸면 그대로 리포트가 돼요.
 화면은 날짜에 따라 스스로 바뀌어요: 출발 전 '며칠 남았는지', 여행 중 '다음 일정', `endTime`이 지나면 '잘 다녀왔어요'와 정산.

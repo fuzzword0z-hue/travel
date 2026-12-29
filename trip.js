@@ -61,7 +61,8 @@ function renderNow(){
       : `<p class="k">${today+1}일차</p><p class="w">오늘 일정을 모두 마쳤어요</p>${btns(today, '오늘 일정 전체')}`;
   }
   $('#now').innerHTML = h;
-  $('#qdays').innerHTML = DAYS.map((d, n) => `<button type="button" class="dayrow" data-day="${n}">${d.cover ? `<img loading="lazy" src="${thumb('', d.cover)}" alt=""${d.coverAt ? ` style="object-position:${d.coverAt}"` : ''}>` : ''}<span><small>${n+1}일차 · ${d.date} (${d.dow})${n === today ? ' <span class="hot">오늘</span>' : ''}</small><b>${esc(d.title)}</b></span></button>`).join('');
+  $('#qdays').innerHTML = DAYS.map((d, n) => `<button type="button" class="dayrow" data-day="${n}">${d.cover ? `<img data-src="${thumb('', d.cover)}" alt=""${d.coverAt ? ` style="object-position:${d.coverAt}"` : ''}>` : ''}<span><small>${n+1}일차 · ${d.date} (${d.dow})${n === today ? ' <span class="hot">오늘</span>' : ''}</small><b>${esc(d.title)}</b></span></button>`).join('');
+  showPhotos($('#qdays'));
 }
 
 /* ---------- 돈 계산 (금액은 모두 data.js 한 곳에서) ---------- */
@@ -104,7 +105,7 @@ function renderDay(){
   $('#dayMoney').innerHTML = fold('이날 쓴 돈', `${rows(fam)}${own.length ? `<p class="sub">개인 지출 (가족 예산과 별도)</p>${rows(own)}` : ''}${d.note ? `<p class="muted" style="margin-top:10px">${esc(d.note)}</p>` : ''}`, yen(sumY(fam)))
     + (T.sources ? fold('정보 출처', `<ul class="plain">${T.sources.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="muted" style="margin-top:10px">지도 © OpenStreetMap 기여자. 핀 위치는 대략적이에요.</p>`) : '');
   $('#dayNav').innerHTML = DAYS[curDay+1] ? `<button type="button" class="btn" data-day="${curDay+1}">${curDay+2}일차 이어서 보기</button>` : `<button type="button" class="btn" data-tab="budget">${OVER ? '쓴 돈 보기' : '예산 보기'}</button>`;
-  drawMap();
+  showPhotos($('#dayView')); drawMap();
 }
 $('#dayBtns').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return;
   curDay = +b.dataset.i; renderDay(); history.replaceState(null, '', hashOf('plan'));
@@ -170,6 +171,7 @@ document.addEventListener('click', e => {
   if (d){ curDay = +d.dataset.day; renderDay(); showView('plan', true); }
   if (t) showView(t.dataset.tab, true);
 });
+document.title = `${T.title} · 가족여행`; labelTheme();
 renderNow(); renderMoney(); renderDay(); openHash();
 addEventListener('popstate', openHash);
 
