@@ -1,36 +1,39 @@
 # 가족여행
 
-우리 가족 여행 일정·동선·예산·준비물을 모아 보는 웹사이트예요.
+우리 가족 여행의 일정, 사진, 쓴 돈을 모아 보는 웹사이트예요.
 GitHub Pages 주소: https://fuzzword0z-hue.github.io/travel/
 
 ## 구조
 
 ```
-index.html          가족여행 첫 화면 (여행편 카드 목록 · 여행 리포트 모아보기)
-common.css, common.js  공용 디자인과 기능 (색·글자·탭·사진 크게 보기)
-fukuoka/index.html  여행편 #1 · 후쿠오카 (2026.12.26–12.29)
-fukuoka/report.js   실제 여행 기록 (여행편과 첫 화면 '여행 리포트'가 함께 사용)
-fukuoka/photos/     사진 · 같은 이름의 640px 썸네일은 photos/t/
-sw.js               오프라인 지원 (여행편 폴더 목록 TRIPS)
-manifest.webmanifest, icon.svg, icon-*.png, og-image.jpg   공용 (홈 화면 아이콘, 메신저 미리보기)
+fukuoka/data.js     후쿠오카 여행편의 모든 내용 (일정·이야기·사진·쓴 돈·준비물). 고칠 일은 거의 여기에만 있어요
+fukuoka/photos/     사진 원본, 같은 이름의 작은 사진은 photos/t/ (짧은 쪽 480~640px)
+fukuoka/index.html  제목과 미리보기 정보만 있는 껍데기
+
+index.html          첫 화면 (여행편 카드, 여행 리포트 모아보기)
+trip.js, trip.css   여행편 화면 (홈·리포트·쓴 돈·준비물). 모든 여행편이 함께 써요
+common.js, common.css  첫 화면과 여행편이 함께 쓰는 기능과 디자인 (색·글자·하루 이야기·사진 크게 보기)
+sw.js               오프라인 지원 (페이지와 작은 사진을 미리 저장)
+manifest.webmanifest, icon.svg, icon-*.png, og-image.jpg   홈 화면 아이콘, 메신저 미리보기
 ```
+
+이야기, 사진, 금액은 `data.js`에 한 번만 적어요. 첫 화면 리포트, 날짜별 합계, 분류별 합계는 거기서 자동으로 계산돼요.
+`sw.js`의 `CACHE` 숫자는 무엇을 고치든 올려요. `trip.*`나 `common.*`를 고치면 각 페이지와 `sw.js`의 `?v=` 숫자도 함께 올려요.
 
 ## 새 여행편 추가하기
 
-1. `fukuoka/` 폴더를 복사해서 새 폴더를 만들어요 (예: `jeju/`).
-2. 새 폴더의 `index.html`에서 제목·날짜·일정·예산 데이터를 바꿔요.
-   - 브라우저 저장 키 접두어(`fuk26:`)도 새 여행용으로 바꿔요 (예: `jeju27:`).
-3. 첫 화면 `index.html`의 `TRIPS` 목록에 카드 한 줄을 추가해요.
-4. 새 폴더 `report.js`의 `'fukuoka/'`를 새 폴더 이름으로 바꾸고, 첫 화면 `index.html`에 `<script src="새폴더/report.js"></script>`를 추가해요. 새 폴더 `index.html`의 `TRIP_REPORTS` 이름도 같이 바꿔요.
-5. `sw.js`의 `TRIPS`에 폴더 이름을 넣고 `CACHE` 버전을 올려요.
+1. `fukuoka/index.html`과 `fukuoka/data.js`를 새 폴더(예: `jeju/`)로 복사해요.
+2. `index.html`에서 제목·날짜·주소를, `data.js`에서 맨 위 `'fukuoka/'`와 `key`를 포함한 내용을 새 여행 것으로 바꿔요.
+3. 첫 화면 `index.html`에 `<script src="jeju/data.js"></script>` 한 줄을, `sw.js`의 `TRIPS`에 폴더 이름을 추가해요.
 
-날짜가 지나면 첫 화면에서 자동으로 ‘다녀온 여행’으로 옮겨져요.
+여행 전에는 `items`에 계획을 적고 예상 금액에 `est:true`를 붙여요. 다녀온 뒤 이야기, 사진, 실제 금액으로 바꾸면 그대로 리포트가 돼요.
+화면은 날짜에 따라 스스로 바뀌어요: 출발 전 '며칠 남았는지', 여행 중 '다음 일정', `endTime`이 지나면 '잘 다녀왔어요'와 정산.
+비 오는 날 예비 일정, 길찾기 버튼, 화면에서 고치는 예상 금액이 다시 필요하면 커밋 `198a2a2`의 `fukuoka/index.html`에 있어요.
 
 ## 디자인 원칙
 
-- 이모지는 쓰지 않아요. 아이콘은 아래 메뉴 5개에만 있어요.
+- 이모지는 쓰지 않아요. 아이콘은 아래 메뉴 4개에만 있어요.
 - 남색은 선택된 탭과 버튼에, 빨강은 ‘지금·다음·부족’처럼 꼭 봐야 할 것에만 써요.
 - 상자 대신 여백과 얇은 선으로 나누고, 자세한 내용은 접어 둬요.
-- 화면마다 가장 크게 보이는 것은 하나만 둬요 (홈: 다음 일정, 리포트: 사진, 예산: 쓴 돈).
+- 화면마다 가장 크게 보이는 것은 하나만 둬요 (홈: 다음 일정, 리포트: 사진, 쓴 돈: 합계).
 - 누르는 곳은 높이 44px 이상으로 해요.
-- `common.css`나 `common.js`를 고치면 각 페이지와 `sw.js`의 `?v=` 숫자를 함께 올려요.
