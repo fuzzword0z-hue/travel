@@ -228,7 +228,7 @@ input[type=number]{width:96px;min-height:44px;border:1px solid var(--line);borde
 
   <h2>그 밖에</h2>
   <div class="folds">
-    <details class="fold"><summary>내 개인 지출 (토스)<span class="amt" id="tossSum"></span></summary><div class="in"><ul class="ledger" id="tossList"></ul><p class="muted" style="margin-top:8px">가족 예산과 따로 계산해요. 4일차 돈가스 ¥8,100은 가족 식사라 여행 경비에 넣었어요. 토스에 남은 돈은 ¥5,698이에요.</p></div></details>
+    <details class="fold"><summary>내 개인 지출 (토스)<span class="amt" id="tossSum"></span></summary><div class="in"><ul class="ledger" id="tossList"></ul><p class="muted" style="margin-top:8px">가족 예산과 따로 계산해요. 4일차 돈가스 ¥8,100과 공항 편의점 ¥2,057은 가족이 함께 먹은 거라 여행 경비에 넣었어요. 토스에 남은 돈은 ¥3,641이에요.</p></div></details>
     <details class="fold"><summary>세븐뱅크 ATM 출금 순서</summary><div class="in">
       <ol class="plain">
         <li>카드를 넣고 <b>한국어</b> 선택</li>
@@ -332,6 +332,7 @@ const D4_M = {date:'12/29', dow:'화', title:'스즈카케 · 돈가스 · 딸�
     {mv:true, mode:'택시', dur:'호텔 → 후쿠오카공항 국제선 약 10분', cost:'¥2,700', from:HOTEL, to:'Fukuoka Airport International Terminal', gm:'driving'},
     {t:'14:41', title:'후쿠오카공항 국제선 도착', desc:'면세 환급 절차를 마치고 카운터 기다리기', q:'Fukuoka Airport International Terminal'},
     {t:'15:30', title:'짐 부치고 출국 수속', desc:'수속을 마치고 면세점 사이에 앉아서 쉬기'},
+    {t:'16:54', title:'공항 세븐일레븐 — 저녁 겸 간식', pay:'card', desc:'¥2,057 · 토스 · 과일 샌드위치, 카스텔라, 푸딩 등'},
     {t:'17:30', title:'기내 탑승 시작', desc:'여권과 탑승권 준비 · 탑승구는 전광판에서 한 번 더 확인', key:true},
     {t:'18:00', title:'후쿠오카 출발 → 청주', desc:'19:20 청주공항 도착 예정', key:true},
   ]};
@@ -594,6 +595,7 @@ const BUDGET_DEFAULT = [
     {k:'a4_suzukake', pay:'card', n:'4일 스즈카케 떡·모나카', b:'g', v:1638, day:3, act:true},
     {k:'a4_katsu', pay:'toss', n:'4일 타비토젠 돈가스 점심 3명', b:'g', v:8100, day:3, act:true},
     {k:'a4_spoon', pay:'card', n:'4일 데니 앤 스푼 파르페 3개', b:'g', v:6798, day:3, act:true},
+    {k:'a4_seven', pay:'toss', n:'4일 공항 세븐일레븐 저녁 겸 간식', b:'g', v:2057, day:3, act:true},
   ]},
   {id:'trans', name:'교통', note:'트래블월렛·트래블로그로 탄 지하철 요금은 청구되는 대로 넣어요. 토스로 탄 요금은 개인 지출이에요.', items:[
     {k:'a1_taxi', pay:'card', n:'1일 공항 → 호텔 택시 (KT TAXI)', b:'g', v:2600, day:0, act:true},
