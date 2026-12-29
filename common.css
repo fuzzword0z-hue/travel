@@ -80,41 +80,15 @@ p{margin:0}
 .ledger b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ledger .sum{font-weight:700;color:var(--text)}
 
-/* 하루 이야기: 시각 | 들른 곳. 사진은 그 이야기 바로 아래에 */
-.intro{margin-top:14px;color:var(--text-2)}
-.story{list-style:none;margin:20px 0 0;padding:0}
-.story>li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:8px;padding-bottom:26px}
-.story>li:last-child{padding-bottom:0}
-.story>li>div:not(.pics){color:var(--text-2)}
-.story time{display:block;font-weight:600;line-height:1.4;padding-top:10px;color:var(--text-2)}
-.story .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-.story h3{color:var(--text)}
-.story .key h3{font-size:20px;font-weight:800;letter-spacing:-.015em}
-.story .key time{font-weight:800;color:var(--text)}
-.story .paid{font-size:14px;color:var(--text-3);margin-top:4px}
-.story .paid b{color:var(--text);font-variant-numeric:tabular-nums}
-.story .mv{font-size:15px;padding-bottom:22px}
-.story .mv time{padding-top:0;line-height:1.6}
-.story .lab{display:block;font-size:13px;line-height:1.3}
-.story .next time,.story .next .lab{color:var(--accent);font-weight:800}
-.pin{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1f2f4d;color:#fff;font-size:12px;font-weight:700}
-.story .pin{margin-top:6px;background:var(--soft);color:var(--text-2)}
-.pics{grid-column:1/-1;margin-top:14px;min-width:0}
+/* 사진 */
+.pics{margin-top:14px;min-width:0}
 .pics figure{margin:0;min-width:0}
 .pics button{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--soft);cursor:zoom-in}
 .pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.pics .tall img{aspect-ratio:1/1}
 .pics figcaption{color:var(--text-3);font-size:14px;line-height:1.45;margin-top:6px}
-.pics.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
-.pics.pair img{aspect-ratio:1/1}
 /* 세로 사진 셋을 나란히: 자르지 않고 전체를 보여줘요 */
-.pics.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pics.trio img{aspect-ratio:3/4}
-/* 곁들이는 사진은 작게, 설명은 옆에 */
-.pics.side{grid-column:2}
-.pics.side figure{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:center}
-.pics.side figcaption{margin:0}
-@media (min-width:640px){.story>li{grid-template-columns:64px minmax(0,1fr)}.pics{grid-column:2}.pics.one{max-width:520px}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pics.trio img,.pics .trio img{aspect-ratio:3/4}
 
 /* 사진 크게 보기 */
 .lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0d0f12;color:#fff}

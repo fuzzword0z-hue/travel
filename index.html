@@ -23,14 +23,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://fuzzword0z-hue.github.io/travel/og-image.jpg?v=2">
 <meta name="description" content="우리 가족 여행 일정과 사진 기록">
-<link rel="stylesheet" href="common.css?v=5">
+<link rel="stylesheet" href="common.css?v=6">
 <style>
 .hero{padding:36px 0 18px}
 .hero .topbar{min-height:0;margin:0;align-items:flex-start}
 .trip{display:block;text-decoration:none;margin-top:26px}
 .trip img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--soft)}
 .trip .tag{font-size:15px;margin-top:16px}
-.trip h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.trip h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .trip p{color:var(--text-2)}
 .trip .go{display:flex;margin-top:14px;background:var(--primary);color:var(--on-primary);min-height:50px;font-size:16px}
 .empty{color:var(--text-3);margin-top:26px}
@@ -38,16 +38,20 @@
 .rep>summary img{width:76px;height:76px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none}
 .rep .rt{display:block;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
 .rep>summary::after{margin-left:auto}
-.jump{display:flex;gap:8px;flex-wrap:wrap}
-.day{padding-top:34px;scroll-margin-top:52px}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;grid-auto-flow:dense}
+.album .trio{grid-column:1/-1}
+.album>figure img{aspect-ratio:1/1}
+.album figcaption{display:none}
+.day{padding-top:30px}
+.day:first-child{padding-top:8px}
 /* 일차 사이에만 구분선 — 마지막 날 아래에는 없어요 */
-.day+.day{margin-top:40px;border-top:1px solid var(--line)}
+.day+.day{margin-top:22px;border-top:1px solid var(--line)}
 .rep[open]:last-child{border-bottom:0}
-.day>h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
-.day .more{margin-top:18px}
+.day>h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.day .more{margin-top:8px}
 .day .more a{text-decoration:underline;text-underline-offset:4px}
 </style>
-<script src="common.js?v=6"></script>
+<script src="common.js?v=7"></script>
 </head>
 <body>
 <main class="wrap">
@@ -65,6 +69,6 @@
 
 <!-- 여행편마다 data.js 한 줄 추가 (카드와 리포트가 자동으로 생겨요) -->
 <script src="fukuoka/data.js"></script>
-<script src="home.js?v=1"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>

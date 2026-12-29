@@ -9,7 +9,7 @@ fukuoka/data.js     후쿠오카 여행편의 모든 내용 (일정·이야기·
 fukuoka/photos/     사진 원본, 같은 이름의 작은 사진은 photos/t/ (짧은 쪽 480~640px)
 fukuoka/index.html  제목과 미리보기 정보만 있는 껍데기
 
-index.html, home.js 첫 화면 (여행편 카드, 여행 리포트 모아보기)
+index.html, home.js 첫 화면 (여행편 카드, 여행 리포트 사진첩)
 trip.js, trip.css   여행편 화면 (홈·리포트·쓴 돈·준비물). 모든 여행편이 함께 써요
 common.js, common.css  첫 화면과 여행편이 함께 쓰는 기능과 디자인 (색·글자·하루 이야기·사진 크게 보기)
 sw.js               오프라인 지원 (페이지와 작은 사진을 미리 저장)
@@ -17,7 +17,7 @@ manifest.webmanifest, icon.svg, icon-*.png, og-image.jpg   홈 화면 아이콘,
 ```
 
 이야기, 사진, 금액은 `data.js`에 한 번만 적어요. 첫 화면 리포트, 날짜별 합계, 분류별 합계는 거기서 자동으로 계산돼요.
-`sw.js`의 `CACHE` 숫자는 무엇을 고치든 올려요. `trip.*`나 `common.*`를 고치면 각 페이지와 `sw.js`의 `?v=` 숫자도 함께 올려요.
+`sw.js`의 `CACHE` 숫자는 무엇을 고치든 올려요. 사진은 기기에 따로 저장해 두고 다시 받지 않으니, 사진을 바꿀 때는 파일 이름도 새로 지어요. `trip.*`나 `common.*`를 고치면 각 페이지와 `sw.js`의 `?v=` 숫자도 함께 올려요.
 
 ## 새 여행편 추가하기
 

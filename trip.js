@@ -47,12 +47,13 @@ $('#app').innerHTML = `
 </section>`;
 
 /* ---------- 홈 ---------- */
+const PLACES = new Set(DAYS.flatMap(d => d.items.filter(x => x.ll).map(x => x.ll.join()))).size; // 두 번 간 곳은 한 번만 세요
 const mins = t => { const m = /^(\d{1,2}):(\d\d)$/.exec(t || ''); return m ? +m[1]*60 + +m[2] : null; };
 const nextStop = i => { const n = new Date(), m = n.getHours()*60 + n.getMinutes(); return DAYS[i].items.find(x => x.name && mins(x.t) > m); };
 function renderNow(){
   const btns = (day, label, q) => `<div class="acts"><button type="button" class="btn main" data-day="${day}">${label}</button>${mapBtn(q)}</div>`;
   let h;
-  if (OVER) h = `<p class="w" style="margin:0">잘 다녀왔어요</p><p class="d">${DAYS.length}일의 이야기와 사진 ${photosOf(T).length}장을 모았어요</p>${btns(0, '첫날부터 보기')}`;
+  if (OVER) h = `<p class="w" style="margin:0">잘 다녀왔어요</p><p class="d">${DAYS.length}일 동안 ${PLACES}곳에 들러 사진 ${photosOf(T).length}장을 남겼어요.<br>여행 전체 비용은 약 ${manwon(sumWon(FAMILY))}이에요.</p>${btns(0, '첫날부터 보기')}`;
   else if (NOW.i < 0) h = `<p class="k">출발까지</p><p class="t">${-NOW.i}일</p><p class="w">${esc(T.flights[0][1])} ${esc(T.flights[0][2])}</p>${btns(0, '1일차 일정')}`;
   else {
     let d = today, s = nextStop(d), k = `${d+1}일차 · 다음 일정`;
@@ -97,11 +98,28 @@ function renderMoney(){
 }
 
 /* ---------- 리포트 · 일정 ---------- */
+/* 한 장이면 중요한 곳(big)은 크게, 아니면 설명 옆에 작게. trio:true인 세 장은 자르지 않고 나란히 놓아요 */
+function photosHTML(list, big){
+  if (!list) return '';
+  const trio = list.filter(p => p.trio), rest = list.filter(p => !p.trio);
+  const box = (cls, l) => l.length ? `<div class="pics ${cls}">${l.map(p => photoHTML(p, '')).join('')}</div>` : '';
+  return box('trio', trio) + box(rest.length > 1 ? 'pair' : big && !trio.length ? 'one' : 'side', rest);
+}
+/* 하루 이야기: 들른 곳마다 시각, 이야기, 쓴 돈, 사진을 한자리에. 번호는 지도 핀과 같고, next는 다음 일정이에요 */
+const paidHTML = l => l.map(s => `<p class="paid"><b>${s.est ? '예상 ' : ''}${yen(s.y)}</b> ${l.length > 1 ? esc(s.what) + ', ' : ''}${esc(s.by)}${s.own ? ' (개인 지출)' : ''}</p>`).join('');
+function storyHTML(d, next){
+  let n = 0;
+  return `${d.intro ? `<p class="intro">${esc(d.intro)}</p>` : ''}<ol class="story">${d.items.map(x => {
+    const time = x.t ? `<time>${esc(x.t)}</time>` : '', paid = x.spend ? paidHTML(x.spend) : '';
+    if (x.move) return `<li class="mv"><div>${time}</div><div><p><b>${esc(x.move)}</b> ${esc(x.text)}</p>${paid}</div></li>`;
+    return `<li class="${x.key ? 'key' : ''} ${x === next ? 'next' : ''}"><div>${time}${x.ll ? `<span class="pin" aria-hidden="true">${++n}</span>` : ''}</div>
+      <div><div class="hd"><h3>${x === next ? '<span class="lab">다음 일정</span>' : ''}${esc(x.name)}</h3>${mapBtn(x.q)}</div>${x.text ? `<p>${esc(x.text)}</p>` : ''}${paid}</div>${photosHTML(x.photos, x.key)}</li>`; }).join('')}</ol>`;
+}
 function renderDay(){
   const d = DAYS[curDay], l = spendOf(d), fam = l.filter(s => !s.own), own = l.filter(s => s.own), rows = x => ledger(x.map(s => [s.what, (s.est ? '예상 ' : '') + yen(s.y), s.by]));
   $('#dayBtns').innerHTML = DAYS.map((x, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === curDay}">${i+1}일차<small>${x.date}</small></button>`).join('');
   $('#dayView').innerHTML = `<div class="dayhead"><span class="tag ${curDay === today ? 'hot' : ''}">${curDay === today ? '오늘, ' : ''}${d.date} (${d.dow})</span><h2>${esc(d.title)}</h2></div>
-    ${storyHTML(d, '', {money:true, pins:true, next:curDay === today ? nextStop(today) : null})}`;
+    ${storyHTML(d, curDay === today ? nextStop(today) : null)}`;
   $('#dayMoney').innerHTML = fold('이날 쓴 돈', `${rows(fam)}${own.length ? `<p class="sub">개인 지출 (가족 예산과 별도)</p>${rows(own)}` : ''}${d.note ? `<p class="muted" style="margin-top:10px">${esc(d.note)}</p>` : ''}`, yen(sumY(fam)))
     + (T.sources ? fold('정보 출처', `<ul class="plain">${T.sources.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="muted" style="margin-top:10px">지도 © OpenStreetMap 기여자. 핀 위치는 대략적이에요.</p>`) : '');
   $('#dayNav').innerHTML = DAYS[curDay+1] ? `<button type="button" class="btn" data-day="${curDay+1}">${curDay+2}일차 이어서 보기</button>` : `<button type="button" class="btn" data-tab="budget">${OVER ? '쓴 돈 보기' : '예산 보기'}</button>`;
@@ -109,7 +127,7 @@ function renderDay(){
 }
 $('#dayBtns').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return;
   curDay = +b.dataset.i; renderDay(); history.replaceState(null, '', hashOf('plan'));
-  const el = $('#dayBtns'); if (el.getBoundingClientRect().top <= 1) window.scrollTo(0, el.offsetTop); $(`[data-i="${curDay}"]`, el).focus({preventScroll:true}); });
+  const el = $('#dayBtns'), top = $('#dayView').offsetTop - el.offsetHeight; if (window.scrollY > top) window.scrollTo(0, top); $(`[data-i="${curDay}"]`, el).focus({preventScroll:true}); });
 
 /* 지도 (Leaflet · OpenStreetMap) — 지도가 화면 가까이 왔을 때만 불러와요 */
 let lmap = null, mapLayer = null, mapAsked = false;
