@@ -112,8 +112,8 @@
    actual:{
      photos:[
        {src:'photos/d4-parfait.jpg', cap:'나 — 긴 딸기 파르페', tall:true},
-       {src:'photos/d4-parfait-choco.jpg', cap:'부모님 — 딸기 초콜릿 파르페', tall:true},
-       {src:'photos/d4-parfait-banana.jpg', cap:'부모님 — 바나나 파르페', tall:true},
+       {src:'photos/d4-parfait-choco.jpg', cap:'아빠 — 딸기 초콜릿 파르페', tall:true},
+       {src:'photos/d4-parfait-banana.jpg', cap:'엄마 — 바나나 파르페', tall:true},
        {src:'photos/d4-tonkatsu.jpg', cap:'旅と膳 — 계란·명란·된장국이 함께 나온 돈가스 한 상'},
        {src:'photos/d4-breakfast.jpg', cap:'마지막 날 호텔 조식 — 샐러드와 과일 요거트'},
        {src:'photos/d4-suzukake.jpg', cap:'스즈카케 본점 입구의 다섯 빛깔 노렌'},
