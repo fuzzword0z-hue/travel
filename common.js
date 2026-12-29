@@ -29,12 +29,10 @@ const photosOf = t => t.days.flatMap(d => d.items.flatMap(x => x.photos || []));
 
 /* 사진: 목록에는 photos/t/의 작은 사진을, 크게 볼 때는 photos/의 원본을 써요.
    한 장이면 중요한 곳(big)은 크게, 아니면 설명 옆에 작게. trio:true인 세 장은 자르지 않고 나란히 놓아요 */
-/* 사진 주소. 잠근 사이트에서는 lock.js가 암호를 풀어 주는 함수로 바꿔요 */
-let photoURL = path => Promise.resolve(path);
 /* data-src 사진은 화면 가까이 왔을 때 불러와요. 화면을 새로 그리면 showPhotos를 불러요 */
 const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-  near.unobserve(e.target); photoURL(e.target.dataset.src).then(u => { e.target.src = u; }, () => {}); }), {rootMargin:'800px'});
-const showPhotos = root => $$('img[data-src]:not([src])', root).forEach(im => near.observe(im));
+  near.unobserve(e.target); e.target.src = e.target.dataset.src; }), {rootMargin:'800px'});
+const showPhotos = root => $$('img[data-src]', root).filter(im => !im.naturalWidth).forEach(im => near.observe(im));
 addEventListener('online', () => showPhotos(document));
 const thumb = (base, src) => `${base}photos/t/${src}.jpg`;
 const photoHTML = (p, base) => `<figure class="${p.tall ? 'tall' : ''}"><button type="button" data-full="${esc(`${base}photos/${p.src}.jpg`)}" data-cap="${esc(p.cap)}" aria-label="${esc(p.cap)} 크게 보기"><img data-src="${esc(thumb(base, p.src))}" alt=""></button><figcaption>${esc(p.cap)}</figcaption></figure>`;
@@ -61,12 +59,9 @@ let lb = null, shots = [], shot = 0;
 function showShot(n){
   shot = (n + shots.length) % shots.length;
   const {full, cap} = shots[shot].dataset;
-  const im = $('img', lb), at = shot, put = u => { if (at === shot) im.src = u; };
-  im.removeAttribute('src'); // 원본을 못 받으면(오프라인) 저장해 둔 작은 사진으로
-  const small = () => photoURL(full.replace('photos/', 'photos/t/')).then(put, () => {});
-  im.onerror = () => { im.onerror = null; small(); };
-  photoURL(full).then(put, small);
-  im.alt = cap; $('.cap', lb).textContent = cap; $('.no', lb).textContent = `${shot + 1} / ${shots.length}`;
+  const im = $('img', lb);
+  im.onerror = () => { im.onerror = null; im.src = full.replace('photos/', 'photos/t/'); }; // 오프라인이면 저장해 둔 작은 사진으로
+  im.src = full; im.alt = cap; $('.cap', lb).textContent = cap; $('.no', lb).textContent = `${shot + 1} / ${shots.length}`;
 }
 function makeLightbox(){
   lb = document.createElement('dialog'); lb.className = 'lb'; lb.setAttribute('aria-label', '사진 크게 보기');
