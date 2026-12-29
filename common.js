@@ -20,9 +20,12 @@ document.addEventListener('click', e => {
 const diaryHTML = list => `<ul class="diary">${(list || []).map(x => {
   const m = x.match(/^(\d{1,2}:\d\d) (.+)$/);
   return m ? `<li><time>${m[1]}</time><span>${esc(m[2])}</span></li>` : `<li><span class="full">${esc(x)}</span></li>`; }).join('')}</ul>`;
-/* 사진: base는 여행편 폴더 경로. 목록에는 photos/t/의 작은 사진을 써요 */
-const photosHTML = (list, base='') => !list || !list.length ? '' : `<div class="photos">${list.map(p =>
-  `<figure><button type="button" data-full="${esc(base + p.src)}" data-cap="${esc(p.cap)}" aria-label="${esc(p.cap)} 크게 보기"><img loading="lazy" src="${esc(base + p.src.replace('photos/', 'photos/t/'))}" alt=""></button><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>`;
+/* 사진: base는 여행편 폴더 경로. 목록에는 photos/t/의 작은 사진을 써요.
+   tall:true인 세로 사진은 잇달아 놓으면 한 줄에 3장씩, 자르지 않고 나란히 보여줘요 */
+const photoHTML = (p, base) => `<figure><button type="button" data-full="${esc(base + p.src)}" data-cap="${esc(p.cap)}" aria-label="${esc(p.cap)} 크게 보기"><img loading="lazy" src="${esc(base + p.src.replace('photos/', 'photos/t/'))}" alt=""></button><figcaption>${esc(p.cap)}</figcaption></figure>`;
+const photosHTML = (list, base='') => !list || !list.length ? '' : `<div class="photos">${list.map((p, i) => {
+  const open = p.tall && !(list[i-1] || {}).tall, close = p.tall && !(list[i+1] || {}).tall;
+  return (open ? '<div class="trio">' : '') + photoHTML(p, base) + (close ? '</div>' : ''); }).join('')}</div>`;
 
 /* 사진 크게 보기: 같은 [data-gallery] 안의 사진을 넘겨 봐요 */
 let lb = null, shots = [], shot = 0;
