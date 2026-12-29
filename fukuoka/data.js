@@ -111,7 +111,7 @@
    items:[
     {t:'아침', name:'호텔 조식', photos:[{src:'d4-breakfast', cap:'샐러드와 과일 요거트'}]},
     {t:'9:05', name:'스즈카케 본점', key:true, text:'아빠와 나, 둘이서 다녀왔어요. 오며 가며 산책하면서 도란도란 이야기를 나눴어요. 후쿠오카를 대표하는 화과자점이라 9시에 막 열었는데도 사람이 많아서 9:25쯤 나왔어요. 떡 3개와 방울 모양 모나카 3개를 숙소로 가져와 함께 먹었어요.', q:'鈴懸 本店', ll:[33.5948,130.4060],
-      photos:[{src:'d4-suzukake', cap:'입구의 다섯 빛깔 노렌', tall:true}, {src:'d4-suzukake-bag', cap:'떡과 모나카를 담아 온 종이 가방', tall:true}, {src:'d4-mochi', cap:'떡과 방울 모양 모나카', tall:true}],
+      photos:[{src:'d4-walk', cap:'아빠와 산책하며 찍은 아침 풍경'}, {src:'d4-suzukake', cap:'입구의 다섯 빛깔 노렌', tall:true}, {src:'d4-suzukake-bag', cap:'떡과 모나카를 담아 온 종이 가방', tall:true}, {src:'d4-mochi', cap:'떡과 방울 모양 모나카', tall:true}],
       spend:[{y:1638, what:'스즈카케 떡·모나카', by:'트래블로그', cat:'food'}]},
     {name:'체크아웃', text:'호텔에 짐을 맡기고 점심을 먹으러 나갔어요.', photos:[{src:'d4-tag', cap:'꽃 모양 32번 짐 보관표', tall:true}]},
     {t:'10:50', name:'타비토젠 (旅と膳)', key:true, text:'내가 줄을 서는 동안 엄마와 아빠는 근처를 구경하다 왔어요. 11시에 문을 열자마자 들어가 11:30쯤 돈가스 정식을 받았고, 남긴 돈가스에 계란을 풀어 가츠동도 해 먹었어요. 11:56에 나왔어요.', q:'博多とんかつ 旅と膳 福岡市博多区上川端町4-202', ll:[33.5918,130.4098],
