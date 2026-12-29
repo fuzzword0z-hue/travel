@@ -319,17 +319,18 @@ const D1_B = {
 };
 
 const SPOON = 'デニッシュ専門DE・NI＆パフェ専門The Spoon 西中洲 福岡', TABITOZEN = '博多とんかつ 旅と膳 福岡市博多区上川端町4-202', DONKI = 'ドン・キホーテ 中洲店';
-const D4_M = {date:'12/29', dow:'화', title:'스즈카케 · 돈가스 · 딸기 파르페 · 귀국', summary:'호텔 조식 → 스즈카케 떡 → 旅と膳 돈가스 → 데니 앤 스푼 파르페 → 나카스 돈키호테 → 가와바타 상점가 → 택시로 공항 → 귀국',
+const D4_M = {date:'12/29', dow:'화', title:'스즈카케 · 돈가스 · 딸기 파르페 · 귀국', summary:'호텔 조식 → 스즈카케 떡 → 타비토젠 돈가스 → 데니 앤 스푼 파르페 → 나카스 돈키호테 → 가와바타 상점가 → 택시로 공항 → 귀국',
   done:true,
   items:[
     {t:'아침', title:'호텔 조식', desc:''},
-    {t:'09:21', title:'스즈카케 본점에서 떡 사기', pay:'card', desc:'¥1,638 · 트래블로그 · 숙소로 가져와서 함께 먹었어요', q:'鈴懸 本店'},
-    {t:'11:56', title:'博多とんかつ 旅と膳 — 돈가스 점심', pay:'card', desc:'¥8,100 · 토스 · 계산한 시각이에요', q:TABITOZEN, key:true},
+    {t:'09:05', end:'09:25쯤까지', title:'스즈카케 본점에서 떡 사기', pay:'card', desc:'9시에 막 열었는데도 사람이 많았어요 · ¥1,638 · 트래블로그 · 숙소로 가져와서 함께 먹었어요', q:'鈴懸 本店'},
+    {t:'10:50', end:'11:56까지', title:'타비토젠 (旅と膳) — 돈가스 점심', pay:'card', desc:'10:50부터 줄 서서 11시에 입장, 음식은 11:30쯤 · ¥8,100 · 토스', q:TABITOZEN, key:true},
     {t:'12:14', title:'데니 앤 스푼 (The Spoon) — 파르페 3개', pay:'card', desc:'¥6,798 · 트래블로그 · 계산한 시각이에요', q:SPOON, key:true},
     {t:'13:05', title:'돈키호테 나카스점 — 선물용 과자와 바세린', pay:'cash', desc:'¥7,090 · 공항에서 소비세 ¥535 환급 신청', q:DONKI},
     {t:'오후', title:'가와바타 상점가 구경', desc:'', q:'Kawabata Shopping Arcade Fukuoka'},
-    {mv:true, mode:'택시', dur:'호텔 → 후쿠오카공항 국제선 · 14:41 결제', cost:'¥2,700', from:HOTEL, to:'Fukuoka Airport International Terminal', gm:'driving'},
-    {t:'15:00', title:'후쿠오카공항 국제선', desc:'면세 환급 절차를 마치고 카운터 기다리기', q:'Fukuoka Airport International Terminal'},
+    {t:'14:25', title:'호텔에서 짐 찾기 · 택시 호출', desc:'14:30쯤 GO 앱으로 부르자 근처 택시가 바로 잡혔어요', q:HOTEL},
+    {mv:true, mode:'택시', dur:'호텔 → 후쿠오카공항 국제선 약 10분', cost:'¥2,700', from:HOTEL, to:'Fukuoka Airport International Terminal', gm:'driving'},
+    {t:'14:41', title:'후쿠오카공항 국제선 도착', desc:'면세 환급 절차를 마치고 카운터 기다리기', q:'Fukuoka Airport International Terminal'},
     {t:'15:30', title:'짐 부치고 출국 수속', desc:'수속을 마치고 면세점 사이에 앉아서 쉬기'},
     {t:'17:30', title:'기내 탑승 시작', desc:'여권과 탑승권 준비 · 탑승구는 전광판에서 한 번 더 확인', key:true},
     {t:'18:00', title:'후쿠오카 출발 → 청주', desc:'19:20 청주공항 도착 예정', key:true},
@@ -499,7 +500,7 @@ const REPORT = [
   ]},
   {day:'4일차', date:'12/29 (화)', title:'스즈카케 · 돈가스 · 딸기 파르페 · 귀국', spots:[
     {n:'스즈카케 본점', ll:[33.5948,130.4060], q:'鈴懸 本店', photo:'photos/d4-mochi.jpg', d:'후쿠오카를 대표하는 화과자점의 본점. 떡 3개와 방울 모양 모나카 3개를 사서 숙소에서 함께 먹었어요.'},
-    {n:'博多とんかつ 旅と膳', ll:[33.5918,130.4098], q:TABITOZEN, photo:'photos/d4-tonkatsu.jpg', d:'나카스강 근처 돈가스 전문점. 계란, 명란, 된장국이 함께 나오는 한 상으로 이른 점심을 먹고, 남긴 돈가스에 계란을 풀어 가츠동도 해 먹었어요.'},
+    {n:'타비토젠 (博多とんかつ 旅と膳)', ll:[33.5918,130.4098], q:TABITOZEN, photo:'photos/d4-tonkatsu.jpg', d:'나카스강 근처 돈가스 전문점. 계란, 명란, 된장국이 함께 나오는 한 상으로 이른 점심을 먹고, 남긴 돈가스에 계란을 풀어 가츠동도 해 먹었어요.'},
     {n:'데니 앤 스푼 (DE・NI & The Spoon)', ll:[33.5898,130.4040], q:SPOON, photo:'photos/d4-parfait.jpg', d:'파르페 전문점 The Spoon과 데니시 전문점 DE・NI가 나란히 있는 곳. 돈가스를 먹고 후식으로 파르페를 하나씩 먹었어요.'},
     {n:'돈키호테 나카스점', ll:[33.5941,130.4062], q:DONKI, d:'선물용 쿠마몬 과자, 파블로 랑그드샤, 치이카와 젤리, 산리오 비스킷, 바세린을 샀어요.'},
     {n:'가와바타 상점가', ll:[33.5940,130.4072], q:'Kawabata Shopping Arcade Fukuoka', photo:'photos/d4-kawabata.jpg', d:'첫날 저녁에 지나갔던 지붕 있는 상점가를 마지막 날 낮에 다시 걸었어요.'},
@@ -591,7 +592,7 @@ const BUDGET_DEFAULT = [
     {k:'a3_bacch', pay:'card', n:'3일 카페 오 바카날 (케이크·오므라이스 등)', b:'g', v:5320, day:2, act:true},
     {k:'a3_owan', pay:'cash', n:'3일 쇼쿠도 오완 저녁 3명', b:'g', v:10500, day:2, act:true},
     {k:'a4_suzukake', pay:'card', n:'4일 스즈카케 떡·모나카', b:'g', v:1638, day:3, act:true},
-    {k:'a4_katsu', pay:'toss', n:'4일 旅と膳 돈가스 점심 3명', b:'g', v:8100, day:3, act:true},
+    {k:'a4_katsu', pay:'toss', n:'4일 타비토젠 돈가스 점심 3명', b:'g', v:8100, day:3, act:true},
     {k:'a4_spoon', pay:'card', n:'4일 데니 앤 스푼 파르페 3개', b:'g', v:6798, day:3, act:true},
   ]},
   {id:'trans', name:'교통', note:'트래블월렛·트래블로그로 탄 지하철 요금은 청구되는 대로 넣어요. 토스로 탄 요금은 개인 지출이에요.', items:[
